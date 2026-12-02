@@ -4035,7 +4035,7 @@
   .wb-code-pre{
     margin: 8px 0 10px;
     padding: 11px 12px;
-    max-height: 190px;
+    max-height: 260px;
     overflow: auto;
     border-radius: 10px;
     background: #1E2433;
@@ -6933,16 +6933,37 @@
   }
 
   /* ---------- 三个入口 ---------- */
+  /* 从混杂文本（分享口令、中文、表情、空格、多行）里抽链接 */
+  function extractUrls(text) {
+    var raw = String(text || '');
+    var out = [], seen = {};
+    function push(u) {
+      u = u.replace(/[.,;:!?'"”’)\]}>]+$/, '')
+           .replace(/[，。；：！？、）】》」』…]+$/, '');
+      if (!u) return;
+      var k = u.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push(u);
+    }
+    var re = /https?:\/\/[^\s\u4e00-\u9fa5"'<>（）【】《》「」]+/gi, m;
+    while ((m = re.exec(raw)) !== null) push(m[0]);
+    if (!out.length) {
+      /* 兜底：口令里偶尔只有域名没有 http:// */
+      var re2 = /(?:v\.douyin\.com|www\.douyin\.com|v\.kuaishou\.com|xhslink\.com|www\.xiaohongshu\.com|b23\.tv|www\.bilibili\.com)\/[^\s\u4e00-\u9fa5"'<>（）【】]+/gi;
+      while ((m = re2.exec(raw)) !== null) push('https://' + m[0]);
+    }
+    return out;
+  }
+
   function urlsOf() {
-    return ($('dlLinks').value || '').split('\n')
-      .map(function (s) { return s.trim(); })
-      .filter(function (s) { return /^https?:\/\//i.test(s); });
+    return extractUrls($('dlLinks').value);
   }
 
   function runDownload() {
     var urls = urlsOf();
     if (!urls.length) {
-      showErr('先粘至少一个 http(s) 视频链接，一行一个。');
+      showErr('没在这段文字里找到 http(s) 链接。把抖音/小红书的分享口令整段粘进来就行，中文和表情不用删。');
       try { $('dlLinks').focus(); } catch (e) {}
       return;
     }
@@ -7516,12 +7537,18 @@
   });
 
   /* ---------- ① 输入联动：状态提示 / 复制 / 粘贴 / 清空 ---------- */
-  function bindField(id, stateId, emptyWord, unitWord) {
+  function bindField(id, stateId, emptyWord, unitWord, counter) {
     var el = $(id), st = stateId ? $(stateId) : null;
     if (!el || !st) return;
     function refresh() {
       var v = (el.value || '').trim();
       if (!v) { st.textContent = emptyWord; st.classList.remove('is-on'); return; }
+      if (counter) {
+        var c = counter(v);
+        st.textContent = c ? '已识别 ' + c + ' 条链接' : '暂时没识别到链接';
+        st.classList.toggle('is-on', !!c);
+        return;
+      }
       var n = unitWord === 'line'
         ? v.split('\n').filter(function (s) { return s.trim(); }).length
         : v.length;
@@ -7532,7 +7559,7 @@
     el.addEventListener('change', refresh);
     refresh();
   }
-  bindField('dlLinks', 'dlState', '还没粘链接', 'line');
+  bindField('dlLinks', 'dlState', '还没粘链接', 'line', function (v) { return extractUrls(v).length; });
 
   /* 复制输入框里的内容 */
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
