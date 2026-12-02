@@ -1384,7 +1384,8 @@
   .wb-sync-pill{
     position: fixed;
     left: 14px;
-    bottom: 14px;
+    /* 抬到页脚留白里：否则桌面端它盖住「速记」模块的列表首行 */
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     z-index: 9997;
     display: flex;
     align-items: center;
@@ -2645,6 +2646,1492 @@
     .wb-paste{ min-height: 150px; font-size: 16px; }
     .wb-out-foot .btn{ height: 42px; font-size: 12.5px; }
   }
+
+  /* =========================================================
+     v15 — 信息密度与设计细节升级（纯装饰，不碰任何功能）
+     · 标题图标统一进渐变圆角方块
+     · 每个模块标题带状态副文案
+     · 任务 / 看板卡片补标签、更新时间、头像
+     · AI 工具卡分主题色 + 底部提示语
+     · 辅助文字统一 #999 / 12px，极淡分割线做物理区隔
+     ========================================================= */
+
+  /* ---------- 顶栏：版本徽章 + 副标题 ---------- */
+  .brand-text{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .brand-text h1{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .ver{
+    flex: none;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #fff;
+    background: linear-gradient(142deg, #2B62E6 0%, #7C5CFC 100%);
+    padding: 3px 8px;
+    border-radius: 999px;
+    line-height: 1.2;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 9px rgba(43,98,230,.32), inset 0 1px 0 rgba(255,255,255,.35);
+    opacity: .92;
+  }
+  .brand-sub{
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #999;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- 标题图标：带微渐变的圆角小方块 ---------- */
+  .ttl-ico{
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(152deg, #FFFFFF 0%, #EEF3FE 100%);
+    border: 1px solid rgba(255,255,255,.96);
+    box-shadow:
+      0 2px 7px rgba(17,38,84,.07),
+      inset 0 1px 0 #fff;
+  }
+  .ttl-ico .ico{ width: 17px; height: 17px; }
+
+  .card-focus .ttl-ico{ background: linear-gradient(152deg, #FFFFFF 0%, #FFF0EA 100%); }
+  .area-tools .ttl-ico{ background: linear-gradient(152deg, #FFFFFF 0%, #F1EEFF 100%); }
+  .area-tools .card-title .ico{ color: #6E4EE8; }
+  .area-tasks .ttl-ico{ background: linear-gradient(152deg, #FFFFFF 0%, #E9F0FF 100%); }
+  .area-board .ttl-ico{ background: linear-gradient(152deg, #FFFFFF 0%, #E8FAF2 100%); }
+  .area-board .card-title .ico{ color: #1B9D6F; }
+  .area-notes .ttl-ico{ background: linear-gradient(152deg, #FFFFFF 0%, #FFF6E6 100%); }
+  .area-notes .card-title .ico{ color: #D9861A; }
+  .area-links .ttl-ico{ background: linear-gradient(152deg, #FFFFFF 0%, #E9F6FA 100%); }
+  .area-links .card-title .ico{ color: #2A8FB4; }
+
+  /* ---------- 模块头：副标题 + 极淡分割线 ---------- */
+  .card-head{
+    justify-content: flex-start;
+    gap: 10px;
+    padding-bottom: 11px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(0,0,0,.03);
+  }
+  .card-head > .card-title{ flex: 0 1 auto; min-width: 0; }
+  .hd-sub{
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #999;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hd-sub.is-done-all{ color: #2AA775; }
+  .card-head .tag{ margin-left: auto; flex: none; }
+  .card-head .tag{
+    font-size: 11.5px;
+    color: #8A91A0;
+    background: rgba(255,255,255,.74);
+    border: 1px solid rgba(0,0,0,.03);
+    padding: 2.5px 10px;
+  }
+
+  /* ---------- 任务项：标签 + 更新时间 ---------- */
+  .task-main{
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .task-main .task-text{ flex: none; }
+  .task-meta{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 18px;
+  }
+  .ttag{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 18px;
+    padding: 0 7px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: .01em;
+    background: rgba(17,38,84,.05);
+    color: #8A91A0;
+    white-space: nowrap;
+  }
+  .ttag i{
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+  }
+  .ttag.is-blue{ background: rgba(43,98,230,.085); color: #2F5FC9; }
+  .ttag.is-violet{ background: rgba(124,92,252,.095); color: #6344D8; }
+  .ttag.is-amber{ background: rgba(224,138,30,.115); color: #B36A15; }
+  .ttag.is-rose{ background: rgba(216,80,110,.095); color: #BE3A5A; }
+  .ttag.is-cyan{ background: rgba(42,143,180,.105); color: #1F7A99; }
+  .ttag.is-teal{ background: rgba(42,167,117,.105); color: #1B8460; }
+  .ttag.is-gray{ background: rgba(17,38,84,.05); color: #8A91A0; }
+
+  .tmeta{
+    padding-left: 9px;
+    border-left: 1px solid rgba(0,0,0,.045);
+    font-size: 12px;
+    font-weight: 500;
+    color: #999;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .task-item.is-done .task-meta{ opacity: .55; }
+  .task-item.is-done .ttag{ filter: grayscale(.5); }
+
+  /* ---------- 看板卡片：头像 + 阶段 + 时间 ---------- */
+  .pj{ padding: 9px 10px 8px; }
+  .pj-top{
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .pj-top .pj-title{ flex: 1 1 auto; min-width: 0; }
+  .pj-ava{
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+    user-select: none;
+  }
+  .pj-meta{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(0,0,0,.03);
+    font-size: 12px;
+    line-height: 1.3;
+    color: #999;
+  }
+  .pj-dot{
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex: none;
+    background: #B9BFCB;
+  }
+  .pj-dot.s0{ background: #2B62E6; }
+  .pj-dot.s1{ background: #7C5CFC; }
+  .pj-dot.s2{ background: #E8833A; }
+  .pj-dot.s3{ background: #D8506E; }
+  .pj-dot.s4{ background: #2AA775; }
+  .pj-stage{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pj-time{
+    margin-left: auto;
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: #A6ACBA;
+  }
+
+  /* ---------- 看板列头：阶段色点 + 浅色数字胶囊 ---------- */
+  .col-head{ border-bottom: 1px solid rgba(0,0,0,.03); }
+  .col-name::before{
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: none;
+    background: #B9BFCB;
+  }
+  .col[data-stage="0"] .col-name::before{ background: #2B62E6; }
+  .col[data-stage="1"] .col-name::before{ background: #7C5CFC; }
+  .col[data-stage="2"] .col-name::before{ background: #E8833A; }
+  .col[data-stage="3"] .col-name::before{ background: #D8506E; }
+  .col[data-stage="4"] .col-name::before{ background: #2AA775; }
+
+  .count{
+    border: 1px solid transparent;
+    font-size: 11px;
+    line-height: 17px;
+    padding: 0 7px;
+  }
+  .col[data-stage="0"] .count{ background: rgba(43,98,230,.10); color: #2F5FC9; }
+  .col[data-stage="1"] .count{ background: rgba(124,92,252,.11); color: #6344D8; }
+  .col[data-stage="2"] .count{ background: rgba(232,131,58,.13); color: #B36A15; }
+  .col[data-stage="3"] .count{ background: rgba(216,80,110,.11); color: #BE3A5A; }
+  .col[data-stage="4"] .count{ background: rgba(42,167,117,.12); color: #1B8460; }
+
+  /* ---------- AI 工具卡：四色主题 ---------- */
+  .tool-btn[data-tool="video-dl"]{
+    --tc: #2B62E6; --ib1: #EAF1FF; --ib2: #D6E3FF; --tint: rgba(43,98,230,.10);
+  }
+  .tool-btn[data-tool="stt"]{
+    --tc: #6E4EE8; --ib1: #F0ECFF; --ib2: #DED6FF; --tint: rgba(110,78,232,.10);
+  }
+  .tool-btn[data-tool="scrape"]{
+    --tc: #D97C1E; --ib1: #FFF3E4; --ib2: #FFE3C4; --tint: rgba(217,124,30,.11);
+  }
+  .tool-btn[data-tool="script"]{
+    --tc: #1B9D6F; --ib1: #E8F9F1; --ib2: #D2F2E3; --tint: rgba(27,157,111,.11);
+  }
+
+  .area-tools .tool-btn{
+    position: relative;
+    gap: 9px;
+    overflow: hidden;
+  }
+  .area-tools .tool-btn::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120% 78% at 50% 0%, var(--tint, rgba(43,98,230,.09)) 0%, transparent 72%);
+    opacity: .9;
+    transition: opacity .2s ease;
+  }
+  .area-tools .tool-btn:hover::before{ opacity: 1; }
+
+  .area-tools .tool-btn .tool-ico{
+    position: relative;
+    color: var(--tc, #2B62E6);
+    background: linear-gradient(155deg, #FFFFFF 0%, var(--ib1, #EAF1FF) 52%, var(--ib2, #D6E3FF) 100%);
+    box-shadow:
+      0 6px 16px var(--tint, rgba(43,98,230,.12)),
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 -6px 12px rgba(255,255,255,.35);
+  }
+  .area-tools .tool-btn > span:not(.tool-ico):not(.tool-sub){
+    position: relative;
+  }
+  .tool-sub{
+    position: relative;
+    max-width: 100%;
+    margin-top: -1px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #999;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .area-tools .tool-btn:hover .tool-sub{ color: #7A8296; }
+
+  /* ---------- 速记：极淡分割线替代大片留白 ---------- */
+  .note-list{ gap: 0; }
+  .area-notes .note-item{
+    border: 0;
+    border-left: 2px solid rgba(43,98,230,.55);
+    border-bottom: 1px solid rgba(0,0,0,.03);
+    border-radius: 0;
+    background: transparent;
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+  .area-notes .note-item:last-child{ border-bottom: 0; }
+  .area-notes .note-item:hover{ background: rgba(255,255,255,.55); }
+  .area-notes .note-item .note-time{ color: #999; font-size: 12px; }
+
+  /* ---------- 快捷入口：色点 + 细线 ---------- */
+  .area-links .link-chip{
+    position: relative;
+    padding-left: 26px;
+  }
+  .area-links .link-chip::before{
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #2B62E6;
+    box-shadow: 0 0 0 2.5px rgba(43,98,230,.10);
+  }
+  .area-links .link-chip:nth-child(1)::before{ background: #2B62E6; box-shadow: 0 0 0 2.5px rgba(43,98,230,.10); }
+  .area-links .link-chip:nth-child(2)::before{ background: #7C5CFC; box-shadow: 0 0 0 2.5px rgba(124,92,252,.11); }
+  .area-links .link-chip:nth-child(3)::before{ background: #1B9D6F; box-shadow: 0 0 0 2.5px rgba(27,157,111,.12); }
+
+  /* ---------- 焦点区：空槽也带上说明 ---------- */
+  .focus-slot{ position: relative; }
+  .card-focus .focus-slots{ gap: 12px; }
+
+  /* ---------- 窄屏收敛 ---------- */
+  @media (max-width: 900px){
+    .brand-sub{ font-size: 11.5px; }
+    .ttl-ico{ width: 30px; height: 30px; border-radius: 9px; }
+    .ttl-ico .ico{ width: 16px; height: 16px; }
+  }
+  @media (max-width: 640px){
+    .hd-sub{ font-size: 11.5px; }
+    .h1, .brand-text h1{ font-size: 20px; }
+    .ver{ font-size: 9.5px; padding: 2px 7px; }
+    .brand-sub{ display: none; }
+    .area-tools .tool-btn{ gap: 8px; padding: 18px 10px 14px; }
+    .tool-sub{ font-size: 11px; }
+    .task-meta{ gap: 6px; }
+    .ttag{ height: 17px; font-size: 11px; padding: 0 6px; }
+    .tmeta{ font-size: 11.5px; padding-left: 7px; }
+    .pj-meta{ font-size: 11.5px; }
+    .area-notes .note-item{ font-size: 14.5px; padding: 9px 10px; }
+  }
+  @media (max-width: 430px){
+    .card-head{ gap: 8px; }
+    .card-head .tag{ display: none; }
+    /* 副标题整句在窄屏太长会把标题挤掉一行，改为“标题一行、副标题一行” */
+    .card-head{ flex-wrap: wrap; row-gap: 2px; }
+    .card-head .card-title{ flex: 1 1 100%; }
+    .card-head .hd-sub{ flex: 1 1 100%; }
+    .hd-sub{ font-size: 11px; }
+    .area-links .link-chip{ padding-left: 22px; font-size: 13.5px; }
+    .area-links .link-chip::before{ left: 9px; }
+  }
+
+
+  /* ---------- 看板卡片收紧：字号与留白同时降一档 ---------- */
+  .pj{
+    padding: 8px 9px 7px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .pj-ava{ width: 16px; height: 16px; font-size: 9px; }
+  .pj-meta{ gap: 4px; margin-top: 6px; padding-top: 5px; font-size: 11.5px; }
+  .pj-time{ color: #A6ACBA; }
+
+  /* ---------- 空列：虚线占位，替代孤零零一个「空」字 ---------- */
+  .col-empty{
+    display: grid;
+    place-items: center;
+    min-height: 82px;
+    padding: 10px 6px;
+    border: 1px dashed rgba(17,38,84,.10);
+    border-radius: 10px;
+    background: rgba(255,255,255,.28);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #B3B9C6;
+    letter-spacing: .02em;
+  }
+  .col-empty::before{
+    content: "";
+    display: block;
+    width: 14px;
+    height: 2px;
+    margin: 0 auto 6px;
+    border-radius: 999px;
+    background: rgba(17,38,84,.10);
+  }
+  .col-empty{ align-content: center; }
+  .col.is-over .col-empty{
+    border-color: rgba(43,98,230,.35);
+    background: rgba(43,98,230,.05);
+  }
+
+  /* ---------- 工具图标渐变再实一点，四色更明确 ---------- */
+  .area-tools .tool-btn .tool-ico{
+    box-shadow:
+      0 7px 18px var(--tint, rgba(43,98,230,.14)),
+      inset 0 1px 0 rgba(255,255,255,.99),
+      inset 0 -8px 14px rgba(255,255,255,.40);
+  }
+  .area-tools .tool-btn .tool-ico svg{ stroke-width: 2.05; }
+
+
+  /* ---------- v15.1 微调 ---------- */
+  /* 看板卡片再收一档，5 列也能一屏放下 4 张 */
+  .pj{
+    padding: 7px 8px 6px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .pj .pj-title{
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: none;
+  }
+  .pj-ava{ width: 15px; height: 15px; font-size: 8.5px; }
+  .pj-meta{ margin-top: 5px; padding-top: 4px; font-size: 11px; }
+  .pj-dot{ width: 4px; height: 4px; }
+
+  /* 速记：输入框与列表之间补一点节奏 */
+  .area-notes .note-list{ margin-top: 10px; }
+  .area-notes .note-item:first-child{ padding-top: 8px; }
+
+  /* 焦点槽位补一层极淡描边，空槽也有形 */
+  .focus-slot{
+    border: 1px solid rgba(255,255,255,.90);
+    background: rgba(255,255,255,.38);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .focus-slot.has-task{
+    border-color: rgba(255,90,54,.18);
+    background: rgba(255,255,255,.66);
+  }
+
+
+  @media (max-width: 640px){
+    /* 手机上五大阶段竖排，空列不必留那么高 */
+    .col-empty{ min-height: 52px; }
+    .col-empty::before{ margin-bottom: 4px; }
+    /* 快捷入口在窄屏保持一行三列，靠字号收敛 */
+    .area-links .links{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .area-links .link-chip{ font-size: 12.5px; padding-left: 20px; }
+    .area-links .link-chip::before{ left: 8px; width: 5px; height: 5px; margin-top: -2.5px; }
+    /* 手机端任务卡内边距略收，配合新增的 meta 行 */
+    .task-item{ padding: 10px 10px 10px 11px; }
+    .task-main{ gap: 5px; }
+  }
+
+
+  @media (max-width: 640px){
+    /* 焦点槽位收一档，三条空槽不再拉长首屏 */
+    .area-focus .focus-slot{ padding: 11px 13px; min-height: 62px; gap: 3px; }
+    /* 保存状态贴近按钮行，不再悬在中间 */
+    .save-state{ margin: -4px 0 0; }
+    /* 左下同步角标降低存在感，避免压住工具卡 */
+    .wb-sync-pill{ opacity: .78; transform: scale(.96); transform-origin: left bottom; }
+    .wb-sync-pill:hover{ opacity: 1; }
+  }
+
+
+  /* 图标类子元素不接收点击，保证点击目标始终是按钮本体 */
+  .task-del svg, .task-star svg, .focus-check .box, .task-check .box{ pointer-events: none; }
+  .pj-ava{ pointer-events: none; }
+  .ttl-ico{ pointer-events: none; }
+
+  /* 页脚留白：给左下角「同步」胶囊腾位置，避免压在速记首行文字上 */
+  body{ padding-bottom: 64px; }
+  @media (max-width: 640px){ body{ padding-bottom: 52px; } }
+
+  /* 速记列表同样跟随任务卡片的高度：只在空间允许时铺满，不会把整页顶长 */
+  /* 速记列表限高规则已回退：与「查看全部」展开逻辑冲突，保留原有“最近 3 条”呈现 */
+
+
+  /* 快捷入口：色点与文字左对齐，视觉更整 */
+  .area-links .link-chip{
+    justify-content: flex-start;
+    gap: 0;
+    text-align: left;
+  }
+  @media (max-width: 430px){
+    .area-links .link-chip{ justify-content: flex-start; }
+  }
+
+  /* =========================================================
+     v16 — 光影纵深：极光背景 + 玻璃厚度（纯 CSS）
+     只改颜色 / 阴影 / 模糊 / 渐变，不动任何布局数值与功能选择器
+     ========================================================= */
+  :root{
+    --glass: rgba(255,255,255,.60);
+    --glass-strong: rgba(255,255,255,.76);
+    --glass-line: rgba(255,255,255,.90);
+    --blur: blur(20px) saturate(165%);
+    --shadow: 0 10px 40px -10px rgba(0,0,0,.08);
+    --shadow-hover: 0 18px 50px -12px rgba(43,98,230,.18);
+    --inset-glass:
+      inset 0 1px 1px rgba(255,255,255,.82),
+      inset 0 -1px 2px rgba(255,255,255,.24);
+    --aurora-shadow:
+      0 10px 40px -10px rgba(0,0,0,.08),
+      0 2px 10px -4px rgba(17,38,84,.06);
+  }
+
+  /* ===== 1. 背景：四层弥散极光（蓝 / 紫 / 青 / 薄荷） ===== */
+  html{ background: #EEF3FE; }
+
+  body{
+    background: transparent;      /* 底色交给固定极光层，滚动时不会断层 */
+    background-attachment: scroll;
+  }
+  body::before{
+    background:
+      radial-gradient(1250px 880px at 2% -10%,  #C6DAFF 0%, rgba(198,218,255,0) 66%),
+      radial-gradient(1080px 820px at 101% -6%, #E6CEFF 0%, rgba(230,206,255,0) 64%),
+      radial-gradient(900px 700px at 86% 42%,   #C9E8FF 0%, rgba(201,232,255,0) 60%),
+      radial-gradient(960px 780px at 4% 70%,    #D5DEFF 0%, rgba(213,222,255,0) 62%),
+      radial-gradient(1180px 760px at 46% 112%, #CFF2E6 0%, rgba(207,242,230,0) 64%),
+      linear-gradient(155deg, #F6FAFF 0%, #E9F1FE 42%, #F5EFFE 100%);
+    animation: auroraBreath 28s ease-in-out infinite alternate;
+  }
+  /* 呼吸只动透明度，不做位移重绘，长页也不掉帧 */
+  @keyframes auroraBreath{
+    from{ opacity: .90; }
+    to  { opacity: 1; }
+  }
+  /* 光斑层：换成更冷的蓝紫，透明度略降，避免抢内容 */
+  body::after{
+    background:
+      radial-gradient(closest-side circle at 16% 12%, rgba(112,160,255,.46), rgba(112,160,255,.14) 56%, transparent 100%),
+      radial-gradient(closest-side circle at 84% 84%, rgba(170,138,255,.40), rgba(170,138,255,.12) 56%, transparent 100%);
+  }
+
+  /* ===== 2. 大模块卡片：厚玻璃（半透明 + 高光 + 大范围柔影） ===== */
+  .card{
+    /* 上亮下暗一点点，模拟玻璃受光后的厚度差 */
+    background: linear-gradient(180deg, rgba(255,255,255,.66) 0%, rgba(255,255,255,.54) 58%, rgba(255,255,255,.50) 100%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid rgba(255,255,255,.90);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.82),
+      inset 0 -1px 2px rgba(255,255,255,.24),
+      inset 0 -26px 34px -30px rgba(17,38,84,.10),
+      0 10px 40px -10px rgba(0,0,0,.08),
+      0 2px 10px -4px rgba(17,38,84,.06);
+  }
+  .card:hover{
+    border-color: rgba(255,255,255,1);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,1),
+      inset 0 -1px 2px rgba(255,255,255,.30),
+      0 18px 52px -14px rgba(17,38,84,.16),
+      0 4px 14px -6px rgba(43,98,230,.10);
+  }
+  /* 顶缘反光更柔更长，像玻璃受光面 */
+  .card::after{
+    background: linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.10) 16%, rgba(255,255,255,0) 34%);
+    opacity: .70;
+  }
+  .card:hover::after{ opacity: .86; }
+
+  /* 今日焦点：保留一点橙色偏色，但同样透光 */
+  .card-focus{
+    background: linear-gradient(180deg, rgba(255,255,255,.68) 0%, rgba(255,252,250,.56) 60%, rgba(255,251,248,.52) 100%);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.84),
+      inset 0 -1px 2px rgba(255,255,255,.22),
+      0 10px 40px -10px rgba(0,0,0,.07),
+      0 10px 40px -22px rgba(255,90,54,.28);
+  }
+
+  /* ===== 3. 卡片内部的“小玻璃块”：看板列 / 焦点槽 / 工具卡 ===== */
+  .col,
+  .focus-slot,
+  .tool-btn{
+    background: rgba(255,255,255,.46);
+    border: 1px solid rgba(255,255,255,.86);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.78),
+      0 6px 18px -10px rgba(17,38,84,.12);
+  }
+  .col:hover,
+  .focus-slot:hover,
+  .tool-btn:hover{
+    background: rgba(255,255,255,.66);
+    border-color: rgba(255,255,255,1);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,1),
+      0 16px 38px -14px rgba(43,98,230,.24);
+  }
+  /* 看板卡片：白度一档，保证小字压在光晕上也清楚 */
+  .pj{
+    background: rgba(255,255,255,.84);
+    border: 1px solid rgba(255,255,255,.98);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,1),
+      0 4px 14px -8px rgba(17,38,84,.16);
+  }
+  .pj:hover{
+    background: rgba(255,255,255,.96);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 10px 26px -12px rgba(43,98,230,.30);
+  }
+  /* 任务行 / 速记行：同样的浮空感，幅度更小 */
+  .task-item{
+    background: rgba(255,255,255,.54);
+    border: 1px solid rgba(255,255,255,.84);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.80),
+      0 4px 14px -10px rgba(17,38,84,.14);
+  }
+  .task-item:hover{
+    background: rgba(255,255,255,.76);
+    box-shadow:
+      inset 0 1px 1px #fff,
+      0 10px 26px -12px rgba(43,98,230,.22);
+  }
+  /* 输入框：内凹一点的玻璃，和浮起的卡片形成层次差 */
+  .input-row input{
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(255,255,255,.92);
+    box-shadow:
+      inset 0 1px 2px rgba(17,38,84,.05),
+      0 2px 8px -6px rgba(17,38,84,.12);
+  }
+  .input-row input:hover{ background: rgba(255,255,255,.86); }
+  .input-row input:focus{
+    background: rgba(255,255,255,.96);
+    box-shadow:
+      inset 0 1px 2px rgba(17,38,84,.04),
+      0 0 0 3px rgba(43,98,230,.14),
+      0 6px 20px -10px rgba(43,98,230,.30);
+  }
+
+  /* ===== 4. 顶栏：一层薄玻璃 + 底部渐变分割线 ===== */
+  .topbar{
+    padding: 13px 16px;
+    border-radius: 22px;
+    background: linear-gradient(100deg, rgba(255,255,255,.90) 0%, rgba(238,243,255,.66) 46%, rgba(243,238,255,.58) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid rgba(255,255,255,.88);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.95),
+      0 16px 46px -18px rgba(17,38,84,.22),
+      0 2px 10px -6px rgba(17,38,84,.10);
+  }
+  /* 主色蓝 → 透明 的细分割线，压在顶栏内下沿 */
+  .topbar::after{
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(43,98,230,.46) 0%,
+      rgba(124,92,252,.34) 20%,
+      rgba(43,98,230,.16) 52%,
+      rgba(43,98,230,.04) 78%,
+      rgba(43,98,230,0) 100%);
+  }
+  @media (max-width: 640px){
+    .topbar{ padding: 12px 13px; border-radius: 18px; }
+    .topbar::after{ left: 13px; right: 13px; }
+  }
+
+  /* ===== 5. 脚本预览的 Markdown 表格：淡蓝紫表头 + #F0F0F0 发丝线 ===== */
+  .wb-md table{
+    background: rgba(255,255,255,.74);
+    border: 1px solid rgba(255,255,255,.95);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      0 10px 28px -18px rgba(17,38,84,.28);
+  }
+  .wb-md thead th{
+    background: linear-gradient(180deg, rgba(232,240,255,.96) 0%, rgba(243,236,255,.92) 100%);
+    color: #17233D;
+    font-weight: 800;
+    border-bottom: 1px solid #F0F0F0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.90);
+  }
+  .wb-md tbody td{
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .wb-md tbody tr:last-child td{ border-bottom: 0; }
+  .wb-md tbody tr:nth-child(even) td{ background: rgba(244,248,255,.52); }
+  .wb-md tbody tr:hover td{ background: rgba(232,240,255,.46); }
+
+  /* ===== 6. 弹窗：更大更柔的浮空阴影 ===== */
+  .wb-modal-card{
+    background: rgba(255,255,255,.74);
+    border: 1px solid rgba(255,255,255,.96);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    backdrop-filter: blur(24px) saturate(175%);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.92),
+      0 30px 90px -30px rgba(9,20,48,.34),
+      0 10px 30px -16px rgba(17,38,84,.18);
+  }
+  /* 同步胶囊跟上整体调性 */
+  .wb-sync-pill{
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(255,255,255,.94);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.90),
+      0 8px 26px -12px rgba(17,38,84,.22);
+  }
+
+  /* 320–430 窄屏兜底：输入框原来是 flex:0 0 auto + 文本固有宽度，
+     在 320px 屏会顶出 35px 横向滚动。这里只允许它压缩，不改桌面表现。 */
+  @media (max-width: 430px){
+    .input-row input{ flex: 1 1 auto; min-width: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    body::before{ animation: none; }
+  }
+
+
+  /* =========================================================
+     v17 — 企业级网格 · 纯代码视觉（全部 CSS + 内联 SVG）
+     · 8pt 网格：模块内边距 24、模块间距 24、圆角 16
+     · 降噪：阴影 0 4px 24px rgba(0,0,0,.04)、边框 rgba(0,0,0,.06)
+     · 噪点：SVG feTurbulence 以内联 data-URI 烘进 CSS 背景
+     · 插画：空状态 SVG 铺在 ::before 上，不依赖 HTML/网络
+     ========================================================= */
+  :root{
+    --gap: 24px;
+    --pad: 24px;
+
+    --radius: 16px;
+    --radius-card: 16px;
+    --radius-panel: 16px;
+    --radius-ctl: 16px;
+
+    --ink: #111111;
+    --ink-2: #1A1A1A;
+    --ink-3: #4B4B4B;
+    --ink-4: #888888;
+    --hair: #888888;
+
+    --line: rgba(0,0,0,.06);
+    --lift: 0 4px 24px rgba(0,0,0,.04);
+    --lift-hi: 0 10px 30px rgba(0,0,0,.07);
+
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+
+    /* 空状态插画：内联 SVG 编码成 data-URI，无外链、无字体内依赖 */
+    --ill-note: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 7h16l7 7v27H13z'/%3E%3Cpath d='M29 7v7h7'/%3E%3Cpath d='M19 23h11M19 30h8'/%3E%3Ccircle cx='24' cy='40' r='.9' fill='%23D1D5DB' stroke='none'/%3E%3C/svg%3E");
+    --ill-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='7' width='30' height='34' rx='3'/%3E%3Cpath d='M16 16h10M16 23h16M16 30h7'/%3E%3Cpath d='M27 32l3.4 3.4L37 29' stroke='%23C9CED6'/%3E%3C/svg%3E");
+    --ill-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 6l15 8v20l-15 8-15-8V14z'/%3E%3Cpath d='M9 14l15 8 15-8M24 22v20'/%3E%3Cpath d='M16.5 10l15 8' stroke='%23E2E5EA'/%3E%3C/svg%3E");
+    --ill-focus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 8l4.6 9.6 10.4 1.5-7.6 7.3 1.8 10.4L24 31.8 14.8 36.8l1.8-10.4L9 19.1l10.4-1.5z'/%3E%3C/svg%3E");
+    --ill-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M9 24h4M18 16v16M25 11v26M32 18v12M39 22v4'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- 1. 背景叠加噪点（极低透明度，只做质感） ---------- */
+  html::after{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    /* 噪点 = SVG feTurbulence 生成的灰度碎粒，直接写进来，不引用任何外部文件 */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    background-size: 170px 170px;
+    opacity: .55;
+    /* 不用 multiply：灰度噪点乘到底色上会被压平，颗粒反而看不见 */
+    mix-blend-mode: normal;
+    /* 反转灰阶：亮色颗粒叠在浅色背景上才看得见，同时不会发灰 */
+    filter: invert(1);
+  }
+  @media (prefers-reduced-transparency: reduce){ html::after{ display: none; } }
+
+  /* ---------- 2. 骨骼：模块 24 内边距 / 24 间距 / 统一 16 圆角 ---------- */
+  body{ padding: 24px clamp(16px, 2.4vw, 40px) 64px; }
+  .layout{ gap: var(--gap); }
+  .topbar{ margin-bottom: var(--gap); gap: 16px; }
+  .card{ padding: var(--pad); border-radius: 16px; }
+  .card-head{ margin-bottom: 20px; gap: 12px; }
+  .card-title{ font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+  .card-title .ico{ width: 18px; height: 18px; stroke-width: 1.9; }
+  .hd-sub{ font-size: 12px; line-height: 1.6; color: var(--hair); }
+  .tag{ border-radius: 8px; font-size: 12px; line-height: 1.6; color: var(--hair); }
+
+  h1{ font-size: clamp(24px, 2.1vw, 32px); font-weight: 800; color: #111; letter-spacing: -.03em; line-height: 1.2; }
+  .brand-sub, .brand-text p{ font-size: 12px; line-height: 1.6; color: var(--hair); }
+  .ver{ border-radius: 6px; font-size: 11px; }
+
+  /* 所有控件同圆角：输入框 / 按钮 / 下拉 / 大卡片 / 小卡片 */
+  .btn,
+  .input-row input,
+  .input-row .btn-primary,
+  .link-chip,
+  .pj,
+  .col,
+  .focus-slot,
+  .tool-btn,
+  .task-item,
+  .note-item,
+  .empty,
+  .col-empty,
+  .wb-modal-card,
+  .wb-textarea,
+  .wb-select,
+  .wb-modal .btn{
+    border-radius: 16px;
+  }
+  /* 小控件（20–24px 高的胶囊）用 8px，保持同心视觉比 */
+  .tag, .count, .fold-chev, .task-del, .note-more{ border-radius: 8px; }
+
+  /* ---------- 3. 降噪：统一 1px rgba(0,0,0,.06) 细边 + 弥散阴影 ---------- */
+  .card{
+    border: 1px solid var(--line);
+    box-shadow: var(--lift);
+    background: rgba(255,255,255,.72);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+  .card:hover{
+    border-color: rgba(0,0,0,.09);
+    box-shadow: var(--lift-hi);
+  }
+  .card::after{ opacity: .38; }
+  .card:hover::after{ opacity: .46; }
+  .card-focus{
+    background: rgba(255,255,255,.74);
+    border-color: var(--line);
+    box-shadow: var(--lift);
+  }
+
+  .col,
+  .focus-slot,
+  .tool-btn{
+    background: rgba(255,255,255,.62);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(0,0,0,.025);
+  }
+  .col:hover,
+  .focus-slot:hover,
+  .tool-btn:hover{
+    background: rgba(255,255,255,.92);
+    border-color: rgba(0,0,0,.10);
+    box-shadow: var(--lift);
+  }
+  .pj{ border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0,0,0,.03); }
+  .pj:hover{ box-shadow: 0 6px 18px rgba(0,0,0,.06); border-color: rgba(0,0,0,.10); }
+  .task-item{
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 3px rgba(0,0,0,.02);
+    border-radius: 16px;
+  }
+  .task-item:hover{ border-color: rgba(0,0,0,.10); box-shadow: 0 6px 18px rgba(0,0,0,.05); }
+  .input-row input{
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.03);
+    border-radius: 16px;
+  }
+  .input-row input:focus{
+    border-color: rgba(43,98,230,.42);
+    box-shadow: 0 0 0 3px rgba(43,98,230,.12);
+  }
+  .note-item{ border: 1px solid var(--line); border-left: 3px solid rgba(43,98,230,.55); }
+  .btn{ border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(0,0,0,.03); }
+  .btn-primary{ border-color: transparent; box-shadow: 0 4px 14px rgba(43,98,230,.20); }
+  .topbar{ border-color: var(--line); box-shadow: var(--lift); border-radius: 16px; }
+  .wb-modal-card{ border: 1px solid var(--line); box-shadow: 0 20px 60px -24px rgba(17,38,84,.28); }
+
+  /* ---------- 4. 顶栏：去掉重渐变，一条头发丝分割线 ---------- */
+  .topbar{
+    background: rgba(255,255,255,.80);
+    padding: 18px 24px;
+    border-radius: 16px;
+  }
+  .topbar::after{
+    left: 24px; right: 24px;
+    background: linear-gradient(90deg, rgba(43,98,230,.34) 0%, rgba(0,0,0,.05) 46%, rgba(0,0,0,0) 100%);
+  }
+
+  /* ---------- 5. AI 工具卡：全部纯白半透明，图标框绝对一致 ---------- */
+  .area-tools .tool-btn{
+    background: rgba(255,255,255,.86);
+    border: 1px solid var(--line);
+    padding: 22px 16px 18px;
+    gap: 10px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .area-tools .tool-btn::before{ display: none; }        /* 去掉四色光晕，回到干净白 */
+  .area-tools .tool-btn:hover{
+    background: #fff;
+    border-color: rgba(0,0,0,.10);
+    box-shadow: var(--lift-hi);
+    transform: translateY(-2px);
+  }
+  /* 图标外框：统一 56×56 / 16px 圆角 / 同一条细边，只保留图标本身的品牌色 */
+  .area-tools .tool-btn .tool-ico{
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(0,0,0,.03);
+    color: var(--tc, #2B62E6);
+  }
+  .area-tools .tool-btn .tool-ico svg{ width: 26px; height: 26px; stroke-width: 1.9; }
+  .area-tools .tool-btn:hover .tool-ico{
+    transform: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  }
+  /* 四张卡行高绝对对齐：标题行固定、底注对齐到底，图表贴在这两者之间 */
+  .area-tools .tool-btn{
+    display: grid;
+    grid-template-rows: 56px auto minmax(24px, auto) auto;
+    align-content: start;
+    justify-items: center;
+    align-items: center;
+    text-align: center;
+    row-gap: 8px;
+  }
+  .area-tools .tool-btn > .tool-ico{ grid-row: 1; }
+  .area-tools .tool-btn > span:not(.tool-ico):not(.tool-sub){ grid-row: 2; }
+  .area-tools .tool-btn .tool-fx{
+    grid-row: 3;
+    align-self: center;
+    width: 100%;
+    max-width: 132px;
+    height: 24px;
+    margin: 0;
+    display: block;
+    overflow: visible;
+  }
+  .area-tools .tool-btn > .tool-sub{ grid-row: 4; align-self: end; }
+  .tool-sub{ font-size: 12px; line-height: 1.6; color: var(--hair); }
+
+  /* ---------- 6. 空状态：极简线条插画（::before 铺 SVG） ---------- */
+  .empty,
+  .col-empty{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 132px;
+    padding: 20px 16px;
+    border: 1px dashed rgba(0,0,0,.08);
+    border-radius: 16px;
+    background: rgba(255,255,255,.34);
+    color: var(--hair);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .empty::before,
+  .col-empty::before{
+    content: "";
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border-radius: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 7h16l7 7v27H13z'/%3E%3Cpath d='M29 7v7h7'/%3E%3Cpath d='M19 23h11M19 30h8'/%3E%3C/svg%3E") center / 48px 48px no-repeat;
+    opacity: .95;
+  }
+  .area-board .col-empty{
+    min-height: 104px;
+    padding: 14px 8px;
+    gap: 8px;
+    border-style: dotted;
+    border-color: rgba(0,0,0,.10);
+    background: rgba(255,255,255,.30);
+    font-size: 11.5px;
+    color: #A9AFB9;
+  }
+  /* 第一列要放下两行提示，给多一点高度，避免五列下沿参差 */
+  .area-board .col:first-child .col-empty{ min-height: 124px; }
+  .area-board .col-empty::before{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 6l15 8v20l-15 8-15-8V14z'/%3E%3Cpath d='M9 14l15 8 15-8M24 22v20'/%3E%3Cpath d='M16.5 10l15 8' stroke='%23E2E5EA'/%3E%3C/svg%3E"); width: 40px; height: 40px; background-size: 40px 40px; }
+  .area-board .col:first-child .col-empty::before{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 7h16l7 7v27H13z'/%3E%3Cpath d='M29 7v7h7'/%3E%3Cpath d='M19 23h11M19 30h8'/%3E%3C/svg%3E"); }
+  .area-notes .empty::before{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='7' width='30' height='34' rx='3'/%3E%3Cpath d='M16 16h10M16 23h16M16 30h7'/%3E%3Cpath d='M27 32l3.4 3.4L37 29' stroke='%23C9CED6'/%3E%3C/svg%3E"); }
+  /* 焦点空槽：小星标 + 一行灰字，左对齐成列，保持三格网格的横线 */
+  .focus-slot:not(.has-task){
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 96px;
+  }
+  .focus-slot:not(.has-task)::before{
+    content: "";
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px dashed rgba(0,0,0,.10);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23D1D5DB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 8l4.6 9.6 10.4 1.5-7.6 7.3 1.8 10.4L24 31.8 14.8 36.8l1.8-10.4L9 19.1l10.4-1.5z'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+    background-color: rgba(255,255,255,.55);
+  }
+  .focus-slot .slot-empty{
+    font-size: 12px;
+    color: var(--hair);
+    line-height: 1.6;
+  }
+
+  /* ---------- 7. 看板卡片：右下角负责人头像位 ---------- */
+  .pj{ padding-bottom: 26px; }
+  .pj-meta .pj-own{
+    position: absolute;
+    right: 8px;
+    bottom: 7px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+    color: #fff;
+    background: #7BA7F7;
+    box-shadow: 0 0 0 1.5px #fff;
+    pointer-events: none;
+    user-select: none;
+  }
+  /* .pj-meta 不是定位元素（absolute 会跑到卡片上），直接用卡片作为参照 */
+  .pj-meta.has-own{ padding-right: 20px; }
+
+  /* ---------- 8. 正文统一行高 ---------- */
+  p, li, span, label, td, th, .task-main, .pj-title, .note-text, .focus-text{ line-height: 1.6; }
+  .task-main{ font-size: 14px; color: var(--ink-2); }
+  .tmeta, .ttag{ font-size: 12px; line-height: 1.6; color: var(--hair); }
+
+  /* ---------- 9. 响应式：手机上仍守 16 间距 / 16 内边距 ---------- */
+  @media (max-width: 640px){
+    body{ padding: 16px 16px 52px; }
+    :root{ --gap: 16px; --pad: 16px; }
+    .card{ padding: 16px; border-radius: 16px; }
+    .topbar{ padding: 14px 16px; }
+    .topbar::after{ left: 16px; right: 16px; }
+    .card-title{ font-size: 17px; }
+    .area-tools .tool-btn{ padding: 18px 12px 14px; grid-template-rows: 48px auto minmax(20px, auto) auto; }
+    .area-tools .tool-btn .tool-ico{ width: 48px; height: 48px; border-radius: 14px; }
+    .area-tools .tool-btn .tool-ico svg{ width: 24px; height: 24px; }
+    .area-tools .tool-btn .tool-fx{ height: 20px; max-width: 110px; }
+    .focus-slot:not(.has-task){ min-height: 88px; }
+    .empty, .col-empty{ min-height: 118px; }
+    .area-board .col-empty{ min-height: 88px; }
+    .col{ padding: 14px; }
+    .pj{ padding-bottom: 24px; }
+  }
+  /* =========================================================
+     v19 — 外链跳转台：说明条 / 外链卡片 / 复制反馈
+     纯前端，无任何网络依赖
+     ========================================================= */
+
+  /* 顶部说明条 */
+  .wb-note{
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(43,98,230,.055);
+    border: 1px solid rgba(43,98,230,.12);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #3A4A6B;
+  }
+  .wb-note-ico{
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px; height: 20px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: rgba(43,98,230,.12);
+    color: #2B62E6;
+  }
+
+  /* 输入区下面的操作条 */
+  .wb-bar{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 4px;
+    flex-wrap: wrap;
+  }
+  .wb-mute{
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 11.5px;
+    color: #9AA3B2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wb-mute.is-on{ color: #23795A; font-weight: 600; }
+  .wb-mini{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(17,38,84,.09);
+    background: rgba(255,255,255,.82);
+    color: #59637A;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+  }
+  .wb-mini:hover{ background: #fff; border-color: rgba(43,98,230,.26); color: #2B62E6; }
+  .wb-mini:active{ transform: scale(.96); }
+  .wb-mini svg{ flex: none; opacity: .8; }
+
+  /* 分区标题 */
+  .wb-sect{ margin-top: 18px; }
+  .wb-sect-hd{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    color: #8A93A3;
+  }
+  .wb-sect-hd em{
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #B4BCC9;
+  }
+  .wb-sect-hd::after{
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(17,38,84,.07), rgba(17,38,84,0));
+  }
+
+  /* 外链卡片 */
+  .wb-links{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(286px, 1fr));
+    gap: 10px;
+  }
+  .wb-link{
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(17,38,84,.075);
+    box-shadow: 0 2px 10px rgba(17,38,84,.035);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    overflow: hidden;
+  }
+  .wb-link::before{
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #2B62E6, #7C5CFC);
+    opacity: 0;
+    transition: opacity .18s ease;
+  }
+  .wb-link:hover{
+    border-color: rgba(43,98,230,.28);
+    box-shadow: 0 8px 22px rgba(43,98,230,.10);
+    transform: translateY(-1px);
+  }
+  .wb-link:hover::before{ opacity: 1; }
+  .wb-link.is-internal{
+    background: rgba(255,250,248,.9);
+    border-style: dashed;
+    border-color: rgba(255,90,54,.22);
+  }
+  .wb-link.is-internal:hover{ border-color: rgba(255,90,54,.4); box-shadow: 0 6px 18px rgba(255,90,54,.08); }
+  .wb-link.is-internal .wb-link-go:hover .wb-link-name{ color: #E4502C; }
+
+  .wb-link-go{
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    padding: 11px 6px 11px 13px;
+    border: 0;
+    background: none;
+    text-align: left;
+    text-decoration: none;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 14px 0 0 14px;
+  }
+  .wb-link-name{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1F2A44;
+    line-height: 1.4;
+  }
+  .wb-link-go:hover .wb-link-name{ color: #2B62E6; }
+  .wb-link-ext{
+    flex: none;
+    display: inline-flex;
+    color: #9AA3B2;
+    transition: color .18s ease, transform .18s ease;
+  }
+  .wb-link-go:hover .wb-link-ext{ color: #2B62E6; transform: translate(1px,-1px); }
+  .wb-link-desc{
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #8A93A3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding-right: 2px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .wb-link-side{
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 10px 7px 0 0;
+    align-self: flex-start;
+  }
+  .wb-link-tag{
+    flex: none;
+    display: inline-block;
+    margin-left: 5px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: rgba(17,38,84,.05);
+    color: #8A93A3;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .wb-link-copy{
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 4px 3px 3px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: none;
+    color: #A3ABBA;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .wb-link-copy:hover{
+    background: rgba(43,98,230,.07);
+    border-color: rgba(43,98,230,.16);
+    color: #2B62E6;
+  }
+  .wb-link-copy svg{ flex: none; width: 13px; height: 13px; }
+  .wb-link-copy-t{ display: none; }
+
+  @media (min-width: 641px){
+    .wb-link-copy-t{ display: inline; }
+  }
+
+  /* 唤起按钮：整行、醒目 */
+  .wb-run-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    height: 44px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2B62E6, #6B4FF0);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(43,98,230,.26);
+    transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  .wb-run-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 24px rgba(43,98,230,.32); }
+  .wb-run-btn:active{ transform: translateY(0) scale(.992); filter: brightness(.96); }
+  .wb-run-btn svg{ flex: none; }
+  .wb-under{
+    margin: 8px 0 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #9AA3B2;
+    text-align: center;
+  }
+  .wb-under code{
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(17,38,84,.055);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #5A6B8C;
+  }
+
+  /* 顶部红线提示条 */
+  .wb-note-k{
+    background: rgba(255,90,54,.05);
+    border-color: rgba(255,90,54,.16);
+    color: #7A3A28;
+  }
+  .wb-note-k .wb-note-ico{
+    background: rgba(255,90,54,.12);
+    color: #E4502C;
+  }
+  .wb-note-k b{ color: #C9401F; }
+
+  /* 唤起结果卡片 */
+  .wb-ok, .wb-fail{
+    padding: 13px 14px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.95);
+    border: 1px solid rgba(17,38,84,.075);
+  }
+  .wb-ok{
+    background: rgba(236,248,242,.92);
+    border-color: rgba(42,167,117,.24);
+  }
+  .wb-ok h4, .wb-fail h4{
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1F2A44;
+  }
+  .wb-ok h4{ color: #1C6E52; }
+  .wb-fail h4{ color: #B4441F; }
+  .wb-ok-p{
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #63708A;
+  }
+  .wb-ok-p:last-child{ margin-bottom: 0; }
+  .wb-code-pre{
+    margin: 8px 0 10px;
+    padding: 11px 12px;
+    max-height: 190px;
+    overflow: auto;
+    border-radius: 10px;
+    background: #1E2433;
+    color: #D6DDEA;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .wb-hint-tight{ margin-top: 4px; }
+  .wb-result .wb-input{
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    height: 38px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(17,38,84,.12);
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    color: #1F2A44;
+  }
+  .wb-result .wb-input:focus{
+    outline: none;
+    border-color: rgba(43,98,230,.5);
+    box-shadow: 0 0 0 3px rgba(43,98,230,.1);
+  }
+  .wb-result .wb-label{
+    display: block;
+    margin: 2px 0 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7B8494;
+  }
+  .wb-chips{ gap: 6px; }
+  .wb-chips .wb-chip{
+    padding: 0 11px;
+    font-size: 12px;
+    height: 32px;
+  }
+
+  /* 轻提示 */
+  .wb-flash{
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(236,248,242,.9);
+    border: 1px solid rgba(42,167,117,.2);
+    color: #23795A;
+    font-size: 12px;
+    line-height: 1.5;
+    animation: wbFlashIn .22s ease;
+  }
+  @keyframes wbFlashIn{
+    from{ opacity: 0; transform: translateY(-3px); }
+    to{ opacity: 1; transform: none; }
+  }
+
+  /* 紧凑版输入框 */
+  .wb-ta-sm{ min-height: 76px; }
+  .wb-quick-flat{ margin-top: 0; }
+
+  @media (max-width: 640px){
+    .wb-links{ grid-template-columns: 1fr; gap: 9px; }
+    .wb-note{ font-size: 12px; padding: 9px 11px; margin-bottom: 14px; }
+    .wb-link-go{ padding: 10px 8px 10px 12px; }
+    .wb-link-name{ font-size: 13px; }
+    .wb-link-copy span{ display: none; }
+    .wb-link-copy{ padding: 4px 6px; }
+    .wb-bar{ gap: 5px; }
+    .wb-mute{ flex-basis: 100%; order: -1; margin-bottom: 2px; }
+    .wb-sect{ margin-top: 15px; }
+  }
+
+
+  /* 完成态：日志自动收起，留一个折叠入口，结果区顶上来 */
+  .wb-run.is-done .wb-spinner{ display: none; }
+  .wb-run.is-done .wb-run-text{ color: #23795A; }
+  .wb-run.is-done .wb-prog i{ background: linear-gradient(90deg,#2AA775,#5BC79A); }
+  .wb-run.is-done .wb-steps{ display: none; }
+  .wb-run.is-done.show-logs .wb-steps{ display: flex; max-height: 150px; }
+  .wb-log-toggle{
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 11.5px;
+    color: #8C93A3;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .wb-log-toggle:hover{ color: #57607A; }
 </style>
 </head>
 <body>
@@ -2653,7 +4140,10 @@
   <header class="topbar">
     <div class="brand">
       <div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" width="22" height="22"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg></div>
-      <h1>内容组工作台</h1>
+      <div class="brand-text">
+        <h1>内容组工作台<span class="ver" title="当前界面版本">v2.0</span></h1>
+        <p class="brand-sub">汽车信息流 · 脚本 / 拍摄 / 剪辑一站式协作</p>
+      </div>
     </div>
     <div class="topbar-actions">
       <span class="save-state" id="saveState" role="status" aria-live="polite" hidden></span>
@@ -2671,7 +4161,8 @@
     <!-- ===== 今日焦点 ===== -->
     <section class="card card-focus area-focus">
       <div class="card-head">
-        <div class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/></svg>今日焦点</div>
+        <div class="card-title"><span class="ttl-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/></svg></span>今日焦点</div>
+        <span class="hd-sub">只放今天必须交付的三件事</span>
         <span class="tag">最多 3 条</span>
       </div>
       <div class="focus-slots">
@@ -2687,14 +4178,15 @@
     <!-- ===== AI工具区（C 位） ===== -->
     <section class="card area-tools">
       <div class="card-head">
-        <div class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>AI 工具区</div>
-        <span class="tag">功能占位</span>
+        <div class="card-title"><span class="ttl-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>AI 工具区</div>
+        <span class="hd-sub">4 个入口 · 网页常驻，重活交给本机客户端</span>
+        <span class="tag">深链接</span>
       </div>
       <div class="tools-grid">
-        <button class="tool-btn" type="button" data-tool="video-dl" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span><span>网上下载视频</span></button>
-        <button class="tool-btn" type="button" data-tool="stt" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5V8.5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 16.5h4.5"/></svg></span><span>视频转文字</span></button>
-        <button class="tool-btn" type="button" data-tool="scrape" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V9"/><path d="M17 20v-8"/></svg></span><span>抓取后台数据</span></button>
-        <button class="tool-btn" type="button" data-tool="script" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 4V2"/><path d="M15 10V8"/><path d="M11.5 6H9.5"/><path d="M20.5 6h-2"/><path d="M18.4 8.4l1.4 1.4"/><path d="M11.6 3.6L13 5"/><path d="M3 21l9.5-9.5"/><path d="M17.8 12.6l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span>视频脚本生成</span></button>
+        <button class="tool-btn" type="button" data-tool="video-dl" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span><span>网上下载视频</span><span class="tool-sub">粘链接 · 唤本机下载</span></button>
+        <button class="tool-btn" type="button" data-tool="stt" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5V8.5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 16.5h4.5"/></svg></span><span>视频转文字</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><rect x="0" y="10" width="2.5" height="4" rx="1.25" fill="#C9D4F0"/><rect x="5.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="11" y="4" width="2.5" height="16" rx="1.25" fill="#7C5CFC"/><rect x="16.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="22" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="27.5" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="33" y="9" width="2.5" height="6" rx="1.25" fill="#C9D4F0"/><rect x="38.5" y="5" width="2.5" height="14" rx="1.25" fill="#8E74F0"/><rect x="44" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="49.5" y="3" width="2.5" height="18" rx="1.25" fill="#7C5CFC"/><rect x="55" y="7" width="2.5" height="10" rx="1.25" fill="#B9C7EC"/><rect x="60.5" y="10" width="2.5" height="4" rx="1.25" fill="#CDD7F2"/><rect x="66" y="4" width="2.5" height="16" rx="1.25" fill="#8E74F0"/><rect x="71.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="77" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="82.5" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="88" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="93.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="99" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="104.5" y="5" width="2.5" height="14" rx="1.25" fill="#B9C7EC"/><rect x="110" y="8" width="2.5" height="8" rx="1.25" fill="#C9D4F0"/><rect x="115.5" y="10" width="2.5" height="4" rx="1.25" fill="#D5DDF3"/></svg><span class="tool-sub">给路径 · 唤本机转写</span></button>
+        <button class="tool-btn" type="button" data-tool="scrape" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V9"/><path d="M17 20v-8"/></svg></span><span>抓取后台数据</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="fxLine" x1="0" y1="24" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC98A" stop-opacity=".55"/><stop offset="1" stop-color="#D97C1E" stop-opacity="1"/></linearGradient><linearGradient id="fxArea" x1="0" y1="24" x2="0" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D97C1E" stop-opacity="0"/><stop offset="1" stop-color="#F2A54E" stop-opacity=".26"/></linearGradient></defs><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5 L118 24 L2 24 Z" fill="url(#fxArea)"/><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5" stroke="url(#fxLine)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="3.5" r="2.6" fill="#fff" stroke="#D97C1E" stroke-width="1.8"/></svg><span class="tool-sub">唤本机读后台</span></button>
+        <button class="tool-btn" type="button" data-tool="script" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 4V2"/><path d="M15 10V8"/><path d="M11.5 6H9.5"/><path d="M20.5 6h-2"/><path d="M18.4 8.4l1.4 1.4"/><path d="M11.6 3.6L13 5"/><path d="M3 21l9.5-9.5"/><path d="M17.8 12.6l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span>视频脚本生成</span><span class="tool-sub">零成本 · 免 API Key</span></button>
       </div>
 
     </section>
@@ -2705,7 +4197,8 @@
     <!-- ===== 任务 ===== -->
     <section class="card area-tasks">
       <div class="card-head">
-        <button class="card-title card-fold" type="button" id="taskFoldBtn" aria-expanded="true" aria-controls="taskBody" title="点一下折叠／展开任务区"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 5.5l1.2 1.2L7.6 4.3"/><path d="M4 11.5l1.2 1.2L7.6 10.3"/><path d="M4 17.5l1.2 1.2L7.6 16.3"/></svg>任务<span class="fold-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></span></button>
+        <button class="card-title card-fold" type="button" id="taskFoldBtn" aria-expanded="true" aria-controls="taskBody" title="点一下折叠／展开任务区"><span class="ttl-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 5.5l1.2 1.2L7.6 4.3"/><path d="M4 11.5l1.2 1.2L7.6 10.3"/><path d="M4 17.5l1.2 1.2L7.6 16.3"/></svg></span>任务<span class="fold-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></span></button>
+        <span class="hd-sub" id="taskProgress">今日进度 0/0</span>
         <span class="tag" id="taskTodoBadge">待办 0</span>
       </div>
       <div class="task-body" id="taskBody">
@@ -2722,7 +4215,8 @@
     <!-- ===== 项目看板 ===== -->
     <section class="card area-board">
       <div class="card-head">
-        <div class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><rect x="3" y="3.5" width="5" height="17" rx="1.6"/><rect x="9.5" y="3.5" width="5" height="11" rx="1.6"/><rect x="16" y="3.5" width="5" height="14" rx="1.6"/></svg>项目看板</div>
+        <div class="card-title"><span class="ttl-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><rect x="3" y="3.5" width="5" height="17" rx="1.6"/><rect x="9.5" y="3.5" width="5" height="11" rx="1.6"/><rect x="16" y="3.5" width="5" height="14" rx="1.6"/></svg></span>项目看板</div>
+        <span class="hd-sub" id="boardTotal">共 0 个项目</span>
         <span class="tag">汽车广告 / 教程视频</span>
       </div>
       <div class="input-row">
@@ -2759,7 +4253,8 @@
     <!-- ===== 速记 ===== -->
     <section class="card area-notes">
       <div class="card-head">
-        <div class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><path d="M16.5 3.9a2.1 2.1 0 0 1 3 3L8 18.4l-4 1 1-4z"/><path d="M14.8 5.6l3 3"/></svg>速记</div>
+        <div class="card-title"><span class="ttl-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><path d="M16.5 3.9a2.1 2.1 0 0 1 3 3L8 18.4l-4 1 1-4z"/><path d="M14.8 5.6l3 3"/></svg></span>速记</div>
+        <span class="hd-sub" id="noteTotal">共 0 条</span>
         <span class="tag">回车即存</span>
       </div>
       <div class="input-row">
@@ -2775,7 +4270,8 @@
     <!-- ===== 快捷入口 ===== -->
     <section class="card area-links">
       <div class="card-head">
-        <div class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" width="15" height="15"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/></svg>快捷入口</div>
+        <div class="card-title"><span class="ttl-ico"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/></svg></span>快捷入口</div>
+        <span class="hd-sub">3 个团队常用站点</span>
         <span class="tag">常用外链</span>
       </div>
       <div class="links">
@@ -2791,7 +4287,7 @@
 
 <!-- =========================================================
      AI 工具弹窗（隐藏，点工具卡时才出现）
-     只做前端面板与流程骨架，不含真实解析/下载/抓取逻辑
+     v20：三个工具面板通过 workbuddy:// 深链接唤起本机客户端
      ========================================================= -->
 <div class="wb-modal" id="toolModal" hidden aria-hidden="true">
   <div class="wb-modal-mask" data-close="1"></div>
@@ -2812,71 +4308,151 @@
     <div class="wb-modal-body" id="toolModalBody">
 
       <!-- ① 网上下载视频 -->
+      <!-- ① 网上下载视频 -->
+      <!-- ① 网上下载视频 -->
       <section class="wb-panel" data-panel="video-dl" hidden>
-        <label class="wb-label" for="dlLinks">视频分享链接</label>
-        <textarea class="wb-textarea" id="dlLinks" rows="6" spellcheck="false"
-          placeholder="粘贴一个或多个短视频分享链接，每行一个&#10;例如：&#10;https://v.douyin.com/xxxxxx/&#10;https://www.kuaishou.com/short-video/xxxxxx"></textarea>
-        <p class="wb-hint"><span class="wb-count" id="dlCount">0 行</span> · 支持抖音 / 快手 / 小红书 / 视频号分享链接</p>
+        <div class="wb-note wb-note-k">
+          <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span>
+          <span>点击后将在本地唤起 <b>WorkBuddy 客户端</b>执行，前提是您已在该电脑上安装并登录 WorkBuddy。</span>
+        </div>
+
+        <label class="wb-label" for="dlLinks">视频分享链接 <span class="wb-opt">每行一个，可批量</span></label>
+        <textarea class="wb-textarea" id="dlLinks" rows="4" spellcheck="false"
+          placeholder="https://v.douyin.com/xxxxxx/&#10;https://www.kuaishou.com/short-video/xxxxxx"></textarea>
+        <div class="wb-bar">
+          <span class="wb-mute" id="dlState">还没粘链接</span>
+          <button class="wb-mini" type="button" id="dlPaste">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M15 5.5V4.4A1.4 1.4 0 0 0 13.6 3H4.4A1.4 1.4 0 0 0 3 4.4v9.2A1.4 1.4 0 0 0 4.4 15h1.1"/></svg>
+            粘贴
+          </button>
+          <button class="wb-mini" type="button" data-clear="dlLinks">清空</button>
+        </div>
+
+        <div class="wb-grid2">
+          <div class="wb-field">
+            <label class="wb-label" for="dlQuality">清晰度</label>
+            <select class="wb-input wb-select" id="dlQuality">
+              <option value="best">最好（原片）</option>
+              <option value="1080">1080p</option>
+              <option value="720">720p</option>
+              <option value="audio">只取音频</option>
+            </select>
+          </div>
+          <div class="wb-field">
+            <label class="wb-label" for="dlOut">保存位置 <span class="wb-opt">选填</span></label>
+            <input class="wb-input" type="text" id="dlOut" placeholder="默认 ~/Downloads/WorkBuddy素材" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <button class="wb-run-btn" type="button" id="dlRun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
+          唤起 WorkBuddy 下载
+        </button>
+        <p class="wb-under">拼成 <code>workbuddy://</code> 深链接交给系统。没装客户端或系统拦了，下面会出现备选方案。</p>
+
+        <div class="wb-sect">
+          <div class="wb-sect-hd">没唤起？用网页版解析<em>3 个站点</em></div>
+          <div class="wb-links" id="dlLinks1"></div>
+        </div>
       </section>
 
       <!-- ② 视频转文字 -->
       <section class="wb-panel" data-panel="stt" hidden>
-        <div class="wb-drop" id="sttDrop" tabindex="0" role="button" aria-label="点击选择视频文件，或把文件拖拽到此处">
-          <span class="wb-drop-ico" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15.5v2.7A1.8 1.8 0 0 0 5.8 20h12.4a1.8 1.8 0 0 0 1.8-1.8v-2.7"/></svg>
-          </span>
-          <span class="wb-drop-title">将视频文件拖拽到此处，或点击上传</span>
-          <span class="wb-drop-sub" id="sttFileInfo">支持 mp4 / mov / m4v · 单个文件建议 2GB 以内</span>
-          <input type="file" id="sttFile" accept="video/*" hidden>
+        <div class="wb-note wb-note-k">
+          <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span>
+          <span>点击后将在本地唤起 <b>WorkBuddy 客户端</b>执行，前提是您已在该电脑上安装并登录 WorkBuddy。</span>
         </div>
-        <label class="wb-check">
-          <input type="checkbox" id="sttSpeaker">
-          <span>区分说话人（多人对话时更准）</span>
-        </label>
+
+        <label class="wb-label" for="sttPath">本机视频路径</label>
+        <input class="wb-input" type="text" id="sttPath"
+          placeholder="/Users/你的用户名/Movies/山海T1切片.mp4" autocomplete="off" spellcheck="false">
+        <p class="wb-hint">网页读不到你硬盘上的文件，也弹不出系统选择框——这是浏览器的硬限制。手动把路径粘进来即可（访达里右键「拷贝为路径名」）。</p>
+
+        <div class="wb-grid2">
+          <div class="wb-field">
+            <label class="wb-label" for="sttModel">模型</label>
+            <select class="wb-input wb-select" id="sttModel">
+              <option value="base">base · 快，够用</option>
+              <option value="small" selected>small · 推荐</option>
+              <option value="medium">medium · 更准但慢</option>
+            </select>
+          </div>
+          <div class="wb-field">
+            <label class="wb-label" for="sttLang">语言</label>
+            <select class="wb-input wb-select" id="sttLang">
+              <option value="zh" selected>中文</option>
+              <option value="en">英文</option>
+              <option value="auto">自动识别</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="wb-run-btn" type="button" id="sttRun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
+          唤起 WorkBuddy 转写
+        </button>
+        <p class="wb-under">转写在本机 CPU 上跑，文件不出这台电脑。首次用某个模型会自动下载一次。</p>
+
+        <div class="wb-sect">
+          <div class="wb-sect-hd">没唤起？用在线转写<em>3 个站点</em></div>
+          <div class="wb-links" id="sttLinks1"></div>
+        </div>
+        <div class="wb-sect">
+          <div class="wb-sect-hd">转完了<em>回来排分镜</em></div>
+          <div class="wb-links" id="sttLinks2"></div>
+        </div>
       </section>
 
       <!-- ③ 抓取后台数据 -->
       <section class="wb-panel" data-panel="scrape" hidden>
-        <div class="wb-field">
-          <label class="wb-label" for="scrapeAccount">账号</label>
-          <input class="wb-input" type="text" id="scrapeAccount" placeholder="抖音号 / 快手号 / 小红书号" autocomplete="off">
+        <div class="wb-note wb-note-k">
+          <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span>
+          <span>点击后将在本地唤起 <b>WorkBuddy 客户端</b>执行，前提是您已在该电脑上安装并登录 WorkBuddy。</span>
         </div>
-        <div class="wb-field">
-          <label class="wb-label">抓取时间区间</label>
-          <div class="wb-range">
-            <div class="wb-range-item">
-              <span class="wb-range-tag">开始</span>
-              <input class="wb-input" type="date" id="scrapeStart" aria-label="开始日期">
-            </div>
-            <span class="wb-range-sep" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M14 7l5 5-5 5"/></svg>
-            </span>
-            <div class="wb-range-item">
-              <span class="wb-range-tag">结束</span>
-              <input class="wb-input" type="date" id="scrapeEnd" aria-label="结束日期">
-            </div>
-          </div>
-          <div class="wb-quick" id="scrapeQuick">
-            <button class="wb-chip" type="button" data-days="7">近 7 天</button>
-            <button class="wb-chip" type="button" data-days="14">近 14 天</button>
-            <button class="wb-chip" type="button" data-days="30">近 30 天</button>
-            <span class="wb-rangelen" id="scrapeLen">共 7 天</span>
-          </div>
-        </div>
-        <div class="wb-field">
-          <label class="wb-label">数据维度</label>
-          <div class="wb-chips" id="scrapeDims">
-            <button class="wb-chip is-on" type="button" data-dim="play">播放量</button>
-            <button class="wb-chip is-on" type="button" data-dim="like">点赞</button>
-            <button class="wb-chip is-on" type="button" data-dim="comment">评论</button>
-            <button class="wb-chip is-on" type="button" data-dim="share">转发</button>
-            <button class="wb-chip" type="button" data-dim="fans">涨粉</button>
-          </div>
-        </div>
-        <p class="wb-hint">抓取结果会整理成表格，可直接粘进复盘文档。</p>
-      </section>
 
-      <!-- ④ 视频脚本生成（零成本指令拼装器） -->
+        <div class="wb-field">
+          <label class="wb-label">平台</label>
+          <div class="wb-chips" id="scrapePlat">
+            <button class="wb-chip is-on" type="button" data-plat="douyin">抖音创作中心</button>
+            <button class="wb-chip" type="button" data-plat="juliang">巨量算数</button>
+            <button class="wb-chip" type="button" data-plat="feigua">飞瓜数据</button>
+            <button class="wb-chip" type="button" data-plat="kuaishou">快手磁力聚星</button>
+            <button class="wb-chip" type="button" data-plat="xhs">小红书创作</button>
+          </div>
+        </div>
+
+        <div class="wb-grid2">
+          <div class="wb-field">
+            <label class="wb-label" for="scrapeAccounts">账号 <span class="wb-opt">每行一个</span></label>
+            <textarea class="wb-textarea wb-ta-sm" id="scrapeAccounts" rows="2" spellcheck="false"
+              placeholder="test_account_01"></textarea>
+          </div>
+          <div class="wb-field">
+            <label class="wb-label">时间区间</label>
+            <div class="wb-quick wb-quick-flat" id="scrapeQuick">
+              <button class="wb-chip" type="button" data-days="7">近 7 天</button>
+              <button class="wb-chip" type="button" data-days="14">近 14 天</button>
+              <button class="wb-chip" type="button" data-days="30">近 30 天</button>
+            </div>
+            <p class="wb-hint wb-hint-tight" id="scrapeLen">近 7 天</p>
+          </div>
+        </div>
+
+        <button class="wb-run-btn" type="button" id="scrapeRun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
+          唤起 WorkBuddy 采集
+        </button>
+        <p class="wb-under">客户端会用你本机已登录的浏览器打开后台、读表格、导出 CSV 和整页截图。</p>
+
+        <div class="wb-sect">
+          <div class="wb-sect-hd">没唤起？直接开后台<em>要登录</em></div>
+          <div class="wb-links" id="scrapeLinks1"></div>
+        </div>
+        <div class="wb-sect">
+          <div class="wb-sect-hd">看竞品 / 大盘<em>数据平台</em></div>
+          <div class="wb-links" id="scrapeLinks2"></div>
+        </div>
+      </section>
       <section class="wb-panel" data-panel="script" hidden>
         <div class="wb-grid2">
           <div class="wb-field">
@@ -2902,15 +4478,9 @@
         <p class="wb-hint">开启后，指令里会要求 AI 自然融入「最新补贴 / 官方政策」表述；金额仍以你上面填写的为准。</p>
       </section>
 
-      <!-- 运行态：解析 / 转写 / 抓取 / 生成 的反馈区 -->
-      <div class="wb-run" id="toolRun" hidden>
-        <div class="wb-run-head">
-          <span class="wb-spinner" aria-hidden="true"></span>
-          <span class="wb-run-text" id="toolRunText">WorkBuddy 正在后台解析…</span>
-        </div>
-        <ol class="wb-steps" id="toolSteps"></ol>
-        <p class="wb-run-note" id="toolRunNote">这是界面预览：真实下载 / 转写 / 抓取逻辑还没接上，接上后这里会显示进度和结果。</p>
-      </div>
+
+      <!-- 外链提示 / 复制反馈（外链跳转台的轻提示区） -->
+      <div class="wb-result" id="toolResult" hidden></div>
 
       <!-- 脚本指令生成器工作区（只在脚本面板出现） -->
     <div class="wb-work" id="scriptWork" hidden>
@@ -3237,8 +4807,8 @@
     var s = map[netState] || map.connecting;
     pill.className = 'wb-sync-pill ' + s[1];
     pill.textContent = '同步 · ' + s[0];
-    pill.title = '中转：broker.emqx.io ｜ 房间：' + ROOM +
-      '\n同机多标签页始终实时；跨设备需要双方都能联网。';
+    pill.title = '房间：' + ROOM + ' ｜ 公开中转，仅传任务/看板/速记文本' +
+      '\n同机多标签页毫秒级；跨设备需要双方都联网。';
   }
 
   /* ---------- 对外：频道总线 ---------- */
@@ -3336,6 +4906,7 @@
   var inputEl = document.getElementById('taskInput');
   var addBtn  = document.getElementById('taskAddBtn');
   var badgeEl = document.getElementById('taskTodoBadge');
+  var progEl  = document.getElementById('taskProgress');
   var slotsEl = document.querySelector('.focus-slots');
   if (!listEl || !inputEl || !addBtn || !badgeEl || !slotsEl) return;
 
@@ -3462,6 +5033,52 @@
   }
 
   /* ---------- 渲染：任务列表 ---------- */
+  /* 纯展示层：按关键词自动打一个小标签，不改动任何数据结构 */
+  var AUTO_TAGS = [
+    { re: /剪辑|后期|调色|混音|字幕|导出/, name: '后期剪辑', cls: 'is-blue' },
+    { re: /拍摄|外拍|机位|补拍|场记|布光/, name: '拍摄执行', cls: 'is-violet' },
+    { re: /脚本|分镜|文案|口播|创意|提纲/, name: '脚本创作', cls: 'is-amber' },
+    { re: /审|返修|修改|过稿|校对|确认/, name: '审核修改', cls: 'is-rose' },
+    { re: /客户|对接|报价|提案|沟通|会议/, name: '客户对接', cls: 'is-cyan' },
+    { re: /数据|抓取|复盘|投放|报表|后台/, name: '数据复盘', cls: 'is-teal' }
+  ];
+  function tagOf(text) {
+    var str = String(text || '');
+    for (var i = 0; i < AUTO_TAGS.length; i++) {
+      if (AUTO_TAGS[i].re.test(str)) return AUTO_TAGS[i];
+    }
+    return { name: '日常事务', cls: 'is-gray' };
+  }
+  function shortTime(ts) {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '';
+    function p2(n) { return n < 10 ? '0' + n : '' + n; }
+    var now = new Date();
+    if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) {
+      return p2(d.getHours()) + ':' + p2(d.getMinutes());
+    }
+    return p2(d.getMonth() + 1) + '/' + p2(d.getDate());
+  }
+  function buildMeta(task) {
+    var meta = document.createElement('div');
+    meta.className = 'task-meta';
+
+    var tg = tagOf(task.text);
+    var chip = document.createElement('span');
+    chip.className = 'ttag ' + tg.cls;
+    var dot = document.createElement('i');
+    chip.appendChild(dot);
+    chip.appendChild(document.createTextNode(tg.name));
+    meta.appendChild(chip);
+
+    var when = document.createElement('span');
+    when.className = 'tmeta';
+    when.textContent = shortTime(task.ts) + ' 更新';
+    meta.appendChild(when);
+
+    return meta;
+  }
+
   function buildRow(task) {
     var row = document.createElement('div');
     row.className = 'task-item' + (task.done ? ' is-done' : '');
@@ -3493,9 +5110,15 @@
     label.appendChild(cb);
     label.appendChild(box);
 
+    var main = document.createElement('div');
+    main.className = 'task-main';
+
     var span = document.createElement('span');
     span.className = 'task-text';
     span.textContent = task.text;
+
+    main.appendChild(span);
+    main.appendChild(buildMeta(task));
 
     var del = document.createElement('button');
     del.type = 'button';
@@ -3507,7 +5130,7 @@
 
     row.appendChild(star);
     row.appendChild(label);
-    row.appendChild(span);
+    row.appendChild(main);
     row.appendChild(del);
     return row;
   }
@@ -3534,6 +5157,10 @@
     badgeEl.textContent = '待办 ' + n;
     badgeEl.setAttribute('aria-live', 'polite');
     badgeEl.setAttribute('title', '未完成 ' + n + ' / 共 ' + tasks.length + ' 条');
+    if (progEl) {
+      progEl.textContent = '今日进度 ' + (tasks.length - n) + '/' + tasks.length;
+      progEl.classList.toggle('is-done-all', tasks.length > 0 && n === 0);
+    }
   }
 
   /* ---------- 渲染：今日焦点（直接读 tasks，不复制数组） ---------- */
@@ -3911,6 +5538,8 @@
   }
 
   function render() {
+    var nt = document.getElementById('noteTotal');
+    if (nt) nt.textContent = '共 ' + notes.length + ' 条';
     listEl.textContent = '';
 
     if (!notes.length) {
@@ -4137,6 +5766,25 @@
   });
 
   /* ---------- 渲染 ---------- */
+  var STAGE_SHORT = ['需求', '脚本', '拍摄', '审核', '完成'];
+  var AVA_COLORS = ['#2B62E6', '#7C5CFC', '#E8833A', '#2AA775', '#D8506E', '#3AA6C9'];
+  var AVA_LETTERS = ['L', 'W', 'Z', 'C', 'S', 'Y'];
+  /* 用 id 做确定性散列 → 同一个项目永远是同一个人/同一种颜色 */
+  function avaOf(p) {
+    var seed = 0, str = String(p.id || p.title || '');
+    for (var i = 0; i < str.length; i++) seed = (seed * 31 + str.charCodeAt(i)) % 9973;
+    return { ch: AVA_LETTERS[seed % AVA_LETTERS.length], color: AVA_COLORS[seed % AVA_COLORS.length] };
+  }
+  function pjTime(ts) {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '';
+    function p2(n) { return n < 10 ? '0' + n : '' + n; }
+    var now = new Date();
+    if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) {
+      return p2(d.getHours()) + ':' + p2(d.getMinutes());
+    }
+    return p2(d.getMonth() + 1) + '/' + p2(d.getDate());
+  }
   function buildCard(p) {
     var el = document.createElement('div');
     el.className = 'pj';
@@ -4147,11 +5795,40 @@
     el.title = p.title + '\n点击：移动 / 删除　拖动：换列';
     el.setAttribute('aria-label', p.title + '，当前位于' + STAGES[p.stage] + '，点击可移动');
 
+    var top = document.createElement('div');
+    top.className = 'pj-top';
+
     var t = document.createElement('span');
     t.className = 'pj-title';
     t.textContent = p.title;
+    top.appendChild(t);
 
-    el.appendChild(t);
+    var ava = avaOf(p);
+
+    el.appendChild(top);
+
+    var meta = document.createElement('div');
+    meta.className = 'pj-meta';
+    var sdot = document.createElement('i');
+    sdot.className = 'pj-dot s' + p.stage;
+    meta.appendChild(sdot);
+    var sname = document.createElement('span');
+    sname.className = 'pj-stage';
+    sname.textContent = STAGE_SHORT[p.stage] || STAGES[p.stage] || '';
+    meta.appendChild(sname);
+    var stime = document.createElement('span');
+    stime.className = 'pj-time';
+    stime.textContent = pjTime(p.ts);
+    meta.appendChild(stime);
+    /* 负责人头像位：浅蓝底 + 白色字母，纯 CSS 圆，不依赖图片（右下角用样式定位） */
+    var own = document.createElement('span');
+    own.className = 'pj-own';
+    own.textContent = ava.ch;
+    own.setAttribute('aria-hidden', 'true');
+    own.title = '负责人占位（示例）';
+    meta.appendChild(own);
+    meta.classList.add('has-own');
+    el.appendChild(meta);
 
     el.addEventListener('click', function (ev) {
       ev.stopPropagation();
@@ -4178,6 +5855,12 @@
 
   function render() {
     var total = projects.length;
+    var bt = document.getElementById('boardTotal');
+    if (bt) {
+      var doneN = 0;
+      for (var d = 0; d < projects.length; d++) if (projects[d].stage === STAGES.length - 1) doneN++;
+      bt.textContent = total ? ('共 ' + total + ' 个项目 · 已完成 ' + doneN) : '共 0 个项目';
+    }
     for (var i = 0; i < STAGES.length; i++) {
       var col = gridEl.children[i];
       if (!col) continue;
@@ -4756,9 +6439,12 @@
     if (!list || !list.clientWidth) return;
     var m = ensureMore();
     if (list.lastElementChild !== m) list.appendChild(m);
-    var rest = list.scrollHeight - list.scrollTop - list.clientHeight;
+    /* 用任务容器自身的高度判断，避免把浮动提示条算进内容高度 */
+    var boxEl = list.querySelector('.task-list');
+    var contentH = boxEl ? boxEl.scrollHeight : list.scrollHeight;
+    var rest = contentH - list.scrollTop - list.clientHeight;
     lastRest = rest;
-    var canScroll = list.scrollHeight - list.clientHeight > 24;
+    var canScroll = contentH - list.clientHeight > 24;
 
     if (!canScroll) {
       m.style.display = 'none';
@@ -4769,10 +6455,13 @@
     if (rest > 24) {
       var rows = list.querySelectorAll('.task-item').length;
       var box = list.querySelector('.task-list');
-      var listH = box ? box.getBoundingClientRect().height : list.scrollHeight;
+      /* 用「单项实际高度 + 行间距」算可见条数，比按总高均摊更准 */
+      var firstRow = box ? box.querySelector('.task-item') : null;
       var gap = box ? (parseFloat(getComputedStyle(box).rowGap) || 8) : 8;
-      var per = rows ? (listH - gap * (rows - 1)) / rows + gap : 1;
-      var hidden = Math.max(1, Math.ceil(rest / per));
+      var rowH = firstRow ? firstRow.getBoundingClientRect().height : 0;
+      var per = rowH > 0 ? rowH + gap : 1;
+      /* 剩余像素 ÷ 单项高度 = 还没露出来的条数 */
+      var hidden = Math.max(1, Math.min(rows, Math.ceil(rest / per)));
       var txt = '还有 ' + hidden + ' 条 · 点这里继续下滑';
       if (m._txt !== txt) { m._txt = txt; m.querySelector('.scroll-more-txt').textContent = txt; }
       m.style.display = '';
@@ -4852,10 +6541,7 @@
   var titleEl  = document.getElementById('toolModalTitle');
   var subEl    = document.getElementById('toolModalSub');
   var iconEl   = document.getElementById('toolModalIcon');
-  var runEl    = document.getElementById('toolRun');
-  var runText  = document.getElementById('toolRunText');
-  var runNote  = document.getElementById('toolRunNote');
-  var stepsEl  = document.getElementById('toolSteps');
+  var resultEl = document.getElementById('toolResult');
   var panels   = modal ? modal.querySelectorAll('.wb-panel') : [];
   var workEl   = document.getElementById('scriptWork');
   if (!modal || !card || !panels.length) return;
@@ -4872,19 +6558,16 @@
 
   var TOOLS = {
     'video-dl': {
-      title: '视频下载与解析', sub: '粘贴链接，解析后给出无水印原片',
-      run: 'WorkBuddy 正在后台解析...', btn: '开始解析下载',
-      steps: ['读取分享链接', '解析视频直链', '拉取原片并去水印', '打包下载']
+      title: '视频下载与解析', sub: '粘链接，唤起本机 WorkBuddy 把原片存下来',
+      btn: '唤起 WorkBuddy 下载'
     },
     'stt': {
-      title: '视频语音转文字', sub: '上传视频，自动出带时间轴的字幕稿',
-      run: '转写中...', btn: '开始转写',
-      steps: ['上传视频', '分离音轨', '语音识别', '生成字幕稿']
+      title: '视频语音转文字', sub: '给个本机路径，唤起 WorkBuddy 出文字稿',
+      btn: '唤起 WorkBuddy 转写'
     },
     'scrape': {
-      title: '账号数据抓取', sub: '按账号 + 时间段拉取作品的互动数据',
-      run: '正在抓取数据...', btn: '抓取数据',
-      steps: ['登录态校验', '拉取作品列表', '按时间段筛数据', '整理成表格']
+      title: '账号数据采集', sub: '唤起 WorkBuddy，用你已登录的浏览器读后台',
+      btn: '唤起 WorkBuddy 采集'
     },
     'script': {
       title: '汽车/教程脚本生成', sub: '拼好专业指令，复制给任意 AI，直接出分镜表',
@@ -4892,6 +6575,420 @@
       steps: ['读取车型与卖点', '套用公司脚本范例', '拼装 Markdown 指令', '等待复制']
     }
   };
+
+  /* =========================================================
+     外链跳转台 · 站点库
+     ---------------------------------------------------------
+     全是公开站点的普通 <a target="_blank">，不用接口、不用代理、
+     不上传任何东西。部署到 GitHub Pages 后手机电脑都能直接用。
+     ========================================================= */
+  var ICON_EXT = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14.5V19a1.8 1.8 0 0 1-1.8 1.8H5.2A1.8 1.8 0 0 1 3.4 19V8.2A1.8 1.8 0 0 1 5.2 6.4H9.5"/></svg>';
+  var ICON_IN  = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>';
+  var ICON_CP  = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>';
+
+  var LINKS = {
+    'video-dl': [
+      { group: 'dlLinks1', name: '轻抖 · 去水印', url: 'https://www.qingdou.vip/', desc: '抖音 / 快手 / 小红书，粘链接出原片', tag: '抖音系' },
+      { group: 'dlLinks1', name: '抖音网页版', url: 'https://www.douyin.com/', desc: '登录后在「我的」里直接下载作品', tag: '官方' },
+      { group: 'dlLinks1', name: '快手网页版', url: 'https://www.kuaishou.com/', desc: '打开视频页，右键可另存', tag: '官方' }
+    ],
+    'stt': [
+      { group: 'sttLinks1', name: '飞书妙记', url: 'https://www.feishu.cn/product/minutes', desc: '传上去自动转写，带时间轴，可导出', tag: '常用' },
+      { group: 'sttLinks1', name: '网易见外工作台', url: 'https://jianwai.youdao.com/', desc: '视频转写 + 翻译，免费额度够用', tag: '免费' },
+      { group: 'sttLinks1', name: '剪映网页版', url: 'https://www.capcut.cn/', desc: '识别字幕，一键导出文字稿', tag: '剪映' },
+      { group: 'sttLinks2', name: '本页脚本生成器', url: '#script', desc: '拿到文字稿后回来，粘进第 2 步排版', tag: '本页', internal: true }
+    ],
+    'scrape': [
+      { group: 'scrapeLinks1', name: '抖音创作者中心', url: 'https://creator.douyin.com/', desc: '作品数据、粉丝画像、涨粉趋势', tag: '官方' },
+      { group: 'scrapeLinks1', name: '巨量百应', url: 'https://buyin.jinritemai.com/', desc: '带货数据、直播间实时大屏', tag: '官方' },
+      { group: 'scrapeLinks1', name: '小红书创作服务',  url: 'https://creator.xiaohongshu.com/', desc: '笔记数据、粉丝分析', tag: '官方' },
+      { group: 'scrapeLinks2', name: '巨量算数', url: 'https://trendinsight.oceanengine.com/', desc: '行业大盘、关键词热度趋势', tag: '免费' },
+      { group: 'scrapeLinks2', name: '飞瓜数据', url: 'https://www.feigua.cn/', desc: '竞品账号视频数据、爆款榜', tag: '付费' },
+      { group: 'scrapeLinks2', name: '新抖', url: 'https://xd.newrank.cn/', desc: '抖音账号榜、直播带货榜', tag: '付费' }
+    ]
+  };
+
+  /* 打开某个站点（主按钮走这里）：优先新标签页，被拦就退回当前页跳转 */
+  function openSite(it) {
+    if (!it) return;
+    if (it.internal) { close(); setTimeout(function () { open('script'); }, 220); return; }
+    var w = window.open(it.url, '_blank', 'noopener');
+    if (!w) { location.href = it.url; }
+  }
+
+  /* 把站点库渲染成带外链图标的小卡片 */
+  function renderLinks() {
+    Object.keys(LINKS).forEach(function (key) {
+      LINKS[key].forEach(function (it) {
+        var box = document.getElementById(it.group);
+        if (!box) return;
+        var card = document.createElement('div');
+        card.className = 'wb-link' + (it.internal ? ' is-internal' : '');
+
+        var go = document.createElement(it.internal ? 'button' : 'a');
+        go.className = 'wb-link-go';
+        if (it.internal) {
+          go.type = 'button';
+          go.addEventListener('click', function () {
+            close();
+            setTimeout(function () { open('script'); }, 220);
+          });
+        } else {
+          go.href = it.url;
+          go.target = '_blank';
+          go.rel = 'noopener noreferrer';
+        }
+        var nm = document.createElement('span');
+        nm.className = 'wb-link-name';
+        nm.appendChild(document.createTextNode(it.name));
+        var ext = document.createElement('span');
+        ext.className = 'wb-link-ext';
+        ext.innerHTML = it.internal ? ICON_IN : ICON_EXT;
+        nm.appendChild(ext);
+        if (it.tag) {
+          var tg = document.createElement('span');
+          tg.className = 'wb-link-tag';
+          tg.textContent = it.tag;
+          nm.appendChild(tg);
+        }
+        go.appendChild(nm);
+        var ds = document.createElement('span');
+        ds.className = 'wb-link-desc';
+        ds.textContent = it.desc;
+        go.appendChild(ds);
+        card.appendChild(go);
+
+        var side = document.createElement('div');
+        side.className = 'wb-link-side';
+        if (!it.internal) {
+          var cp = document.createElement('button');
+          cp.className = 'wb-link-copy';
+          cp.type = 'button';
+          cp.title = '复制链接，方便在手机上打开';
+          cp.setAttribute('aria-label', '复制 ' + it.name + ' 的链接');
+          cp.innerHTML = ICON_CP + '<span class="wb-link-copy-t">复制链接</span>';
+          cp.addEventListener('click', function () { copyText(it.url, cp, '已复制'); });
+          side.appendChild(cp);
+        }
+        card.appendChild(side);
+        box.appendChild(card);
+      });
+    });
+  }
+
+  /* =========================================================
+     v20 — 深链接唤起层
+     ---------------------------------------------------------
+     纯前端，不认识任何本地端口。做法：
+       1) 用 <a href="workbuddy://..."> 交给操作系统
+       2) 监听 blur / visibilitychange 判断是否唤起成功
+       3) 没成功就降级：复制指令（粘给 WorkBuddy 对话框也能执行）
+          + 一键打开网页版工具
+     协议前缀可配置：万一官方注册的是别的名字，在「协议设置」里改一次，
+     存在 localStorage，刷新后仍然生效。
+     ========================================================= */
+
+  var SCHEME_KEY = 'wb2_scheme';
+  var SCHEME_DEFAULT = 'workbuddy';
+
+  function schemePrefix() {
+    try {
+      var v = localStorage.getItem(SCHEME_KEY);
+      if (v) return String(v).replace(/:\/\/.*$/, '').replace(/:$/, '');
+    } catch (e) {}
+    return SCHEME_DEFAULT;
+  }
+  function setScheme(v) {
+    try { localStorage.setItem(SCHEME_KEY, v); } catch (e) {}
+  }
+
+  /* 协议里的路由段。实测证据：插件里的 OAuth 回调用的是
+     workbuddy://workbuddy/mcp/... —— 说明协议名是 workbuddy，
+     但第二个 workbuddy 是「应用内路由」，不能随手换成 run。
+     所以这里做成可配置：路由段默认 workbuddy，参数照常附在后面。 */
+  var PATH_KEY = 'wb2_scheme_path';
+  var PATH_DEFAULT = 'workbuddy';
+  function schemePath() {
+    try {
+      var v = localStorage.getItem(PATH_KEY);
+      if (v) return String(v).replace(/^\/+/, '');
+    } catch (e) {}
+    return PATH_DEFAULT;
+  }
+  function setSchemePath(v) {
+    try { localStorage.setItem(PATH_KEY, String(v || PATH_DEFAULT).replace(/^\/+/, '')); } catch (e) {}
+  }
+
+  /* 把参数拼成 workbuddy://workbuddy?action=...&k=v 形式的深链接 */
+  function buildDeepLink(action, params) {
+    var qs = ['action=' + encodeURIComponent(action)];
+    Object.keys(params || {}).forEach(function (k) {
+      var v = params[k];
+      if (v === '' || v == null) return;
+      qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+    });
+    return schemePrefix() + '://' + schemePath() + '?' + qs.join('&');
+  }
+
+  /* ---------- 指令文本：粘到 WorkBuddy 对话框也能直接执行 ---------- */
+  function cmdDownload(urls, quality, out) {
+    var L = ['帮我把下面这些视频原片下载到本机硬盘。', ''];
+    if (out) L.push('保存位置：' + out);
+    L.push('清晰度：' + ({ best: '最高画质（视频流+音频流合流）', '1080': '1080p', '720': '720p', audio: '只保留音频（m4a）' }[quality] || quality));
+    L.push('');
+    L.push('链接：');
+    urls.forEach(function (u) { L.push('- ' + u); });
+    L.push('');
+    L.push('要求：');
+    L.push('1. 用 yt-dlp 下载，需要合流的用 ffmpeg 合成 mp4；');
+    L.push('2. 落盘后告诉我每个文件的完整路径、大小、时长；');
+    L.push('3. 有失败的说清是哪条链接、什么原因，不要静默跳过。');
+    return L.join('\n');
+  }
+  function cmdTranscribe(path, model, lang) {
+    return [
+      '帮我把这个本地视频转成文字稿：',
+      '',
+      '文件：' + path,
+      '模型：faster-whisper ' + model,
+      '语言：' + ({ zh: '中文', en: '英文', auto: '自动识别' }[lang] || lang),
+      '',
+      '要求：',
+      '1. 用 ffmpeg 先抽 16kHz 单声道 wav，再跑 whisper；',
+      '2. 输出简体中文并补全标点，不要繁体、不要一逗到底；',
+      '3. 同时给我一份带时间戳的分段，格式 [mm:ss] 文本；',
+      '4. 最后把纯文字稿存成 txt，告诉我文件路径。'
+    ].join('\n');
+  }
+  function cmdScrape(plat, accounts, days, start, end) {
+    var name = ({ douyin: '抖音创作者中心', juliang: '巨量算数', feigua: '飞瓜数据',
+                  kuaishou: '快手磁力聚星', xhs: '小红书创作平台' }[plat] || plat);
+    var L = ['帮我采集' + name + '的后台数据。', ''];
+    L.push('平台：' + name);
+    if (accounts.length) { L.push('账号：'); accounts.forEach(function (a) { L.push('- ' + a); }); }
+    L.push('时间区间：' + start + ' 至 ' + end + '（共 ' + days + ' 天）');
+    L.push('');
+    L.push('要求：');
+    L.push('1. 用我本机已登录的 Chrome 打开后台，不要让我重新登录；');
+    L.push('2. 把页面上的数据表格读出来，导出 CSV；');
+    L.push('3. 顺手存一张整页截图，方便我核对；');
+    L.push('4. 如果遇到人脸验证或滑块，停下来告诉我，别硬闯。');
+    return L.join('\n');
+  }
+
+  /* ---------- 唤起：点一个临时 <a>，再看窗口有没有失焦 ---------- */
+  var wakeTimer = null;
+  function wake(uri, title, cmdText, fallbackBox) {
+    var a = document.createElement('a');
+    a.href = uri;
+    a.style.position = 'fixed';
+    a.style.left = '-9999px';
+    document.body.appendChild(a);
+
+    var blurred = false;
+    function onBlur() { blurred = true; }
+    window.addEventListener('blur', onBlur, { once: true });
+    document.addEventListener('visibilitychange', function vc() {
+      if (document.hidden) blurred = true;
+      document.removeEventListener('visibilitychange', vc);
+    });
+
+    try { a.click(); } catch (e) {}
+
+    if (wakeTimer) clearTimeout(wakeTimer);
+    wakeTimer = setTimeout(function () {
+      document.body.removeChild(a);
+      window.removeEventListener('blur', onBlur);
+      if (blurred) {
+        showWakeOk(title);
+      } else {
+        showWakeFail(title, uri, cmdText);
+      }
+    }, 1800);
+  }
+
+  function showWakeOk(title) {
+    var box = mountResult();
+    box.appendChild(mk('div', 'wb-sec-title', '已交给系统'));
+    var card = mk('div', 'wb-ok');
+    card.appendChild(mk('h4', '', title + ' · 呼唤已发出'));
+    card.appendChild(mk('p', 'wb-ok-p', '窗口失焦说明系统接住了这个协议，WorkBuddy 应该正在启动或在后台跑。结果会出现在客户端里。'));
+    card.appendChild(mk('p', 'wb-ok-p',
+      '如果客户端起来了但没开始干活，说明协议名是对的、只是它不认这个参数写法。点「协议设置」换路由段再试，或用下面的「复制指令」直接粘给它。'));
+    var row = mk('div', 'wb-act-row');
+    var b = mk('button', 'btn', '协议设置');
+    b.type = 'button';
+    b.addEventListener('click', openSchemeBox);
+    row.appendChild(b);
+    card.appendChild(row);
+    box.appendChild(card);
+  }
+
+  function showWakeFail(title, uri, cmdText) {
+    var box = mountResult();
+    box.appendChild(mk('div', 'wb-sec-title', '没唤起成功'));
+
+    var card = mk('div', 'wb-fail');
+    card.appendChild(mk('h4', '', '系统没有接手这个协议'));
+    card.appendChild(mk('p', 'wb-ok-p',
+      '可能是这三种情况：没装 WorkBuddy 客户端 / 装在这台之外的设备上 / 浏览器把这个协议拦了。' +
+      '下面两条路都能走通，不用装任何东西。'));
+    box.appendChild(card);
+
+    /* 路线一：复制指令，粘给 WorkBuddy 对话框 */
+    var c1 = mk('div', 'wb-fail');
+    c1.appendChild(mk('h4', '', '办法一 · 把指令粘给 WorkBuddy'));
+    c1.appendChild(mk('p', 'wb-ok-p', '复制下面这段，打开 WorkBuddy 对话框粘进去发送，它就会照着做。'));
+    c1.appendChild(mk('pre', 'wb-code-pre', cmdText));
+    var r1 = mk('div', 'wb-act-row');
+    var bc = mk('button', 'btn btn-primary', '复制指令');
+    bc.type = 'button';
+    bc.addEventListener('click', function () { copyText(cmdText, bc, '已复制'); });
+    r1.appendChild(bc);
+    c1.appendChild(r1);
+    box.appendChild(c1);
+
+    /* 路线二：网页版工具 */
+    var c2 = mk('div', 'wb-fail');
+    c2.appendChild(mk('h4', '', '办法二 · 用网页版工具'));
+    c2.appendChild(mk('p', 'wb-ok-p', '往下翻，每张卡片点开就是对应站点，链接已经记在剪贴板里可以直接粘。'));
+    box.appendChild(c2);
+
+    var r3 = mk('div', 'wb-act-row');
+    var bs = mk('button', 'btn', '协议设置');
+    bs.type = 'button';
+    bs.addEventListener('click', openSchemeBox);
+    r3.appendChild(bs);
+    var bl = mk('button', 'btn', '再看一眼原始链接');
+    bl.type = 'button';
+    bl.addEventListener('click', function () { copyText(uri, bl, '已复制'); });
+    r3.appendChild(bl);
+    box.appendChild(r3);
+
+    setTimeout(function () {
+      if (box.scrollIntoView) { try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
+    }, 80);
+  }
+
+  /* ---------- 协议设置 ---------- */
+  function openSchemeBox() {
+    var box = mountResult();
+    box.textContent = '';
+
+    var card = mk('div', 'wb-fail');
+    card.appendChild(mk('h4', '', '协议设置 · 当前 ' + schemePrefix() + '://' + schemePath() + '?'));
+
+    card.appendChild(mk('p', 'wb-ok-p',
+      '协议名已经查证过：WorkBuddy 的插件里有多处硬编码的 ' +
+      '「workbuddy://workbuddy/mcp/...」OAuth 回调地址，说明注册的 scheme 就是 workbuddy。'));
+
+    card.appendChild(mk('label', 'wb-label', '协议名'));
+    var inp = mk('input', 'wb-input');
+    inp.type = 'text';
+    inp.value = schemePrefix();
+    inp.placeholder = 'workbuddy';
+    inp.style.marginBottom = '10px';
+    card.appendChild(inp);
+
+    card.appendChild(mk('label', 'wb-label', '路由段（:// 后面那一段）'));
+    var inp2 = mk('input', 'wb-input');
+    inp2.type = 'text';
+    inp2.value = schemePath();
+    inp2.placeholder = 'workbuddy';
+    inp2.style.marginBottom = '10px';
+    card.appendChild(inp2);
+
+    card.appendChild(mk('p', 'wb-ok-p',
+      '路由段是「应用内路径」。已知客户端会把 workbuddy://workbuddy/mcp/... 当成内部地址处理，' +
+      '但它怎么处理 query 参数没有公开。试几组：workbuddy、run、open、new、chat。'));
+
+    var row = mk('div', 'wb-act-row');
+    var save = mk('button', 'btn btn-primary', '保存并测试');
+    save.type = 'button';
+    save.addEventListener('click', function () {
+      var v = (inp.value || '').trim().replace(/:\/\/.*$/, '').replace(/:$/, '');
+      if (!v) { inp.focus(); return; }
+      setScheme(v);
+      setSchemePath((inp2.value || '').trim());
+      var probe = buildDeepLink('ping', { t: Date.now() });
+      wake(probe, '协议测试', '这是一次协议连通性测试：' + probe, null);
+    });
+    row.appendChild(save);
+
+    var reset = mk('button', 'btn', '恢复默认');
+    reset.type = 'button';
+    reset.addEventListener('click', function () {
+      setScheme(SCHEME_DEFAULT);
+      setSchemePath(PATH_DEFAULT);
+      inp.value = SCHEME_DEFAULT;
+      inp2.value = PATH_DEFAULT;
+    });
+    row.appendChild(reset);
+    card.appendChild(row);
+
+    card.appendChild(mk('p', 'wb-ok-p',
+      '自测：macOS 终端跑 /usr/bin/open "workbuddy://workbuddy?action=ping"；' +
+      'Windows 把链接粘进「运行」框。有反应说明协议注册正常，页面上的唤起就能生效。'));
+    box.appendChild(card);
+  }
+
+  /* ---------- 三个入口 ---------- */
+  function urlsOf() {
+    return ($('dlLinks').value || '').split('\n')
+      .map(function (s) { return s.trim(); })
+      .filter(function (s) { return /^https?:\/\//i.test(s); });
+  }
+
+  function runDownload() {
+    var urls = urlsOf();
+    if (!urls.length) {
+      showErr('先粘至少一个 http(s) 视频链接，一行一个。');
+      try { $('dlLinks').focus(); } catch (e) {}
+      return;
+    }
+    hideErr();
+    var q = $('dlQuality').value;
+    var out = ($('dlOut').value || '').trim();
+    var cmd = cmdDownload(urls, q, out);
+    var uri = buildDeepLink('download', {
+      urls: urls.join('\n'), quality: q, out: out
+    });
+    wake(uri, '下载 ' + urls.length + ' 个视频', cmd);
+  }
+
+  function runTranscribe() {
+    var path = ($('sttPath').value || '').trim();
+    if (!path) {
+      showErr('先把视频在本机的完整路径粘进来（访达里右键「拷贝为路径名」）。');
+      try { $('sttPath').focus(); } catch (e) {}
+      return;
+    }
+    hideErr();
+    var model = $('sttModel').value, lang = $('sttLang').value;
+    var cmd = cmdTranscribe(path, model, lang);
+    var uri = buildDeepLink('transcribe', { path: path, model: model, lang: lang });
+    wake(uri, '转写这个视频', cmd);
+  }
+
+  function runScrape() {
+    var accounts = ($('scrapeAccounts').value || '').split('\n')
+      .map(function (s) { return s.trim(); }).filter(Boolean);
+    hideErr();
+    var plat = currentPlat();
+    var r = RANGE;
+    var cmd = cmdScrape(plat, accounts, r.days, r.start, r.end);
+    var uri = buildDeepLink('scrape', {
+      platform: plat, accounts: accounts.join('\n'),
+      days: r.days, start: r.start, end: r.end
+    });
+    wake(uri, '采集 ' + ({ douyin: '抖音', juliang: '巨量算数', feigua: '飞瓜',
+                          kuaishou: '快手', xhs: '小红书' }[plat] || plat) + ' 数据', cmd);
+  }
+
+  function currentPlat() {
+    var on = document.querySelector('#scrapePlat .wb-chip.is-on');
+    return on ? on.getAttribute('data-plat') : 'douyin';
+  }
 
   var current = null;
   var lastFocus = null;
@@ -4903,11 +7000,24 @@
     return el.value.split('\n').filter(function (l) { return l.trim(); }).length;
   }
   function clearRun() {
-    runEl.hidden = true;
-    runText.textContent = '';
-    stepsEl.textContent = '';
     submit.disabled = false;
     if (current && TOOLS[current]) submit.textContent = TOOLS[current].btn;
+  }
+  function clearResult() {
+    if (!resultEl) return;
+    resultEl.hidden = true;
+    resultEl.textContent = '';
+  }
+  function mountResult() {
+    resultEl.hidden = false;
+    resultEl.textContent = '';
+    return resultEl;
+  }
+  function mk(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
   }
   function showErr(msg) {
     var box = $('toolErr');
@@ -4915,7 +7025,7 @@
       box = document.createElement('div');
       box.className = 'wb-err';
       box.id = 'toolErr';
-      runEl.parentNode.insertBefore(box, runEl.nextSibling);
+      resultEl.parentNode.insertBefore(box, resultEl.nextSibling);
     }
     box.textContent = msg;
     box.hidden = false;
@@ -4930,6 +7040,7 @@
     lastFocus = document.activeElement;
     clearRun();
     hideErr();
+    clearResult();
     workEl.hidden = true;
     card.classList.remove('has-out');
     titleEl.textContent = cfg.title;
@@ -4939,21 +7050,27 @@
       p.hidden = p.getAttribute('data-panel') !== key;
     });
     submit.textContent = cfg.btn;
-    /* 脚本面板由工作区里的「生成指令」按钮负责，底部不再重复主按钮 */
-    submit.style.display = '';
-    runNote.textContent = (key === 'script')
-      ? NOTICE
-      : '这是界面预览：真实下载 / 转写 / 抓取逻辑还没接上，接上后这里会显示进度和结果。';
+    /* 三个工具面板已经有整行大按钮，底部不再重复一个一样的 */
+    var isTool = key !== 'script';
+    submit.style.display = isTool ? 'none' : '';
+    cancel.textContent = isTool ? '关闭' : '取消';
+    clearResult();
+    /* 结果区跟着当前面板走：插在「唤起」按钮正下方，用户不用找 */
+    var pane = modal.querySelector('.wb-panel[data-panel="' + key + '"]');
+    var runBtn = pane && pane.querySelector('.wb-run-btn');
+    if (runBtn && runBtn.parentNode) {
+      runBtn.parentNode.insertBefore(resultEl, runBtn.nextSibling);
+    }
     modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');
     modal.classList.remove('is-closing');
     document.documentElement.style.overflow = 'hidden';
     setTimeout(function () {
-      var first = modal.querySelector('.wb-panel:not([hidden]) input, .wb-panel:not([hidden]) textarea');
-      if (first && window.innerWidth > 640) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+      var first = modal.querySelector('.wb-panel:not([hidden]) textarea, .wb-panel:not([hidden]) input');
+      if (first && window.innerWidth > 700) { try { first.focus({ preventScroll: true }); } catch (e) {} }
       else { try { card.focus({ preventScroll: true }); } catch (e) {} }
     }, 60);
-    console.log('[AI工具] 打开面板：' + key + ' · ' + cfg.title);
+    console.log('[外链台] 打开面板：' + key + ' · ' + cfg.title);
   }
   function close() {
     if (modal.hidden) return;
@@ -4969,26 +7086,7 @@
     }, 190));
   }
 
-  /* ---------- 骨架流程（未接真实逻辑的三个工具） ---------- */
-  function playSteps(cfg) {
-    runEl.hidden = false;
-    runText.textContent = cfg.run;
-    stepsEl.textContent = '';
-    cfg.steps.forEach(function (txt) {
-      var li = document.createElement('li');
-      li.textContent = txt;
-      stepsEl.appendChild(li);
-    });
-    submit.disabled = true;
-    submit.textContent = '处理中...';
-    var lis = stepsEl.querySelectorAll('li');
-    Array.prototype.forEach.call(lis, function (li, i) {
-      timers.push(setTimeout(function () {
-        if (i > 0) lis[i - 1].className = 'is-done';
-        li.className = 'is-now';
-      }, 500 + i * 900));
-    });
-  }
+
 
   /* =========================================================
      范例库：公司真实脚本片段（Few-Shot）
@@ -5341,10 +7439,11 @@
     if (!cfg) return;
     hideErr();
     if (current === 'script') { buildInstruction(); return; }
-    playSteps(cfg);
-    console.log('[AI工具] ' + cfg.title + ' → ' + cfg.run);
+    clearResult();
+    if (current === 'video-dl') return runDownload();
+    if (current === 'stt') return runTranscribe();
+    if (current === 'scrape') return runScrape();
   }
-
   /* ---------- 事件 ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'), function (b) {
     b.addEventListener('click', function () { open(b.getAttribute('data-tool')); });
@@ -5416,75 +7515,94 @@
     }
   });
 
-  /* ---------- ① 链接计数 ---------- */
-  var dl = $('dlLinks'), dlCount = $('dlCount');
-  if (dl && dlCount) {
-    dl.addEventListener('input', function () { dlCount.textContent = countLines(dl) + ' 行'; });
+  /* ---------- ① 输入联动：状态提示 / 复制 / 粘贴 / 清空 ---------- */
+  function bindField(id, stateId, emptyWord, unitWord) {
+    var el = $(id), st = stateId ? $(stateId) : null;
+    if (!el || !st) return;
+    function refresh() {
+      var v = (el.value || '').trim();
+      if (!v) { st.textContent = emptyWord; st.classList.remove('is-on'); return; }
+      var n = unitWord === 'line'
+        ? v.split('\n').filter(function (s) { return s.trim(); }).length
+        : v.length;
+      st.textContent = unitWord === 'line' ? n + ' 行就绪' : '已就绪 · ' + n + ' 字';
+      st.classList.add('is-on');
+    }
+    el.addEventListener('input', refresh);
+    el.addEventListener('change', refresh);
+    refresh();
   }
+  bindField('dlLinks', 'dlState', '还没粘链接', 'line');
 
-  /* ---------- ② 拖拽上传 ---------- */
-  var drop = $('sttDrop'), fileInput = $('sttFile'), fileInfo = $('sttFileInfo');
-  if (drop && fileInput) {
-    var showFile = function () {
-      var f = fileInput.files && fileInput.files[0];
-      if (!f) return;
-      drop.classList.add('has-file');
-      fileInfo.textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB';
-      console.log('[AI工具] 选中文件：' + f.name);
-    };
-    drop.addEventListener('click', function () { fileInput.click(); });
-    drop.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+  /* 复制输入框里的内容 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var src = $(b.getAttribute('data-copy'));
+      var v = src ? (src.value || '').trim() : '';
+      if (!v) { flashNote('还没有内容，先填一下再复制。'); return; }
+      copyText(v, b, '已复制');
     });
-    fileInput.addEventListener('change', showFile);
-    ['dragenter', 'dragover'].forEach(function (t) {
-      drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('is-over'); });
+  });
+  /* 清空 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-clear]'), function (b) {
+    b.addEventListener('click', function () {
+      var src = $(b.getAttribute('data-clear'));
+      if (!src) return;
+      src.value = '';
+      src.dispatchEvent(new Event('input'));
+      try { src.focus(); } catch (e) {}
     });
-    ['dragleave', 'drop'].forEach(function (t) {
-      drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('is-over'); });
-    });
-    drop.addEventListener('drop', function (e) {
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-        try { fileInput.files = e.dataTransfer.files; } catch (err) {}
-        showFile();
+  });
+  /* 读剪贴板（部分浏览器要授权，失败就提示手动粘贴） */
+  var pasteBtn = $('dlPaste');
+  if (pasteBtn) {
+    pasteBtn.addEventListener('click', function () {
+      var ta = $('dlLinks');
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        flashNote('这个浏览器不让网页读剪贴板，长按输入框选「粘贴」也一样。');
+        return;
       }
+      navigator.clipboard.readText().then(function (t) {
+        t = (t || '').trim();
+        if (!t) { flashNote('剪贴板是空的。'); return; }
+        ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + t;
+        ta.dispatchEvent(new Event('input'));
+        flashNote('已粘上，点「唤起 WorkBuddy 下载」。');
+      }, function () {
+        flashNote('浏览器拒绝了读取剪贴板，长按输入框手动粘贴即可。');
+      });
     });
   }
 
-  /* ---------- ③ 时间区间 ---------- */
-  var startEl = $('scrapeStart'), endEl = $('scrapeEnd'), lenEl = $('scrapeLen');
+  /* 轻提示：出现在结果区，2.6 秒后自动收起 */
+  var noteTimer = null;
+  function flashNote(msg) {
+    var box = document.getElementById('toolResult');
+    if (!box) return;
+    box.hidden = false;
+    box.textContent = '';
+    var p = document.createElement('p');
+    p.className = 'wb-flash';
+    p.textContent = msg;
+    box.appendChild(p);
+    if (noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () { box.hidden = true; }, 2600);
+  }
+
+  /* ---------- ② 时间区间 ---------- */
+  var startEl = $('scrapeStart'), endEl = $('scrapeEnd');
   function ymd(d) {
     function p2(n) { return n < 10 ? '0' + n : '' + n; }
     return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
   }
   function daysAgo(n) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n); return d; }
+  var RANGE = { days: 0, start: '', end: '' };
   function setRange(days) {
-    if (!startEl || !endEl) return;
-    endEl.value = ymd(daysAgo(0));
-    startEl.value = ymd(daysAgo(days - 1));
-    refreshLen();
-  }
-  function refreshLen() {
-    if (!startEl || !endEl || !lenEl) return;
-    var a = startEl.value ? new Date(startEl.value + 'T00:00:00') : null;
-    var b = endEl.value ? new Date(endEl.value + 'T00:00:00') : null;
-    if (!a || !b || isNaN(a) || isNaN(b)) { lenEl.textContent = ''; return; }
-    var n = Math.round((b - a) / 86400000) + 1;
-    if (n < 1) {
-      lenEl.textContent = '结束日期早于开始日期';
-      lenEl.style.color = '#D8402E';
-    } else {
-      lenEl.textContent = '共 ' + n + ' 天';
-      lenEl.style.color = '';
-    }
-  }
-  if (startEl && endEl) {
-    /* 默认：结束今天，开始 7 天前；用户已改过日期就不覆盖 */
-    if (!startEl.value || !endEl.value) setRange(7);
-    startEl.addEventListener('change', refreshLen);
-    endEl.addEventListener('change', refreshLen);
-    startEl.max = ymd(daysAgo(0));
-    endEl.max = ymd(daysAgo(0));
+    RANGE.days = days;
+    RANGE.end = ymd(daysAgo(0));
+    RANGE.start = ymd(daysAgo(days - 1));
+    var st = $('scrapeLen');
+    if (st) st.textContent = '近 ' + days + ' 天 · ' + RANGE.start + ' 至 ' + RANGE.end;
   }
   var quick = $('scrapeQuick');
   if (quick) {
@@ -5497,21 +7615,38 @@
     });
     var q7 = quick.querySelector('[data-days="7"]');
     if (q7) q7.classList.add('is-on');
+    setRange(7);
   }
 
-  var dims = $('scrapeDims');
-  if (dims) {
-    dims.addEventListener('click', function (e) {
+  /* ---------- ③ 平台选择 ---------- */
+  var platBox = $('scrapePlat');
+  if (platBox) {
+    platBox.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.wb-chip') : null;
       if (!b) return;
-      b.classList.toggle('is-on');
+      Array.prototype.forEach.call(platBox.querySelectorAll('.wb-chip'), function (c) {
+        c.classList.remove('is-on');
+      });
+      b.classList.add('is-on');
     });
   }
 
-  /* 供你在控制台快速验证 */
+  /* ---------- ④ 三个唤起按钮 ---------- */
+  [['dlRun', runDownload], ['sttRun', runTranscribe], ['scrapeRun', runScrape]]
+    .forEach(function (pair) {
+      var b = $(pair[0]);
+      if (b) b.addEventListener('click', pair[1]);
+    });
+
+  /* ---------- ⑤ 初始化：渲染站点卡片 ---------- */
+  renderLinks();
+
+  /* ---------- 供你在控制台快速验证 ---------- */
   window.WB2_AI = {
-    /* 零成本说明：本对象里没有任何密钥、地址或请求方法 */
-    mode: 'offline-instruction',
+    mode: 'deeplink',
+    scheme: function () { return schemePrefix(); },
+    deepLink: function (action, params) { return buildDeepLink(action || 'ping', params || {}); },
+    links: function () { return LINKS; },
     instruction: function () { return assembleInstruction(); },
     cmd: function () { return lastCmd; },
     md: function () { return lastMd; }
