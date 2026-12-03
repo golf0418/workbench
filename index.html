@@ -6860,7 +6860,7 @@
     if (typeof AbortController !== 'function') return Promise.resolve(true);
     var ctrl = new AbortController();
     var t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 4000);
-    return fetch(url, { mode: 'cors', credentials: 'omit', signal: ctrl.signal })
+    return fetch(url, { mode: 'cors', credentials: 'omit', signal: ctrl.signal, referrerPolicy: 'no-referrer' })
       .then(function (r) {
         clearTimeout(t);
         try { if (r.body && r.body.cancel) r.body.cancel(); } catch (e) {}
@@ -6949,6 +6949,38 @@
      3) 隐藏 <a download="名字.后缀"> 点一下 → 浏览器静默落盘
      4) 收工后 revokeObjectURL 释放内存
      fetch 万一被跨域拦住，也不改 location，只提示右键另存。 */
+  /* 按文件名猜 MIME：Safari 拿到空 content-type 的 Blob 会拒绝存盘 */
+  function guessType(name) {
+    var ext = String(name || '').split('.').pop().toLowerCase();
+    return {
+      mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime',
+      mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav',
+      jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp'
+    }[ext] || 'application/octet-stream';
+  }
+
+  /* XHR 版取件：Safari 对 fetch 流式 body 支持较弱，XHR + responseType=blob
+     是老牌兼容路线，fetch 失败时用它再试一次，成功率明显高一些。 */
+  function xhrBlob(url, onPct) {
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      try { x.open('GET', url, true); } catch (e) { reject(e); return; }
+      x.responseType = 'blob';
+      x.timeout = 180000;
+      x.onprogress = function (e) {
+        if (e.lengthComputable && onPct) onPct(e.loaded, e.total);
+      };
+      x.onload = function () {
+        var ok = x.status >= 200 && x.status < 300;
+        if (ok && x.response && x.response.size) resolve(x.response);
+        else reject(new Error('HTTP ' + x.status));
+      };
+      x.onerror = function () { reject(new Error('网络被拦截')); };
+      x.ontimeout = function () { reject(new Error('超时')); };
+      try { x.send(); } catch (e) { reject(e); }
+    });
+  }
+
   function saveUrl(url, filename, btn, allowDirect) {
     var total = 0, got = 0;
     function pct() {
@@ -6957,18 +6989,27 @@
         ? '正在下载 ' + Math.min(99, Math.round(got / total * 100)) + '%'
         : '正在下载…';
     }
+    function paint(loaded, all) {
+      got = loaded; total = all || total;
+      pct();
+    }
     pct();
-    return fetch(url, { mode: 'cors', credentials: 'omit', method: 'GET' })
+
+    /* 关键：referrerPolicy:'no-referrer'。
+       抖音 CDN 会拒绝带本站 Referer 的请求（防盗链），
+       浏览器又不允许脚本伪造 Referer，唯一合法解法就是干脆不发。 */
+    return fetch(url, { mode: 'cors', credentials: 'omit', method: 'GET', referrerPolicy: 'no-referrer' })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         total = Number(r.headers.get('content-length') || 0);
+        var type = r.headers.get('content-type') || guessType(filename);
         if (!r.body || typeof r.body.getReader !== 'function') return r.blob();
         return new Promise(function (resolve, reject) {
           var reader = r.body.getReader(), chunks = [];
           (function pump() {
             reader.read().then(function (s) {
               if (s.done) {
-                resolve(new Blob(chunks, { type: r.headers.get('content-type') || '' }));
+                resolve(new Blob(chunks, { type: type }));
                 return;
               }
               chunks.push(s.value);
@@ -6981,19 +7022,66 @@
       })
       .then(function (blob) {
         if (!blob || !blob.size) throw new Error('空文件');
+        /* Safari 拿不到类型时按后缀补一个，否则会当成未知文件拒绝保存 */
+        if (!blob.type || blob.type === 'application/octet-stream') {
+          blob = new Blob([blob], { type: guessType(filename) });
+        }
         triggerSave(blob, filename);
         return blob.size;
       })
       .catch(function (err) {
-        console.warn('[下载] fetch 失败：' + ((err && err.name) || '') + ' ' + ((err && err.message) || err));
-        /* 图片 CDN 有时不给跨域头。这时退回 <a download>：
-           download 属性对「跨域但已允许下载」的链接同样生效，而且页面不跳转。 */
+        console.warn('[下载] fetch 取件失败，改用 XHR 重试：' +
+          ((err && err.name) || '') + ' ' + ((err && err.message) || err));
+        return xhrBlob(url, paint).then(function (blob) {
+          if (!blob.type || blob.type === 'application/octet-stream') {
+            blob = new Blob([blob], { type: guessType(filename) });
+          }
+          triggerSave(blob, filename);
+          return blob.size;
+        });
+      })
+      .catch(function (err) {
+        console.warn('[下载] XHR 也失败，浏览器不允许网页读取这个地址：' +
+          ((err && err.name) || '') + ' ' + ((err && err.message) || err));
         if (allowDirect) {
           triggerSaveHref(url, filename);
           return -1;
         }
         throw err;
       });
+  }
+
+  /* 结果卡里的「复制直链」按钮 */
+  function copyBtn(url, label) {
+    var b = mk('button', 'btn', label || '复制直链');
+    b.type = 'button';
+    b.title = url;
+    b.addEventListener('click', function () {
+      copyText(url);
+      var old = b.textContent;
+      b.textContent = '已复制';
+      flashNote('真实直链已复制，可粘到下载器、浏览器地址栏或手机下载工具里');
+      setTimeout(function () { b.textContent = old; }, 2000);
+    });
+    return b;
+  }
+
+  /* 复制文本：https 下走剪贴板 API，file:// 或不支持时退回 execCommand */
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).catch(function () { return legacyCopy(txt); });
+    }
+    return Promise.resolve(legacyCopy(txt));
+  }
+  function legacyCopy(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    setTimeout(function () { if (ta.parentNode) ta.parentNode.removeChild(ta); }, 200);
   }
 
   /* 真正的落盘动作：Blob → 临时 URL → 隐藏 <a download> → 点击 → 回收 */
@@ -7031,19 +7119,30 @@
 
   /* 图片：优先 Blob 静默保存；读不到就退回「新标签页打开图片」，绝不改写当前页 */
   function saveImage(url, filename, onDone) {
-    fetch(url, { mode: 'cors', credentials: 'omit' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.blob();
-      })
-      .then(function (blob) {
-        if (!blob || !blob.size) throw new Error('空文件');
-        triggerSave(blob, filename);
-        onDone(true);
-      })
-      .catch(function () {
-        onDone(false);
-      });
+    /* 抖音图集会随机分到不同 CDN 节点，个别节点（如 p3-b-sign）连不上，
+       所以第一遍失败后，用公开图片代理再取一次，成功率基本能补回来。 */
+    function attempt(target, isRetry) {
+      fetch(target, { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.blob();
+        })
+        .then(function (blob) {
+          if (!blob || !blob.size) throw new Error('空文件');
+          triggerSave(blob, filename);
+          onDone(true);
+        })
+        .catch(function (e) {
+          if (!isRetry) {
+            console.warn('[图集] 原节点取不到（' + ((e && e.message) || e) + '），改用图片代理重试');
+            attempt('https://wsrv.nl/?url=' + encodeURIComponent(url), true);
+            return;
+          }
+          console.warn('[图集] 这张存不下来：' + ((e && e.message) || e));
+          onDone(false);
+        });
+    }
+    attempt(url, false);
   }
 
   /* ---------- 文件名：作者_标题.后缀，去掉系统不允许的字符 ---------- */
@@ -7128,6 +7227,7 @@
 
         if (d.direct === false) {
           /* 备用接口给的直链不带跨域头，浏览器读不到二进制，只能原页另存 */
+          var rawUrl = d.video.url;
           mv.addEventListener('click', function () {
             window.open(it.url, '_blank', 'noopener');
             flashNote('已在另一个标签页打开原页，长按或右键「存储为」即可。');
@@ -7138,6 +7238,7 @@
             '这条来自备用接口，浏览器不允许网页直接存盘；在新标签页里保存即可，建议文件名 '
             + (vname.length > 26 ? vname.slice(0, 26) + '….mp4' : vname)));
           row = mk('div', 'wb-act-row');
+          row.appendChild(copyBtn(rawUrl, '复制直链'));
           d.video = null;
         } else {
           var mlabel = mv.textContent;
@@ -7147,20 +7248,21 @@
             mv.textContent = '正在下载…';
             saveUrl(d.video.url, vname, mv, false)
               .then(function (size) {
-                mv.textContent = '已保存 · ' + (size / 1048576).toFixed(1) + 'MB，请看浏览器下载列表';
+                mv.textContent = '已保存 ' + (size / 1048576).toFixed(1) + 'MB';
                 flashNote('已触发下载：' + vname);
                 setTimeout(function () { mv.disabled = false; mv.textContent = mlabel; }, 3000);
               })
               .catch(function () {
                 mv.disabled = false;
                 mv.textContent = '下载失败，点原页另存';
-                flashNote('浏览器拦住了直连下载，点「打开原页」右键另存也行。');
+                flashNote('这个浏览器不允许网页直接存盘：点「复制直链」粘到下载器，或点「打开原页」右键另存。');
               });
           });
           row.appendChild(mv);
           card.appendChild(row);
           card.appendChild(mk('p', 'wb-file', '保存为：' + vname));
           row = mk('div', 'wb-act-row');
+          row.appendChild(copyBtn(d.video.url, '复制直链'));
         }
       }
       if (d.images && d.images.length) {
@@ -7171,17 +7273,14 @@
           mi.disabled = true;
           var n = d.images.length, okN = 0, badN = 0, fin = 0;
           mi.textContent = '正在保存 0 / ' + n;
-          d.images.forEach(function (u, k) {
-            saveImage(u, safeName(d, idx, 'jpg', k + 1), function (fine) {
-              if (fine) okN++; else badN++;
-              fin++;
-              if (fin < n) {
-                mi.textContent = '正在保存 ' + fin + ' / ' + n;
-                return;
-              }
+          /* 一张一张来：并发请求容易被图片 CDN 重置连接，
+             连续下载也需要给浏览器留出间隔，否则后面的会被拦。 */
+          var k = 0;
+          (function nextPic() {
+            if (k >= n) {
               if (badN) {
-                mi.textContent = okN + ' 张已存，' + badN + ' 张拖不动';
-                flashNote('有 ' + badN + ' 张图片的防盗链拦住了网页直存，点「打开原页」长按保存即可。');
+                mi.textContent = okN + ' 张已存，' + badN + ' 张存不下';
+                flashNote('有 ' + badN + ' 张存不下来，点下面「图 N」在新标签页长按保存。');
                 var links = mk('div', 'wb-act-row');
                 d.images.forEach(function (uu, kk) {
                   if (kk >= 12) return;
@@ -7195,8 +7294,16 @@
                 flashNote('已触发下载：' + okN + ' 张图片，请看浏览器下载列表');
               }
               setTimeout(function () { mi.disabled = false; mi.textContent = '下载图集 ' + n + ' 张'; }, 3500);
+              return;
+            }
+            var idx2 = k;
+            saveImage(d.images[idx2], safeName(d, idx, 'jpg', idx2 + 1), function (fine) {
+              if (fine) okN++; else badN++;
+              fin++; k++;
+              mi.textContent = '正在保存 ' + fin + ' / ' + n;
+              setTimeout(nextPic, 450);
             });
-          });
+          })();
         });
         row.appendChild(mi);
       }
