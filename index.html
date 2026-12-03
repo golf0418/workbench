@@ -3823,6 +3823,11 @@
     grid-template-columns: repeat(auto-fit, minmax(286px, 1fr));
     gap: 10px;
   }
+  /* 弹窗里宽度只有 500 出头，286px 会被挤成单列，这里放宽到 200px 走双列 */
+  .wb-modal .wb-links{
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
   .wb-link{
     position: relative;
     display: flex;
@@ -4032,6 +4037,52 @@
     color: #63708A;
   }
   .wb-ok-p:last-child{ margin-bottom: 0; }
+
+  /* 结果卡片里的按钮行：自动换行、按钮之间留 8px */
+  .wb-act-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .wb-act-row .btn{ flex: none; }
+  #wbFlashBox{
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 9999;
+    max-width: min(560px, calc(100vw - 32px));
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #1E2433;
+    color: #EDF1F8;
+    font-size: 12.5px;
+    line-height: 1.6;
+    box-shadow: 0 12px 30px rgba(17,26,48,.28);
+    word-break: break-all;
+    animation: wbFlashIn .18s ease-out;
+  }
+  @keyframes wbFlashIn{
+    from{ opacity: 0; transform: translate(-50%, 8px); }
+    to{ opacity: 1; transform: translate(-50%, 0); }
+  }
+  .wb-file{
+    flex-basis: 100%;
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #6B7488;
+    word-break: break-all;
+  }
+  .wb-src{
+    margin: -4px 0 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #8A93A6;
+    word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
   .wb-code-pre{
     margin: 8px 0 10px;
     padding: 11px 12px;
@@ -4179,13 +4230,13 @@
     <section class="card area-tools">
       <div class="card-head">
         <div class="card-title"><span class="ttl-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ico"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>AI 工具区</div>
-        <span class="hd-sub">4 个入口 · 网页常驻，重活交给本机客户端</span>
-        <span class="tag">深链接</span>
+        <span class="hd-sub">4 个入口 · 全部在网页里跑完，不用装任何软件</span>
+        <span class="tag">纯前端</span>
       </div>
       <div class="tools-grid">
-        <button class="tool-btn" type="button" data-tool="video-dl" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span><span>网上下载视频</span><span class="tool-sub">粘链接 · 唤本机下载</span></button>
-        <button class="tool-btn" type="button" data-tool="stt" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5V8.5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 16.5h4.5"/></svg></span><span>视频转文字</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><rect x="0" y="10" width="2.5" height="4" rx="1.25" fill="#C9D4F0"/><rect x="5.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="11" y="4" width="2.5" height="16" rx="1.25" fill="#7C5CFC"/><rect x="16.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="22" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="27.5" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="33" y="9" width="2.5" height="6" rx="1.25" fill="#C9D4F0"/><rect x="38.5" y="5" width="2.5" height="14" rx="1.25" fill="#8E74F0"/><rect x="44" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="49.5" y="3" width="2.5" height="18" rx="1.25" fill="#7C5CFC"/><rect x="55" y="7" width="2.5" height="10" rx="1.25" fill="#B9C7EC"/><rect x="60.5" y="10" width="2.5" height="4" rx="1.25" fill="#CDD7F2"/><rect x="66" y="4" width="2.5" height="16" rx="1.25" fill="#8E74F0"/><rect x="71.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="77" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="82.5" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="88" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="93.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="99" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="104.5" y="5" width="2.5" height="14" rx="1.25" fill="#B9C7EC"/><rect x="110" y="8" width="2.5" height="8" rx="1.25" fill="#C9D4F0"/><rect x="115.5" y="10" width="2.5" height="4" rx="1.25" fill="#D5DDF3"/></svg><span class="tool-sub">给路径 · 唤本机转写</span></button>
-        <button class="tool-btn" type="button" data-tool="scrape" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V9"/><path d="M17 20v-8"/></svg></span><span>抓取后台数据</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="fxLine" x1="0" y1="24" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC98A" stop-opacity=".55"/><stop offset="1" stop-color="#D97C1E" stop-opacity="1"/></linearGradient><linearGradient id="fxArea" x1="0" y1="24" x2="0" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D97C1E" stop-opacity="0"/><stop offset="1" stop-color="#F2A54E" stop-opacity=".26"/></linearGradient></defs><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5 L118 24 L2 24 Z" fill="url(#fxArea)"/><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5" stroke="url(#fxLine)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="3.5" r="2.6" fill="#fff" stroke="#D97C1E" stroke-width="1.8"/></svg><span class="tool-sub">唤本机读后台</span></button>
+        <button class="tool-btn" type="button" data-tool="video-dl" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span><span>网上下载视频</span><span class="tool-sub">粘链接 · 在线解析直下</span></button>
+        <button class="tool-btn" type="button" data-tool="stt" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5V8.5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 16.5h4.5"/></svg></span><span>视频转文字</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><rect x="0" y="10" width="2.5" height="4" rx="1.25" fill="#C9D4F0"/><rect x="5.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="11" y="4" width="2.5" height="16" rx="1.25" fill="#7C5CFC"/><rect x="16.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="22" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="27.5" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="33" y="9" width="2.5" height="6" rx="1.25" fill="#C9D4F0"/><rect x="38.5" y="5" width="2.5" height="14" rx="1.25" fill="#8E74F0"/><rect x="44" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="49.5" y="3" width="2.5" height="18" rx="1.25" fill="#7C5CFC"/><rect x="55" y="7" width="2.5" height="10" rx="1.25" fill="#B9C7EC"/><rect x="60.5" y="10" width="2.5" height="4" rx="1.25" fill="#CDD7F2"/><rect x="66" y="4" width="2.5" height="16" rx="1.25" fill="#8E74F0"/><rect x="71.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="77" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="82.5" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="88" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="93.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="99" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="104.5" y="5" width="2.5" height="14" rx="1.25" fill="#B9C7EC"/><rect x="110" y="8" width="2.5" height="8" rx="1.25" fill="#C9D4F0"/><rect x="115.5" y="10" width="2.5" height="4" rx="1.25" fill="#D5DDF3"/></svg><span class="tool-sub">打开在线转写站</span></button>
+        <button class="tool-btn" type="button" data-tool="scrape" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V9"/><path d="M17 20v-8"/></svg></span><span>抓取后台数据</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="fxLine" x1="0" y1="24" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC98A" stop-opacity=".55"/><stop offset="1" stop-color="#D97C1E" stop-opacity="1"/></linearGradient><linearGradient id="fxArea" x1="0" y1="24" x2="0" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D97C1E" stop-opacity="0"/><stop offset="1" stop-color="#F2A54E" stop-opacity=".26"/></linearGradient></defs><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5 L118 24 L2 24 Z" fill="url(#fxArea)"/><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5" stroke="url(#fxLine)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="3.5" r="2.6" fill="#fff" stroke="#D97C1E" stroke-width="1.8"/></svg><span class="tool-sub">直开官方后台</span></button>
         <button class="tool-btn" type="button" data-tool="script" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 4V2"/><path d="M15 10V8"/><path d="M11.5 6H9.5"/><path d="M20.5 6h-2"/><path d="M18.4 8.4l1.4 1.4"/><path d="M11.6 3.6L13 5"/><path d="M3 21l9.5-9.5"/><path d="M17.8 12.6l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span>视频脚本生成</span><span class="tool-sub">零成本 · 免 API Key</span></button>
       </div>
 
@@ -4287,7 +4338,7 @@
 
 <!-- =========================================================
      AI 工具弹窗（隐藏，点工具卡时才出现）
-     v20：三个工具面板通过 workbuddy:// 深链接唤起本机客户端
+     v22：三个工具面板改为纯前端在线解析 / 直开网页站点
      ========================================================= -->
 <div class="wb-modal" id="toolModal" hidden aria-hidden="true">
   <div class="wb-modal-mask" data-close="1"></div>
@@ -4311,9 +4362,9 @@
       <!-- ① 网上下载视频 -->
       <!-- ① 网上下载视频 -->
       <section class="wb-panel" data-panel="video-dl" hidden>
-        <div class="wb-note wb-note-k">
-          <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span>
-          <span>点击后将在本地唤起 <b>WorkBuddy 客户端</b>执行，前提是您已在该电脑上安装并登录 WorkBuddy。</span>
+        <div class="wb-note">
+          <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg></span>
+          <span>全在网页里完成：<b>不装软件、不登录、不离开这个页面</b>。解析好后直接点「下载视频」就存到本地。</span>
         </div>
 
         <label class="wb-label" for="dlLinks">视频分享链接 <span class="wb-opt">每行一个，可批量</span></label>
@@ -4339,62 +4390,38 @@
             </select>
           </div>
           <div class="wb-field">
-            <label class="wb-label" for="dlOut">保存位置 <span class="wb-opt">选填</span></label>
-            <input class="wb-input" type="text" id="dlOut" placeholder="默认 ~/Downloads/WorkBuddy素材" autocomplete="off" spellcheck="false">
+            <label class="wb-label">存到哪 <span class="wb-opt">浏览器下载文件夹</span></label>
+            <p class="wb-hint wb-hint-tight">网页不能指定路径，下完在浏览器「下载」里找。</p>
           </div>
         </div>
 
         <button class="wb-run-btn" type="button" id="dlRun">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
-          唤起 WorkBuddy 下载
+          解析并下载
         </button>
-        <p class="wb-under">拼成 <code>workbuddy://</code> 深链接交给系统。没装客户端或系统拦了，下面会出现备选方案。</p>
+        <p class="wb-under">调的是公益免费解析接口，支持抖音 / 快手 / 小红书 / 图集 / 实况。解析完直接在下面点按钮存文件。</p>
 
         <div class="wb-sect">
-          <div class="wb-sect-hd">没唤起？用网页版解析<em>3 个站点</em></div>
+          <div class="wb-sect-hd">解析失败时的备用入口<em>3 个站点</em></div>
           <div class="wb-links" id="dlLinks1"></div>
         </div>
       </section>
 
       <!-- ② 视频转文字 -->
       <section class="wb-panel" data-panel="stt" hidden>
-        <div class="wb-note wb-note-k">
-          <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span>
-          <span>点击后将在本地唤起 <b>WorkBuddy 客户端</b>执行，前提是您已在该电脑上安装并登录 WorkBuddy。</span>
-        </div>
-
-        <label class="wb-label" for="sttPath">本机视频路径</label>
-        <input class="wb-input" type="text" id="sttPath"
-          placeholder="/Users/你的用户名/Movies/山海T1切片.mp4" autocomplete="off" spellcheck="false">
-        <p class="wb-hint">网页读不到你硬盘上的文件，也弹不出系统选择框——这是浏览器的硬限制。手动把路径粘进来即可（访达里右键「拷贝为路径名」）。</p>
-
-        <div class="wb-grid2">
-          <div class="wb-field">
-            <label class="wb-label" for="sttModel">模型</label>
-            <select class="wb-input wb-select" id="sttModel">
-              <option value="base">base · 快，够用</option>
-              <option value="small" selected>small · 推荐</option>
-              <option value="medium">medium · 更准但慢</option>
-            </select>
-          </div>
-          <div class="wb-field">
-            <label class="wb-label" for="sttLang">语言</label>
-            <select class="wb-input wb-select" id="sttLang">
-              <option value="zh" selected>中文</option>
-              <option value="en">英文</option>
-              <option value="auto">自动识别</option>
-            </select>
-          </div>
+        <div class="wb-note">
+          <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M4 10v4"/><path d="M20 10v4"/></svg></span>
+          <span>转写交给在线服务：<b>点下面的按钮直接打开</b>，把视频拖进去就出文字稿，全程不用装东西。</span>
         </div>
 
         <button class="wb-run-btn" type="button" id="sttRun">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
-          唤起 WorkBuddy 转写
+          打开在线转写
         </button>
-        <p class="wb-under">转写在本机 CPU 上跑，文件不出这台电脑。首次用某个模型会自动下载一次。</p>
+        <p class="wb-under">点一下直接开第一个站点；其余几个在下面，按你的习惯挑就行。</p>
 
         <div class="wb-sect">
-          <div class="wb-sect-hd">没唤起？用在线转写<em>3 个站点</em></div>
+          <div class="wb-sect-hd">在线转写<em>3 个站点</em></div>
           <div class="wb-links" id="sttLinks1"></div>
         </div>
         <div class="wb-sect">
@@ -4405,47 +4432,19 @@
 
       <!-- ③ 抓取后台数据 -->
       <section class="wb-panel" data-panel="scrape" hidden>
-        <div class="wb-note wb-note-k">
-          <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span>
-          <span>点击后将在本地唤起 <b>WorkBuddy 客户端</b>执行，前提是您已在该电脑上安装并登录 WorkBuddy。</span>
-        </div>
-
-        <div class="wb-field">
-          <label class="wb-label">平台</label>
-          <div class="wb-chips" id="scrapePlat">
-            <button class="wb-chip is-on" type="button" data-plat="douyin">抖音创作中心</button>
-            <button class="wb-chip" type="button" data-plat="juliang">巨量算数</button>
-            <button class="wb-chip" type="button" data-plat="feigua">飞瓜数据</button>
-            <button class="wb-chip" type="button" data-plat="kuaishou">快手磁力聚星</button>
-            <button class="wb-chip" type="button" data-plat="xhs">小红书创作</button>
-          </div>
-        </div>
-
-        <div class="wb-grid2">
-          <div class="wb-field">
-            <label class="wb-label" for="scrapeAccounts">账号 <span class="wb-opt">每行一个</span></label>
-            <textarea class="wb-textarea wb-ta-sm" id="scrapeAccounts" rows="2" spellcheck="false"
-              placeholder="test_account_01"></textarea>
-          </div>
-          <div class="wb-field">
-            <label class="wb-label">时间区间</label>
-            <div class="wb-quick wb-quick-flat" id="scrapeQuick">
-              <button class="wb-chip" type="button" data-days="7">近 7 天</button>
-              <button class="wb-chip" type="button" data-days="14">近 14 天</button>
-              <button class="wb-chip" type="button" data-days="30">近 30 天</button>
-            </div>
-            <p class="wb-hint wb-hint-tight" id="scrapeLen">近 7 天</p>
-          </div>
+        <div class="wb-note">
+          <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V9"/><path d="M17 20v-8"/></svg></span>
+          <span>后台数据只能你自己登录后看：点下面的按钮直接开官方后台，用你已登录的账号导表格就行。</span>
         </div>
 
         <button class="wb-run-btn" type="button" id="scrapeRun">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
-          唤起 WorkBuddy 采集
+          打开官方后台
         </button>
-        <p class="wb-under">客户端会用你本机已登录的浏览器打开后台、读表格、导出 CSV 和整页截图。</p>
+        <p class="wb-under">点一下直接开第一个后台。数据只能你自己登录后看，所以这里给你官方入口，不用交出账号密码。</p>
 
         <div class="wb-sect">
-          <div class="wb-sect-hd">没唤起？直接开后台<em>要登录</em></div>
+          <div class="wb-sect-hd">官方后台<em>要登录</em></div>
           <div class="wb-links" id="scrapeLinks1"></div>
         </div>
         <div class="wb-sect">
@@ -6558,16 +6557,16 @@
 
   var TOOLS = {
     'video-dl': {
-      title: '视频下载与解析', sub: '粘链接，唤起本机 WorkBuddy 把原片存下来',
-      btn: '唤起 WorkBuddy 下载'
+      title: '视频下载与解析', sub: '粘链接，在线解析后一键存原片',
+      btn: '解析并下载'
     },
     'stt': {
-      title: '视频语音转文字', sub: '给个本机路径，唤起 WorkBuddy 出文字稿',
-      btn: '唤起 WorkBuddy 转写'
+      title: '视频语音转文字', sub: '打开在线转写站，拖文件就出文字稿',
+      btn: '打开在线转写'
     },
     'scrape': {
-      title: '账号数据采集', sub: '唤起 WorkBuddy，用你已登录的浏览器读后台',
-      btn: '唤起 WorkBuddy 采集'
+      title: '账号数据采集', sub: '直接开官方后台，拿你自己的真实数据',
+      btn: '打开官方后台'
     },
     'script': {
       title: '汽车/教程脚本生成', sub: '拼好专业指令，复制给任意 AI，直接出分镜表',
@@ -6676,281 +6675,616 @@
     });
   }
 
+
+
   /* =========================================================
-     v20 — 深链接唤起层
+     v22 — 纯前端在线解析层：只用公开解析接口 + fetch + Blob 下载
      ---------------------------------------------------------
-     纯前端，不认识任何本地端口。做法：
-       1) 用 <a href="workbuddy://..."> 交给操作系统
-       2) 监听 blur / visibilitychange 判断是否唤起成功
-       3) 没成功就降级：复制指令（粘给 WorkBuddy 对话框也能执行）
-          + 一键打开网页版工具
-     协议前缀可配置：万一官方注册的是别的名字，在「协议设置」里改一次，
-     存在 localStorage，刷新后仍然生效。
+     数据源：api.bugpk.com 的公开免费解析接口（无需 key / 免注册）
+       抖音      https://api.bugpk.com/api/douyin?url=<分享链接>
+       快手      https://api.bugpk.com/api/kuaishou?url=<分享链接>
+       小红书    https://api.bugpk.com/api/xhs?url=<分享链接>
+       兜底聚合  https://api.bugpk.com/api/short_videos?url=<分享链接>
+     三个接口都实测返回 Access-Control-Allow-Origin: *，浏览器可直接 fetch。
+     拿到 data.url 后，前端用 fetch 把 mp4 读成 Blob，再喂给 <a download> 落盘
+     —— 同源 Blob 不受跨域限制，所以「存文件」这一步一定成功。
+     失败一律友好降级到下面那排网页版卡片，不抛技术错误。
      ========================================================= */
 
-  var SCHEME_KEY = 'wb2_scheme';
-  var SCHEME_DEFAULT = 'workbuddy';
+  /* ---------- 接口池：主接口 + 两个备用 + 聚合兜底 ----------
+     每个源只声明「支持哪些平台 / 路径怎么拼 / 返回长什么样」，
+     请求链由 chainFor() 自动生成；一层失败就静默换下一层。 */
+  var TIMEOUT_MS = 8000;
 
-  function schemePrefix() {
-    try {
-      var v = localStorage.getItem(SCHEME_KEY);
-      if (v) return String(v).replace(/:\/\/.*$/, '').replace(/:$/, '');
-    } catch (e) {}
-    return SCHEME_DEFAULT;
-  }
-  function setScheme(v) {
-    try { localStorage.setItem(SCHEME_KEY, v); } catch (e) {}
-  }
+  var SOURCES = [
+    {
+      id: 'bugpk', name: 'bugpk', base: 'https://api.bugpk.com/api/',
+      shape: 'flat',
+      path: { douyin: 'douyin', kuaishou: 'kuaishou', xhs: 'xhs', short_videos: 'short_videos' }
+    },
+    {
+      id: 'xz', name: '星之阁', base: 'https://api.xingzhige.com/API/',
+      shape: 'item',
+      path: { douyin: 'douyin/', kuaishou: 'kuaishou/' }
+    }
+  ];
 
-  /* 协议里的路由段。实测证据：插件里的 OAuth 回调用的是
-     workbuddy://workbuddy/mcp/... —— 说明协议名是 workbuddy，
-     但第二个 workbuddy 是「应用内路由」，不能随手换成 run。
-     所以这里做成可配置：路由段默认 workbuddy，参数照常附在后面。 */
-  var PATH_KEY = 'wb2_scheme_path';
-  var PATH_DEFAULT = 'workbuddy';
-  function schemePath() {
-    try {
-      var v = localStorage.getItem(PATH_KEY);
-      if (v) return String(v).replace(/^\/+/, '');
-    } catch (e) {}
-    return PATH_DEFAULT;
-  }
-  function setSchemePath(v) {
-    try { localStorage.setItem(PATH_KEY, String(v || PATH_DEFAULT).replace(/^\/+/, '')); } catch (e) {}
-  }
+  var PARSE_API = SOURCES[0].base;
+  var CDN_HOST = /(douyin|kuaishou|kwai|xhscdn|douyinpic|snssdk|bytedance|bilibili|hdslb|weibo|ixigua)/i;
 
-  /* 把参数拼成 workbuddy://workbuddy?action=...&k=v 形式的深链接 */
-  function buildDeepLink(action, params) {
-    var qs = ['action=' + encodeURIComponent(action)];
-    Object.keys(params || {}).forEach(function (k) {
-      var v = params[k];
-      if (v === '' || v == null) return;
-      qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+  /* ---------- 按平台挑接口 ---------- */
+  /* 平台判定：只看域名，不猜、不默认。
+     抖音 → douyin，快手 → kuaishou，小红书 → xhs
+     其余（B站/微博/imgur 等）走聚合接口 short_videos */
+  var PLAT_RULES = [
+    { api: 'douyin',   name: '抖音',   re: /(^|\.)(douyin|iesdouyin)\.com$/ },
+    { api: 'kuaishou', name: '快手',   re: /(^|\.)(kuaishou|chenzhongtech|gifshow)\.com$/ },
+    { api: 'xhs',      name: '小红书', re: /(^|\.)(xiaohongshu|xhslink|rednote)\.com$/ }
+  ];
+  function hostOf(url) {
+    try { return new URL(url).hostname.toLowerCase().replace(/\.$/, ''); }
+    catch (e) {
+      var m = String(url).toLowerCase().match(/^https?:\/\/([^\/?#]+)/);
+      return m ? m[1].split(':')[0] : String(url).toLowerCase();
+    }
+  }
+  function platformOf(url) {
+    var h = hostOf(url);
+    for (var i = 0; i < PLAT_RULES.length; i++) {
+      if (PLAT_RULES[i].re.test(h)) return PLAT_RULES[i];
+    }
+    return { api: 'short_videos', name: '该平台' };
+  }
+  function apiFor(url) { return platformOf(url).api; }
+
+  var PLAT_NAME = { douyin: '抖音', kuaishou: '快手', xhs: '小红书', short_videos: '聚合' };
+
+  /* 生成这条链接要依次尝试的接口链：
+     抖音 → bugpk/douyin → bugpk 聚合 → 星之阁/douyin
+     快手 → bugpk/kuaishou → bugpk 聚合 → 星之阁/kuaishou
+     小红书 → bugpk/xhs → bugpk 聚合（星之阁不支持小红书）
+     聚合接口排在第二层，是因为它同样来自 bugpk、给的直链带跨域头，
+     能直接存盘；星之阁放的链接多数不带跨域头，只用来兜底拿信息。 */
+  function chainFor(api) {
+    var out = [];
+    var first = SOURCES[0];
+    if (first.path[api]) out.push({ s: first, api: api });
+    if (api !== 'short_videos' && first.path.short_videos) {
+      out.push({ s: first, api: 'short_videos' });
+    }
+    SOURCES.slice(1).forEach(function (s) {
+      if (s.path[api]) out.push({ s: s, api: api });
     });
-    return schemePrefix() + '://' + schemePath() + '?' + qs.join('&');
+    return out;
   }
 
-  /* ---------- 指令文本：粘到 WorkBuddy 对话框也能直接执行 ---------- */
-  function cmdDownload(urls, quality, out) {
-    var L = ['帮我把下面这些视频原片下载到本机硬盘。', ''];
-    if (out) L.push('保存位置：' + out);
-    L.push('清晰度：' + ({ best: '最高画质（视频流+音频流合流）', '1080': '1080p', '720': '720p', audio: '只保留音频（m4a）' }[quality] || quality));
-    L.push('');
-    L.push('链接：');
-    urls.forEach(function (u) { L.push('- ' + u); });
-    L.push('');
-    L.push('要求：');
-    L.push('1. 用 yt-dlp 下载，需要合流的用 ffmpeg 合成 mp4；');
-    L.push('2. 落盘后告诉我每个文件的完整路径、大小、时长；');
-    L.push('3. 有失败的说清是哪条链接、什么原因，不要静默跳过。');
-    return L.join('\n');
-  }
-  function cmdTranscribe(path, model, lang) {
-    return [
-      '帮我把这个本地视频转成文字稿：',
-      '',
-      '文件：' + path,
-      '模型：faster-whisper ' + model,
-      '语言：' + ({ zh: '中文', en: '英文', auto: '自动识别' }[lang] || lang),
-      '',
-      '要求：',
-      '1. 用 ffmpeg 先抽 16kHz 单声道 wav，再跑 whisper；',
-      '2. 输出简体中文并补全标点，不要繁体、不要一逗到底；',
-      '3. 同时给我一份带时间戳的分段，格式 [mm:ss] 文本；',
-      '4. 最后把纯文字稿存成 txt，告诉我文件路径。'
-    ].join('\n');
-  }
-  function cmdScrape(plat, accounts, days, start, end) {
-    var name = ({ douyin: '抖音创作者中心', juliang: '巨量算数', feigua: '飞瓜数据',
-                  kuaishou: '快手磁力聚星', xhs: '小红书创作平台' }[plat] || plat);
-    var L = ['帮我采集' + name + '的后台数据。', ''];
-    L.push('平台：' + name);
-    if (accounts.length) { L.push('账号：'); accounts.forEach(function (a) { L.push('- ' + a); }); }
-    L.push('时间区间：' + start + ' 至 ' + end + '（共 ' + days + ' 天）');
-    L.push('');
-    L.push('要求：');
-    L.push('1. 用我本机已登录的 Chrome 打开后台，不要让我重新登录；');
-    L.push('2. 把页面上的数据表格读出来，导出 CSV；');
-    L.push('3. 顺手存一张整页截图，方便我核对；');
-    L.push('4. 如果遇到人脸验证或滑块，停下来告诉我，别硬闯。');
-    return L.join('\n');
+  /* ---------- 带超时的 JSON 请求：8 秒没回就断开，绝不干等 ---------- */
+  function fetchJson(url, ms) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || TIMEOUT_MS);
+    return fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        return r.text().then(function (txt) {
+          var j = null;
+          try { j = JSON.parse(txt); } catch (e) {}
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          if (!j) throw new Error('返回的不是 JSON（可能被限流）');
+          return j;
+        });
+      })
+      .then(function (j) {
+        clearTimeout(t);
+        var code = Number(j.code);
+        if (code && code !== 200 && code !== 0) throw new Error(j.msg || ('接口提示错误 code=' + code));
+        if (j.success === false) throw new Error((j.error && j.error.message) || '接口拒绝了这次请求');
+        return j;
+      }, function (e) {
+        clearTimeout(t);
+        throw e && e.name === 'AbortError' ? new Error('8 秒无响应') : e;
+      });
   }
 
-  /* ---------- 唤起：点一个临时 <a>，再看窗口有没有失焦 ---------- */
-  var wakeTimer = null;
-  function wake(uri, title, cmdText, fallbackBox) {
+  /* ---------- 把各家的返回整理成同一套字段 ----------
+     bugpk：字段直接摊在 data 上
+     星之阁：多套一层 data.item（图集是 item.images，原声拼错成 item.muisic） */
+  function unwrap(j) {
+    var d = j && j.data;
+    if (Array.isArray(d)) d = d.filter(function (x) { return x && typeof x === 'object'; })[0];
+    if (!d || typeof d !== 'object') throw new Error((j && j.msg) || '没解析出内容');
+
+    if (d.item && typeof d.item === 'object') {
+      var it = d.item, jx = d.jx || {};
+      var pics = Array.isArray(it.images) ? it.images.filter(Boolean) : [];
+      return {
+        type: (pics.length || String(jx.type || '').indexOf('图') === 0) ? 'image' : 'video',
+        title: it.title || '',
+        author: d.author || null,
+        url: it.url || '',
+        images: pics,
+        music: it.muisic || it.music || '',
+        quality: it.quality || '',
+        size: it.size || 0,
+        size_label: it.size_str || ''
+      };
+    }
+    return d;
+  }
+
+  function pickQuality(d, want) {
+    var main = d.url || '';
+    var list = [];
+    if (main) list.push({ url: main, q: d.quality || '', size: d.size || 0, label: d.size_label || '' });
+    (d.video_backup || []).forEach(function (b) {
+      if (!b || !b.url) return;
+      list.push({ url: b.url, q: b.quality || '', size: b.size || 0, label: b.size_label || '' });
+    });
+    if (!list.length) return null;
+    if (want === '720') {
+      var p = list.filter(function (x) { return /720/.test(x.q) || /720/.test(x.label); })[0];
+      if (p) return p;
+    }
+    return list[0];
+  }
+
+  function normalize(j, srcUrl) {
+    var d = unwrap(j);
+    var imgs = Array.isArray(d.images) ? d.images.filter(Boolean) : [];
+    var live = Array.isArray(d.live_photo) ? d.live_photo.filter(function (x) { return x && x.video; }) : [];
+    var vid = d.type === 'live' ? (live[0] && live[0].video) : (d.url || (live[0] && live[0].video));
+    var out = {
+      type: d.type || (vid ? 'video' : 'image'),
+      title: d.title || d.desc || '',
+      author: (d.author && typeof d.author === 'object'
+        ? (d.author.name || d.author.nickname || d.author.avatar || '')
+        : (typeof d.author === 'string' ? d.author : '')) || '',
+      cover: d.cover || imgs[0] || '',
+      video: vid ? { url: vid } : null,
+      images: imgs,
+      music: (d.music && d.music.url) || d.music || '',
+      src: srcUrl
+    };
+    if (d.type === 'image' && imgs.length) out.video = null;
+    if (!out.video && d.type !== 'image' && d.type !== 'live') {
+      var q = pickQuality(d, '');
+      if (q) out.video = q;
+    }
+    if (!out.video && !out.images.length) throw new Error('解析成功但没拿到可下载地址');
+    return out;
+  }
+
+  /* ---------- 备用接口的直链能不能直接存？先探一次 ----------
+     抖音 CDN 只有部分节点带 Access-Control-Allow-Origin，
+     星之阁给的节点经常不带，浏览器读不到二进制就存不了盘。
+     这里只发一个 GET、拿到响应头就掐断，几百毫秒，不浪费流量。 */
+  function probeCors(url) {
+    if (typeof AbortController !== 'function') return Promise.resolve(true);
+    var ctrl = new AbortController();
+    var t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 4000);
+    return fetch(url, { mode: 'cors', credentials: 'omit', signal: ctrl.signal })
+      .then(function (r) {
+        clearTimeout(t);
+        try { if (r.body && r.body.cancel) r.body.cancel(); } catch (e) {}
+        try { ctrl.abort(); } catch (e) {}
+        return r.ok || r.status === 206;
+      })
+      .catch(function () {
+        clearTimeout(t);
+        return false;
+      });
+  }
+
+  /* 备用接口解析出来的视频，如果直链读不了，就用聚合接口再换一次链；
+     换不到就把这条标记成「只能打开原页另存」，绝不假装能下载。 */
+  function ensurePlayable(out) {
+    if (!out || !out.video || out.type === 'image') return Promise.resolve(out);
+    if (out.from === SOURCES[0].name) return Promise.resolve(out);
+
+    return probeCors(out.video.url).then(function (ok) {
+      if (ok) return out;
+      var agg = SOURCES[0];
+      if (!agg.path.short_videos) { out.direct = false; return out; }
+      return fetchJson(agg.base + agg.path.short_videos + '?url=' + encodeURIComponent(out.src), TIMEOUT_MS)
+        .then(function (j) {
+          var alt = normalize(j, out.src);
+          if (alt.video && alt.video.url) {
+            out.video = alt.video;
+            out.from = agg.name;
+            console.info('[解析] 备用直链不可直存，已用聚合接口换成可下载的地址');
+          } else {
+            out.direct = false;
+          }
+          return out;
+        })
+        .catch(function (e) {
+          out.direct = false;
+          console.warn('[解析] 备用直链不可直接下载，已降级为「打开原页另存」· ' + ((e && e.message) || e));
+          return out;
+        });
+    });
+  }
+
+  /* ---------- 单条链接：按接口链瀑布式降级 ----------
+     每层最多等 8 秒，失败静默换下一层，全部失败才报错。
+     控制台会打印每一层的成败与耗时，方便看是谁救回来的。 */
+  function parseOne(url) {
+    var pf = platformOf(url);
+    var chain = chainFor(pf.api);
+    var reasons = [];
+
+    function tidy(msg) {
+      return String(msg || '').replace(/\s*-[a-z]{2,4}\s*$/i, '').trim();
+    }
+
+    function tryAt(i) {
+      if (i >= chain.length) {
+        console.error('[解析] 全部失败 · ' + url + ' · ' + reasons.join(' | '));
+        throw new Error('免费接口当前拥堵，请稍后重试或换条链接');
+      }
+      var src = chain[i];
+      var tag = '[' + src.s.name + '/' + src.api + ']';
+      var t0 = Date.now();
+      var req = src.s.base + src.s.path[src.api] + '?url=' + encodeURIComponent(url);
+
+      return fetchJson(req, TIMEOUT_MS)
+        .then(function (j) {
+          var out = normalize(j, url);
+          console.info('[解析] ' + tag + ' 成功 · ' + (Date.now() - t0) + 'ms' +
+            (i > 0 ? '（第 ' + (i + 1) + ' 层救回）' : ''));
+          out.from = src.s.name;
+          return out;
+        })
+        .catch(function (e) {
+          var msg = tidy(e && e.message ? e.message : e);
+          console.warn('[解析] ' + tag + ' 失败 · ' + (Date.now() - t0) + 'ms · ' + msg);
+          reasons.push(src.s.name + '：' + msg);
+          return tryAt(i + 1);
+        });
+    }
+    return Promise.resolve().then(function () { return tryAt(0); }).then(ensurePlayable);
+  }
+
+  /* ---------- 下载：全程 Blob，绝不跳页 ----------
+     1) fetch 视频/图片真实地址 → 读成二进制
+     2) URL.createObjectURL(blob) 生成本地临时地址
+     3) 隐藏 <a download="名字.后缀"> 点一下 → 浏览器静默落盘
+     4) 收工后 revokeObjectURL 释放内存
+     fetch 万一被跨域拦住，也不改 location，只提示右键另存。 */
+  function saveUrl(url, filename, btn, allowDirect) {
+    var total = 0, got = 0;
+    function pct() {
+      if (!btn) return;
+      btn.textContent = total
+        ? '正在下载 ' + Math.min(99, Math.round(got / total * 100)) + '%'
+        : '正在下载…';
+    }
+    pct();
+    return fetch(url, { mode: 'cors', credentials: 'omit', method: 'GET' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        total = Number(r.headers.get('content-length') || 0);
+        if (!r.body || typeof r.body.getReader !== 'function') return r.blob();
+        return new Promise(function (resolve, reject) {
+          var reader = r.body.getReader(), chunks = [];
+          (function pump() {
+            reader.read().then(function (s) {
+              if (s.done) {
+                resolve(new Blob(chunks, { type: r.headers.get('content-type') || '' }));
+                return;
+              }
+              chunks.push(s.value);
+              got += s.value.length;
+              pct();
+              pump();
+            }, reject);
+          })();
+        });
+      })
+      .then(function (blob) {
+        if (!blob || !blob.size) throw new Error('空文件');
+        triggerSave(blob, filename);
+        return blob.size;
+      })
+      .catch(function (err) {
+        console.warn('[下载] fetch 失败：' + ((err && err.name) || '') + ' ' + ((err && err.message) || err));
+        /* 图片 CDN 有时不给跨域头。这时退回 <a download>：
+           download 属性对「跨域但已允许下载」的链接同样生效，而且页面不跳转。 */
+        if (allowDirect) {
+          triggerSaveHref(url, filename);
+          return -1;
+        }
+        throw err;
+      });
+  }
+
+  /* 真正的落盘动作：Blob → 临时 URL → 隐藏 <a download> → 点击 → 回收 */
+  function triggerSave(blob, filename) {
+    var href = URL.createObjectURL(blob);
     var a = document.createElement('a');
-    a.href = uri;
+    a.href = href;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.position = 'fixed';
+    a.style.left = '-9999px';
+    a.style.top = '0';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(href);
+    }, 8000);
+  }
+
+  /* 直链法（仅用于图片）：不 fetch，直接用 <a download> 让浏览器存。
+     注意：图片 CDN 不给跨域头时浏览器会忽略 download 属性并跳页，
+     所以这里先探一次能不能读成 Blob，能就走 Blob，不能就明确告诉用户。 */
+  function triggerSaveHref(url, filename) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
     a.style.position = 'fixed';
     a.style.left = '-9999px';
     document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 3000);
+  }
 
-    var blurred = false;
-    function onBlur() { blurred = true; }
-    window.addEventListener('blur', onBlur, { once: true });
-    document.addEventListener('visibilitychange', function vc() {
-      if (document.hidden) blurred = true;
-      document.removeEventListener('visibilitychange', vc);
+  /* 图片：优先 Blob 静默保存；读不到就退回「新标签页打开图片」，绝不改写当前页 */
+  function saveImage(url, filename, onDone) {
+    fetch(url, { mode: 'cors', credentials: 'omit' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.blob();
+      })
+      .then(function (blob) {
+        if (!blob || !blob.size) throw new Error('空文件');
+        triggerSave(blob, filename);
+        onDone(true);
+      })
+      .catch(function () {
+        onDone(false);
+      });
+  }
+
+  /* ---------- 文件名：作者_标题.后缀，去掉系统不允许的字符 ---------- */
+  function tidyName(s) {
+    return String(s || '')
+      .replace(/[\u0000-\u001f]/g, '')            /* 控制字符 */
+      .replace(/[\\/:*?"<>|]/g, ' ')              /* Windows / macOS 都不接受的字符 */
+      .replace(/[#@]+/g, ' ')                     /* 话题标签去掉更好读 */
+      .replace(/\s+/g, ' ')
+      .replace(/^[.\s]+|[.\s]+$/g, '')            /* 首尾的点和空格（Mac 上会出问题） */
+      .trim();
+  }
+
+  function safeName(d, i, ext, part) {
+    d = d || {};
+    var author = tidyName(d.author);
+    var title = tidyName(d.title || '');
+    /* 标题里的【作者的作品】前缀重复了，去掉 */
+    title = title.replace(/^【[^】]{0,24}】\s*/, '');
+    var base;
+    if (author && title) base = author + '_' + title;
+    else base = title || author || ('作品' + (i + 1));
+    if (base.length > 60) base = base.slice(0, 60).replace(/[.\s]+$/, '');
+    var prefix = part ? (part + '_') : '';
+    var e = (ext || 'mp4').replace(/^\./, '').toLowerCase();
+    return prefix + base + '.' + e;
+  }
+
+  /* 按 Content-Type 猜后缀，接口没给对时兜底 */
+  function extFromType(t, fallback) {
+    t = String(t || '').toLowerCase();
+    if (t.indexOf('mp4') >= 0) return 'mp4';
+    if (t.indexOf('quicktime') >= 0) return 'mov';
+    if (t.indexOf('webm') >= 0) return 'webm';
+    if (t.indexOf('mpeg') >= 0) return 'mp3';
+    if (t.indexOf('aac') >= 0) return 'm4a';
+    if (t.indexOf('png') >= 0) return 'png';
+    if (t.indexOf('webp') >= 0) return 'webp';
+    if (t.indexOf('jpeg') >= 0 || t.indexOf('jpg') >= 0) return 'jpg';
+    return fallback;
+  }
+
+  /* ---------- 结果区：每条链接一张卡 ---------- */
+  function renderParseResults(items) {
+    var box = mountResult();
+    box.textContent = '';
+    box.appendChild(mk('div', 'wb-sec-title', '解析结果 · ' + items.length + ' 条'));
+
+    var ok = 0;
+    items.forEach(function (it, idx) {
+      var card = mk('div', it.ok ? 'wb-ok' : 'wb-fail');
+      var au = it.ok && it.data.author && !/^https?:/.test(it.data.author) ? it.data.author : '';
+      var h = mk('h4', '', (idx + 1) + '. ' + (it.ok ? (it.data.type === 'image' ? '图集' : '视频') : '解析失败') +
+        (au ? ' · ' + String(au).slice(0, 18) : ''));
+      card.appendChild(h);
+
+      if (!it.ok) {
+        card.appendChild(mk('p', 'wb-ok-p', String(it.err || '解析失败')));
+        var src = mk('p', 'wb-src', it.url);
+        card.appendChild(src);
+        var rr = mk('div', 'wb-act-row');
+        var bg = mk('a', 'btn', '打开原链接');
+        bg.href = it.url; bg.target = '_blank'; bg.rel = 'noopener noreferrer';
+        rr.appendChild(bg);
+        card.appendChild(rr);
+        box.appendChild(card);
+        return;
+      }
+
+      ok++;
+      var d = it.data;
+      if (d.title) card.appendChild(mk('p', 'wb-ok-p', d.title.length > 80 ? d.title.slice(0, 80) + '…' : d.title));
+
+      var row = mk('div', 'wb-act-row');
+      if (d.video) {
+        var vname = safeName(d, idx, 'mp4');
+        var mv = mk('button', 'btn btn-primary',
+          d.direct === false ? '打开原页另存'
+                             : '下载视频' + (d.video.label ? ' · ' + d.video.label : ''));
+        mv.type = 'button';
+        mv.title = vname;
+
+        if (d.direct === false) {
+          /* 备用接口给的直链不带跨域头，浏览器读不到二进制，只能原页另存 */
+          mv.addEventListener('click', function () {
+            window.open(it.url, '_blank', 'noopener');
+            flashNote('已在另一个标签页打开原页，长按或右键「存储为」即可。');
+          });
+          row.appendChild(mv);
+          card.appendChild(row);
+          card.appendChild(mk('p', 'wb-file',
+            '这条来自备用接口，浏览器不允许网页直接存盘；在新标签页里保存即可，建议文件名 '
+            + (vname.length > 26 ? vname.slice(0, 26) + '….mp4' : vname)));
+          row = mk('div', 'wb-act-row');
+          d.video = null;
+        } else {
+          var mlabel = mv.textContent;
+          mv.addEventListener('click', function () {
+            if (mv.disabled) return;
+            mv.disabled = true;
+            mv.textContent = '正在下载…';
+            saveUrl(d.video.url, vname, mv, false)
+              .then(function (size) {
+                mv.textContent = '已保存 · ' + (size / 1048576).toFixed(1) + 'MB，请看浏览器下载列表';
+                flashNote('已触发下载：' + vname);
+                setTimeout(function () { mv.disabled = false; mv.textContent = mlabel; }, 3000);
+              })
+              .catch(function () {
+                mv.disabled = false;
+                mv.textContent = '下载失败，点原页另存';
+                flashNote('浏览器拦住了直连下载，点「打开原页」右键另存也行。');
+              });
+          });
+          row.appendChild(mv);
+          card.appendChild(row);
+          card.appendChild(mk('p', 'wb-file', '保存为：' + vname));
+          row = mk('div', 'wb-act-row');
+        }
+      }
+      if (d.images && d.images.length) {
+        var mi = mk('button', 'btn btn-primary', '下载图集 ' + d.images.length + ' 张');
+        mi.type = 'button';
+        mi.addEventListener('click', function () {
+          if (mi.disabled) return;
+          mi.disabled = true;
+          var n = d.images.length, okN = 0, badN = 0, fin = 0;
+          mi.textContent = '正在保存 0 / ' + n;
+          d.images.forEach(function (u, k) {
+            saveImage(u, safeName(d, idx, 'jpg', k + 1), function (fine) {
+              if (fine) okN++; else badN++;
+              fin++;
+              if (fin < n) {
+                mi.textContent = '正在保存 ' + fin + ' / ' + n;
+                return;
+              }
+              if (badN) {
+                mi.textContent = okN + ' 张已存，' + badN + ' 张拖不动';
+                flashNote('有 ' + badN + ' 张图片的防盗链拦住了网页直存，点「打开原页」长按保存即可。');
+                var links = mk('div', 'wb-act-row');
+                d.images.forEach(function (uu, kk) {
+                  if (kk >= 12) return;
+                  var a2 = mk('a', 'btn', '图 ' + (kk + 1));
+                  a2.href = uu; a2.target = '_blank'; a2.rel = 'noopener noreferrer';
+                  links.appendChild(a2);
+                });
+                card.appendChild(links);
+              } else {
+                mi.textContent = '已保存 ' + okN + ' 张，请看下载列表';
+                flashNote('已触发下载：' + okN + ' 张图片，请看浏览器下载列表');
+              }
+              setTimeout(function () { mi.disabled = false; mi.textContent = '下载图集 ' + n + ' 张'; }, 3500);
+            });
+          });
+        });
+        row.appendChild(mi);
+      }
+      if (d.music) {
+        var mname = safeName(d, idx, 'mp3');
+        var mm = mk('button', 'btn', '下载原声');
+        mm.type = 'button';
+        mm.title = mname;
+        mm.addEventListener('click', function () {
+          if (mm.disabled) return;
+          mm.disabled = true;
+          saveUrl(d.music, mname, mm, false)
+            .then(function () {
+              mm.textContent = '已保存，看下载列表';
+              flashNote('已触发下载：' + mname);
+              setTimeout(function () { mm.disabled = false; mm.textContent = '下载原声'; }, 3000);
+            })
+            .catch(function () { mm.disabled = false; mm.textContent = '下载失败'; });
+        });
+        row.appendChild(mm);
+      }
+      if (d.direct !== false) {
+        var op = mk('a', 'btn', '打开原页');
+        op.href = it.url; op.target = '_blank'; op.rel = 'noopener noreferrer';
+        row.appendChild(op);
+      }
+
+      card.appendChild(row);
+      box.appendChild(card);
     });
 
-    try { a.click(); } catch (e) {}
+    var soft = 0;
+    items.forEach(function (it) { if (it.ok && it.data && it.data.direct === false) soft++; });
 
-    if (wakeTimer) clearTimeout(wakeTimer);
-    wakeTimer = setTimeout(function () {
-      document.body.removeChild(a);
-      window.removeEventListener('blur', onBlur);
-      if (blurred) {
-        showWakeOk(title);
-      } else {
-        showWakeFail(title, uri, cmdText);
-      }
-    }, 1800);
-  }
-
-  function showWakeOk(title) {
-    var box = mountResult();
-    box.appendChild(mk('div', 'wb-sec-title', '已交给系统'));
-    var card = mk('div', 'wb-ok');
-    card.appendChild(mk('h4', '', title + ' · 呼唤已发出'));
-    card.appendChild(mk('p', 'wb-ok-p', '窗口失焦说明系统接住了这个协议，WorkBuddy 应该正在启动或在后台跑。结果会出现在客户端里。'));
-    card.appendChild(mk('p', 'wb-ok-p',
-      '如果客户端起来了但没开始干活，说明协议名是对的、只是它不认这个参数写法。点「协议设置」换路由段再试，或用下面的「复制指令」直接粘给它。'));
-    var row = mk('div', 'wb-act-row');
-    var b = mk('button', 'btn', '协议设置');
-    b.type = 'button';
-    b.addEventListener('click', openSchemeBox);
-    row.appendChild(b);
-    card.appendChild(row);
-    box.appendChild(card);
-  }
-
-  function showWakeFail(title, uri, cmdText) {
-    var box = mountResult();
-    box.appendChild(mk('div', 'wb-sec-title', '没唤起成功'));
-
-    var card = mk('div', 'wb-fail');
-    card.appendChild(mk('h4', '', '系统没有接手这个协议'));
-    card.appendChild(mk('p', 'wb-ok-p',
-      '可能是这三种情况：没装 WorkBuddy 客户端 / 装在这台之外的设备上 / 浏览器把这个协议拦了。' +
-      '下面两条路都能走通，不用装任何东西。'));
-    box.appendChild(card);
-
-    /* 路线一：复制指令，粘给 WorkBuddy 对话框 */
-    var c1 = mk('div', 'wb-fail');
-    c1.appendChild(mk('h4', '', '办法一 · 把指令粘给 WorkBuddy'));
-    c1.appendChild(mk('p', 'wb-ok-p', '复制下面这段，打开 WorkBuddy 对话框粘进去发送，它就会照着做。'));
-    c1.appendChild(mk('pre', 'wb-code-pre', cmdText));
-    var r1 = mk('div', 'wb-act-row');
-    var bc = mk('button', 'btn btn-primary', '复制指令');
-    bc.type = 'button';
-    bc.addEventListener('click', function () { copyText(cmdText, bc, '已复制'); });
-    r1.appendChild(bc);
-    c1.appendChild(r1);
-    box.appendChild(c1);
-
-    /* 路线二：网页版工具 */
-    var c2 = mk('div', 'wb-fail');
-    c2.appendChild(mk('h4', '', '办法二 · 用网页版工具'));
-    c2.appendChild(mk('p', 'wb-ok-p', '往下翻，每张卡片点开就是对应站点，链接已经记在剪贴板里可以直接粘。'));
-    box.appendChild(c2);
-
-    var r3 = mk('div', 'wb-act-row');
-    var bs = mk('button', 'btn', '协议设置');
-    bs.type = 'button';
-    bs.addEventListener('click', openSchemeBox);
-    r3.appendChild(bs);
-    var bl = mk('button', 'btn', '再看一眼原始链接');
-    bl.type = 'button';
-    bl.addEventListener('click', function () { copyText(uri, bl, '已复制'); });
-    r3.appendChild(bl);
-    box.appendChild(r3);
+    var tail = mk('div', 'wb-fail');
+    var msg;
+    if (ok === items.length) {
+      msg = soft
+        ? ok + ' 条全部解析成功，其中 ' + soft + ' 条来自备用接口，浏览器不允许网页直存，点「打开原页另存」保存即可。'
+        : ok + ' 条全部解析成功。点「下载视频」就会存到浏览器下载文件夹，页面不会跳走。';
+    } else {
+      msg = (ok ? ok + ' / ' + items.length + ' 条成功。' : '这一批都没解析出来。') +
+        '失败多半是作品设了私密 / 已删除，或公共接口正在限流；换一条链接重试，或往下翻用网页版。';
+    }
+    tail.appendChild(mk('p', 'wb-ok-p', msg));
+    box.appendChild(tail);
 
     setTimeout(function () {
       if (box.scrollIntoView) { try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
     }, 80);
   }
-
-  /* ---------- 协议设置 ---------- */
-  function openSchemeBox() {
-    var box = mountResult();
-    box.textContent = '';
-
-    var card = mk('div', 'wb-fail');
-    card.appendChild(mk('h4', '', '协议设置 · 当前 ' + schemePrefix() + '://' + schemePath() + '?'));
-
-    card.appendChild(mk('p', 'wb-ok-p',
-      '协议名已经查证过：WorkBuddy 的插件里有多处硬编码的 ' +
-      '「workbuddy://workbuddy/mcp/...」OAuth 回调地址，说明注册的 scheme 就是 workbuddy。'));
-
-    card.appendChild(mk('label', 'wb-label', '协议名'));
-    var inp = mk('input', 'wb-input');
-    inp.type = 'text';
-    inp.value = schemePrefix();
-    inp.placeholder = 'workbuddy';
-    inp.style.marginBottom = '10px';
-    card.appendChild(inp);
-
-    card.appendChild(mk('label', 'wb-label', '路由段（:// 后面那一段）'));
-    var inp2 = mk('input', 'wb-input');
-    inp2.type = 'text';
-    inp2.value = schemePath();
-    inp2.placeholder = 'workbuddy';
-    inp2.style.marginBottom = '10px';
-    card.appendChild(inp2);
-
-    card.appendChild(mk('p', 'wb-ok-p',
-      '路由段是「应用内路径」。已知客户端会把 workbuddy://workbuddy/mcp/... 当成内部地址处理，' +
-      '但它怎么处理 query 参数没有公开。试几组：workbuddy、run、open、new、chat。'));
-
-    var row = mk('div', 'wb-act-row');
-    var save = mk('button', 'btn btn-primary', '保存并测试');
-    save.type = 'button';
-    save.addEventListener('click', function () {
-      var v = (inp.value || '').trim().replace(/:\/\/.*$/, '').replace(/:$/, '');
-      if (!v) { inp.focus(); return; }
-      setScheme(v);
-      setSchemePath((inp2.value || '').trim());
-      var probe = buildDeepLink('ping', { t: Date.now() });
-      wake(probe, '协议测试', '这是一次协议连通性测试：' + probe, null);
-    });
-    row.appendChild(save);
-
-    var reset = mk('button', 'btn', '恢复默认');
-    reset.type = 'button';
-    reset.addEventListener('click', function () {
-      setScheme(SCHEME_DEFAULT);
-      setSchemePath(PATH_DEFAULT);
-      inp.value = SCHEME_DEFAULT;
-      inp2.value = PATH_DEFAULT;
-    });
-    row.appendChild(reset);
-    card.appendChild(row);
-
-    card.appendChild(mk('p', 'wb-ok-p',
-      '自测：macOS 终端跑 /usr/bin/open "workbuddy://workbuddy?action=ping"；' +
-      'Windows 把链接粘进「运行」框。有反应说明协议注册正常，页面上的唤起就能生效。'));
-    box.appendChild(card);
-  }
-
-  /* ---------- 三个入口 ---------- */
+    /* ---------- 三个入口 ---------- */
   /* 从混杂文本（分享口令、中文、表情、空格、多行）里抽链接 */
   function extractUrls(text) {
     var raw = String(text || '');
     var out = [], seen = {};
-    function push(u) {
+
+    /* 把粘在链接尾巴上的东西剥干净：
+       - 英文标点  . , ; : ! ? ) ] } " '
+       - 中文标点  ，。；：！？、）】》」』…
+       - 分享口令的时间码  :9pm / 09:31
+       - 分享口令的日期碎片  /10/25 /03/01（抖音口令里紧跟在链接后面，没有空格） */
+    function clean(u) {
       u = u.replace(/[.,;:!?'"”’)\]}>]+$/, '')
            .replace(/[，。；：！？、）】》」』…]+$/, '');
-      if (!u) return;
+      u = u.replace(/[:：]\d{1,2}\s*(am|pm)$/i, '');
+      u = u.replace(/\/(\d{1,2})\/(\d{1,2})$/, '');
+      u = u.replace(/[.,;:'"”’)\]}>，。；：！？、）】》」』…]+$/, '');
+      /* 去掉末尾多余的斜杠，保留域名根路径的单个斜杠 */
+      if (/^https?:\/\/[^\/]+\/$/.test(u)) return u;
+      return u.replace(/\/+$/, '');
+    }
+
+    function push(u) {
+      u = clean(u);
+      if (!u || !/^https?:\/\/[^\/\s]+/i.test(u)) return;
       var k = u.toLowerCase();
       if (seen[k]) return;
       seen[k] = 1;
       out.push(u);
     }
+
     var re = /https?:\/\/[^\s\u4e00-\u9fa5"'<>（）【】《》「」]+/gi, m;
     while ((m = re.exec(raw)) !== null) push(m[0]);
+
     if (!out.length) {
       /* 兜底：口令里偶尔只有域名没有 http:// */
-      var re2 = /(?:v\.douyin\.com|www\.douyin\.com|v\.kuaishou\.com|xhslink\.com|www\.xiaohongshu\.com|b23\.tv|www\.bilibili\.com)\/[^\s\u4e00-\u9fa5"'<>（）【】]+/gi;
+      var re2 = /(?:v\.douyin\.com|www\.douyin\.com|v\.kuaishou\.com|xhslink\.com|www\.xiaohongshu\.com|b23\.tv|www\.bilibili\.com)\/[^\s\u4e00-\u9fa5"'<>（）【】《》「」]+/gi;
       while ((m = re2.exec(raw)) !== null) push('https://' + m[0]);
     }
     return out;
@@ -6960,55 +7294,64 @@
     return extractUrls($('dlLinks').value);
   }
 
+  var dlBusy = false;
   function runDownload() {
-    var urls = urlsOf();
+    if (dlBusy) return;
+    var urls = urlsOf().slice(0, 20);
     if (!urls.length) {
       showErr('没在这段文字里找到 http(s) 链接。把抖音/小红书的分享口令整段粘进来就行，中文和表情不用删。');
       try { $('dlLinks').focus(); } catch (e) {}
       return;
     }
     hideErr();
-    var q = $('dlQuality').value;
-    var out = ($('dlOut').value || '').trim();
-    var cmd = cmdDownload(urls, q, out);
-    var uri = buildDeepLink('download', {
-      urls: urls.join('\n'), quality: q, out: out
-    });
-    wake(uri, '下载 ' + urls.length + ' 个视频', cmd);
-  }
+    dlBusy = true;
+    var btn = $('dlRun');
+    var old = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.textContent = '正在解析 0 / ' + urls.length + '…'; }
 
-  function runTranscribe() {
-    var path = ($('sttPath').value || '').trim();
-    if (!path) {
-      showErr('先把视频在本机的完整路径粘进来（访达里右键「拷贝为路径名」）。');
-      try { $('sttPath').focus(); } catch (e) {}
-      return;
+    /* 三条一起跑：一条卡住 8 秒时，另外两条照样在动，20 条也不会排成一条长龙 */
+    var done = 0, next = 0, running = 0, results = new Array(urls.length);
+    var CONC = 3;
+    var box = mountResult();
+    box.textContent = '';
+    box.appendChild(mk('div', 'wb-sec-title', '正在解析 ' + urls.length + ' 条链接'));
+
+    function finish() {
+      /* 全部结束再一次性渲染，避免频繁重排 */
+      renderParseResults(results);
+      dlBusy = false;
+      if (btn) { btn.disabled = false; btn.innerHTML = old; }
     }
-    hideErr();
-    var model = $('sttModel').value, lang = $('sttLang').value;
-    var cmd = cmdTranscribe(path, model, lang);
-    var uri = buildDeepLink('transcribe', { path: path, model: model, lang: lang });
-    wake(uri, '转写这个视频', cmd);
-  }
 
-  function runScrape() {
-    var accounts = ($('scrapeAccounts').value || '').split('\n')
-      .map(function (s) { return s.trim(); }).filter(Boolean);
-    hideErr();
-    var plat = currentPlat();
-    var r = RANGE;
-    var cmd = cmdScrape(plat, accounts, r.days, r.start, r.end);
-    var uri = buildDeepLink('scrape', {
-      platform: plat, accounts: accounts.join('\n'),
-      days: r.days, start: r.start, end: r.end
-    });
-    wake(uri, '采集 ' + ({ douyin: '抖音', juliang: '巨量算数', feigua: '飞瓜',
-                          kuaishou: '快手', xhs: '小红书' }[plat] || plat) + ' 数据', cmd);
+    function pump() {
+      while (running < CONC && next < urls.length) {
+        (function (i) {
+          running++;
+          parseOne(urls[i])
+            .then(function (d) {
+              results[i] = { ok: true, url: urls[i], data: d };
+            }, function (e) {
+              results[i] = { ok: false, url: urls[i], err: (e && e.message) || '解析失败' };
+            })
+            .then(function () {
+              running--; done++;
+              if (btn) btn.textContent = '正在解析 ' + done + ' / ' + urls.length + '…';
+              if (done >= urls.length) finish(); else pump();
+            });
+        })(next++);
+      }
+    }
+    pump();
   }
+  /* 没有额外入口的「占位」函数保持原样，以免别处引用 */
 
-  function currentPlat() {
-    var on = document.querySelector('#scrapePlat .wb-chip.is-on');
-    return on ? on.getAttribute('data-plat') : 'douyin';
+  /* 转写 / 抓数据两个面板：主按钮直接把对应站点开出来 */
+  function openSiteLinks(groupId) {
+    var host = $(groupId);
+    var a = host && host.querySelector('.wb-link-go');
+    if (!a) { showErr('这个分组没有可打开的站点。'); return; }
+    hideErr();
+    window.open(a.getAttribute('href'), '_blank', 'noopener');
   }
 
   var current = null;
@@ -7594,26 +7937,31 @@
         if (!t) { flashNote('剪贴板是空的。'); return; }
         ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + t;
         ta.dispatchEvent(new Event('input'));
-        flashNote('已粘上，点「唤起 WorkBuddy 下载」。');
+        flashNote('已粘上，点「解析并下载」。');
       }, function () {
         flashNote('浏览器拒绝了读取剪贴板，长按输入框手动粘贴即可。');
       });
     });
   }
 
-  /* 轻提示：出现在结果区，2.6 秒后自动收起 */
-  var noteTimer = null;
+  /* 轻提示：底部浮条，3 秒后自动收起 */
+  var flashTimer = null;
   function flashNote(msg) {
-    var box = document.getElementById('toolResult');
-    if (!box) return;
-    box.hidden = false;
+    /* 轻提示单独一个浮层，绝不覆盖结果区（结果区里还有按钮） */
+    var box = document.getElementById('wbFlashBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'wbFlashBox';
+      document.body.appendChild(box);
+    }
     box.textContent = '';
+    box.hidden = false;
     var p = document.createElement('p');
     p.className = 'wb-flash';
     p.textContent = msg;
     box.appendChild(p);
-    if (noteTimer) clearTimeout(noteTimer);
-    noteTimer = setTimeout(function () { box.hidden = true; }, 2600);
+    if (flashTimer) clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () { box.hidden = true; }, 3000);
   }
 
   /* ---------- ② 时间区间 ---------- */
@@ -7659,7 +8007,8 @@
   }
 
   /* ---------- ④ 三个唤起按钮 ---------- */
-  [['dlRun', runDownload], ['sttRun', runTranscribe], ['scrapeRun', runScrape]]
+  [['dlRun', runDownload], ['sttRun', function () { openSiteLinks('sttLinks1'); }],
+   ['scrapeRun', function () { openSiteLinks('scrapeLinks1'); }]]
     .forEach(function (pair) {
       var b = $(pair[0]);
       if (b) b.addEventListener('click', pair[1]);
@@ -7670,9 +8019,9 @@
 
   /* ---------- 供你在控制台快速验证 ---------- */
   window.WB2_AI = {
-    mode: 'deeplink',
-    scheme: function () { return schemePrefix(); },
-    deepLink: function (action, params) { return buildDeepLink(action || 'ping', params || {}); },
+    mode: 'online',
+    parseApi: PARSE_API,
+    parseOne: function (url) { return parseOne(url); },
     links: function () { return LINKS; },
     instruction: function () { return assembleInstruction(); },
     cmd: function () { return lastCmd; },
