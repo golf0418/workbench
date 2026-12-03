@@ -4042,10 +4042,42 @@
   .wb-act-row{
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
     margin-top: 10px;
   }
-  .wb-act-row .btn{ flex: none; }
+  .wb-act-row .btn{ flex: none; height: 38px; padding: 0 16px; font-size: 13.5px; border-radius: 16px; }
+
+  /* 「复制直链」是主角：实心主色、加粗、最左 */
+  .wb-act-row .btn-primary{
+    background: var(--primary);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(43,98,230,.26);
+  }
+  .wb-act-row .btn-primary:hover{
+    background: var(--primary-hover);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(43,98,230,.32);
+  }
+  .wb-act-row .btn-primary:active{ box-shadow: 0 2px 8px rgba(43,98,230,.24); }
+
+  /* 其余动作一律降级成灰底次要按钮 */
+  .wb-act-row .btn-ghost{
+    background: #F3F5F9;
+    border: 1px solid rgba(17,38,84,.10);
+    color: #5B6478;
+    font-weight: 500;
+    box-shadow: none;
+  }
+  .wb-act-row .btn-ghost:hover{
+    background: #E9EDF4;
+    border-color: rgba(17,38,84,.16);
+    color: #33405A;
+    box-shadow: none;
+  }
   #wbFlashBox{
     position: fixed;
     left: 50%;
@@ -4074,6 +4106,14 @@
     line-height: 1.6;
     color: #6B7488;
     word-break: break-all;
+  }
+  /* 卡片底部的极小说明：解释为什么只能复制直链 */
+  .wb-tip-xs{
+    flex-basis: 100%;
+    margin: 5px 0 0;
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: #9AA2B4;
   }
   .wb-src{
     margin: -4px 0 0;
@@ -4364,7 +4404,7 @@
       <section class="wb-panel" data-panel="video-dl" hidden>
         <div class="wb-note">
           <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg></span>
-          <span>全在网页里完成：<b>不装软件、不登录、不离开这个页面</b>。解析好后直接点「下载视频」就存到本地。</span>
+          <span>全在网页里完成：<b>不装软件、不登录、不离开这个页面</b>。解析好后点蓝色「复制直链」，新标签页粘贴即可下载。</span>
         </div>
 
         <label class="wb-label" for="dlLinks">视频分享链接 <span class="wb-opt">每行一个，可批量</span></label>
@@ -6852,56 +6892,10 @@
     return out;
   }
 
-  /* ---------- 备用接口的直链能不能直接存？先探一次 ----------
-     抖音 CDN 只有部分节点带 Access-Control-Allow-Origin，
-     星之阁给的节点经常不带，浏览器读不到二进制就存不了盘。
-     这里只发一个 GET、拿到响应头就掐断，几百毫秒，不浪费流量。 */
-  function probeCors(url) {
-    if (typeof AbortController !== 'function') return Promise.resolve(true);
-    var ctrl = new AbortController();
-    var t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 4000);
-    return fetch(url, { mode: 'cors', credentials: 'omit', signal: ctrl.signal, referrerPolicy: 'no-referrer' })
-      .then(function (r) {
-        clearTimeout(t);
-        try { if (r.body && r.body.cancel) r.body.cancel(); } catch (e) {}
-        try { ctrl.abort(); } catch (e) {}
-        return r.ok || r.status === 206;
-      })
-      .catch(function () {
-        clearTimeout(t);
-        return false;
-      });
-  }
-
-  /* 备用接口解析出来的视频，如果直链读不了，就用聚合接口再换一次链；
-     换不到就把这条标记成「只能打开原页另存」，绝不假装能下载。 */
-  function ensurePlayable(out) {
-    if (!out || !out.video || out.type === 'image') return Promise.resolve(out);
-    if (out.from === SOURCES[0].name) return Promise.resolve(out);
-
-    return probeCors(out.video.url).then(function (ok) {
-      if (ok) return out;
-      var agg = SOURCES[0];
-      if (!agg.path.short_videos) { out.direct = false; return out; }
-      return fetchJson(agg.base + agg.path.short_videos + '?url=' + encodeURIComponent(out.src), TIMEOUT_MS)
-        .then(function (j) {
-          var alt = normalize(j, out.src);
-          if (alt.video && alt.video.url) {
-            out.video = alt.video;
-            out.from = agg.name;
-            console.info('[解析] 备用直链不可直存，已用聚合接口换成可下载的地址');
-          } else {
-            out.direct = false;
-          }
-          return out;
-        })
-        .catch(function (e) {
-          out.direct = false;
-          console.warn('[解析] 备用直链不可直接下载，已降级为「打开原页另存」· ' + ((e && e.message) || e));
-          return out;
-        });
-    });
-  }
+  /* 说明：早先这里还有 probeCors / ensurePlayable 两个函数，用来探测
+     「备用接口的直链能不能被网页读成二进制」，读不到就再换一次链。
+     现在视频一律走「复制直链」，浏览器根本不需要读取文件内容，
+     这套探测和换链逻辑已经无用，整段删掉（少两次跨域请求）。 */
 
   /* ---------- 单条链接：按接口链瀑布式降级 ----------
      每层最多等 8 秒，失败静默换下一层，全部失败才报错。
@@ -6940,128 +6934,34 @@
           return tryAt(i + 1);
         });
     }
-    return Promise.resolve().then(function () { return tryAt(0); }).then(ensurePlayable);
+    return Promise.resolve().then(function () { return tryAt(0); });
   }
 
-  /* ---------- 下载：全程 Blob，绝不跳页 ----------
-     1) fetch 视频/图片真实地址 → 读成二进制
-     2) URL.createObjectURL(blob) 生成本地临时地址
-     3) 隐藏 <a download="名字.后缀"> 点一下 → 浏览器静默落盘
-     4) 收工后 revokeObjectURL 释放内存
-     fetch 万一被跨域拦住，也不改 location，只提示右键另存。 */
-  /* 按文件名猜 MIME：Safari 拿到空 content-type 的 Blob 会拒绝存盘 */
-  function guessType(name) {
-    var ext = String(name || '').split('.').pop().toLowerCase();
-    return {
-      mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime',
-      mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav',
-      jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp'
-    }[ext] || 'application/octet-stream';
-  }
+  /* ---------- 这里曾经有一整套 Blob 强制下载 ----------
+     旧做法：fetch(mp4) → 读二进制 → createObjectURL → 隐藏 <a download> 点击。
+     在 Chrome / Safari 里对抖音 CDN 必然失败：抖音 CDN 不给 Access-Control-Allow-Origin，
+     fetch 直接被跨域拦截（Failed to fetch / TypeError: Load failed），
+     XHR 兜底同样读不到 response，iframe 和 <a download> 又会跳页。
+     所以 guessType / xhrBlob / saveUrl / triggerSaveHref 连同 XHR 兜底全部删除，
+     视频与音频一律改为「复制直链」，由用户交给浏览器新标签页或下载器处理。
+     唯一保留的是图集：图片走 wsrv.nl 图片代理（带跨域头），浏览器允许直接存盘。 */
 
-  /* XHR 版取件：Safari 对 fetch 流式 body 支持较弱，XHR + responseType=blob
-     是老牌兼容路线，fetch 失败时用它再试一次，成功率明显高一些。 */
-  function xhrBlob(url, onPct) {
-    return new Promise(function (resolve, reject) {
-      var x = new XMLHttpRequest();
-      try { x.open('GET', url, true); } catch (e) { reject(e); return; }
-      x.responseType = 'blob';
-      x.timeout = 180000;
-      x.onprogress = function (e) {
-        if (e.lengthComputable && onPct) onPct(e.loaded, e.total);
-      };
-      x.onload = function () {
-        var ok = x.status >= 200 && x.status < 300;
-        if (ok && x.response && x.response.size) resolve(x.response);
-        else reject(new Error('HTTP ' + x.status));
-      };
-      x.onerror = function () { reject(new Error('网络被拦截')); };
-      x.ontimeout = function () { reject(new Error('超时')); };
-      try { x.send(); } catch (e) { reject(e); }
-    });
-  }
+  /* 复制成功的统一提示语 */
+  var COPY_TIP = '✅ 无水印直链已复制！请打开新标签页粘贴下载，或放入迅雷等下载器';
 
-  function saveUrl(url, filename, btn, allowDirect) {
-    var total = 0, got = 0;
-    function pct() {
-      if (!btn) return;
-      btn.textContent = total
-        ? '正在下载 ' + Math.min(99, Math.round(got / total * 100)) + '%'
-        : '正在下载…';
-    }
-    function paint(loaded, all) {
-      got = loaded; total = all || total;
-      pct();
-    }
-    pct();
-
-    /* 关键：referrerPolicy:'no-referrer'。
-       抖音 CDN 会拒绝带本站 Referer 的请求（防盗链），
-       浏览器又不允许脚本伪造 Referer，唯一合法解法就是干脆不发。 */
-    return fetch(url, { mode: 'cors', credentials: 'omit', method: 'GET', referrerPolicy: 'no-referrer' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        total = Number(r.headers.get('content-length') || 0);
-        var type = r.headers.get('content-type') || guessType(filename);
-        if (!r.body || typeof r.body.getReader !== 'function') return r.blob();
-        return new Promise(function (resolve, reject) {
-          var reader = r.body.getReader(), chunks = [];
-          (function pump() {
-            reader.read().then(function (s) {
-              if (s.done) {
-                resolve(new Blob(chunks, { type: type }));
-                return;
-              }
-              chunks.push(s.value);
-              got += s.value.length;
-              pct();
-              pump();
-            }, reject);
-          })();
-        });
-      })
-      .then(function (blob) {
-        if (!blob || !blob.size) throw new Error('空文件');
-        /* Safari 拿不到类型时按后缀补一个，否则会当成未知文件拒绝保存 */
-        if (!blob.type || blob.type === 'application/octet-stream') {
-          blob = new Blob([blob], { type: guessType(filename) });
-        }
-        triggerSave(blob, filename);
-        return blob.size;
-      })
-      .catch(function (err) {
-        console.warn('[下载] fetch 取件失败，改用 XHR 重试：' +
-          ((err && err.name) || '') + ' ' + ((err && err.message) || err));
-        return xhrBlob(url, paint).then(function (blob) {
-          if (!blob.type || blob.type === 'application/octet-stream') {
-            blob = new Blob([blob], { type: guessType(filename) });
-          }
-          triggerSave(blob, filename);
-          return blob.size;
-        });
-      })
-      .catch(function (err) {
-        console.warn('[下载] XHR 也失败，浏览器不允许网页读取这个地址：' +
-          ((err && err.name) || '') + ' ' + ((err && err.message) || err));
-        if (allowDirect) {
-          triggerSaveHref(url, filename);
-          return -1;
-        }
-        throw err;
-      });
-  }
-
-  /* 结果卡里的「复制直链」按钮 */
-  function copyBtn(url, label) {
-    var b = mk('button', 'btn', label || '复制直链');
+  /* 结果卡里的「复制直链」按钮。
+     默认就是主色主角（蓝底白字、排最左）；传 opt.ghost 则降级成灰色次要按钮。 */
+  function copyBtn(url, label, opt) {
+    opt = opt || {};
+    var b = mk('button', 'btn ' + (opt.ghost ? 'btn-ghost' : 'btn-primary'), label || '复制直链');
     b.type = 'button';
     b.title = url;
     b.addEventListener('click', function () {
       copyText(url);
       var old = b.textContent;
-      b.textContent = '已复制';
-      flashNote('真实直链已复制，可粘到下载器、浏览器地址栏或手机下载工具里');
-      setTimeout(function () { b.textContent = old; }, 2000);
+      b.textContent = '已复制 ✓';
+      flashNote(opt.note || COPY_TIP);
+      setTimeout(function () { b.textContent = old; }, 2200);
     });
     return b;
   }
@@ -7084,7 +6984,7 @@
     setTimeout(function () { if (ta.parentNode) ta.parentNode.removeChild(ta); }, 200);
   }
 
-  /* 真正的落盘动作：Blob → 临时 URL → 隐藏 <a download> → 点击 → 回收 */
+  /* 落盘动作，现在只服务图集：图片经 wsrv.nl 代理带跨域头，浏览器允许存。 */
   function triggerSave(blob, filename) {
     var href = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -7102,22 +7002,8 @@
     }, 8000);
   }
 
-  /* 直链法（仅用于图片）：不 fetch，直接用 <a download> 让浏览器存。
-     注意：图片 CDN 不给跨域头时浏览器会忽略 download 属性并跳页，
-     所以这里先探一次能不能读成 Blob，能就走 Blob，不能就明确告诉用户。 */
-  function triggerSaveHref(url, filename) {
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.rel = 'noopener';
-    a.style.position = 'fixed';
-    a.style.left = '-9999px';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 3000);
-  }
-
-  /* 图片：优先 Blob 静默保存；读不到就退回「新标签页打开图片」，绝不改写当前页 */
+  /* 图片走图片代理，带 CORS 头，浏览器允许读成 Blob 静默存盘；
+     极少数节点还失败就告诉调用方，由 UI 给出「新标签页打开」的兜底。 */
   function saveImage(url, filename, onDone) {
     /* 抖音图集会随机分到不同 CDN 节点，个别节点（如 p3-b-sign）连不上，
        所以第一遍失败后，用公开图片代理再取一次，成功率基本能补回来。 */
@@ -7191,7 +7077,7 @@
     box.textContent = '';
     box.appendChild(mk('div', 'wb-sec-title', '解析结果 · ' + items.length + ' 条'));
 
-    var ok = 0;
+    var ok = 0, withVideo = 0;
     items.forEach(function (it, idx) {
       var card = mk('div', it.ok ? 'wb-ok' : 'wb-fail');
       var au = it.ok && it.data.author && !/^https?:/.test(it.data.author) ? it.data.author : '';
@@ -7214,59 +7100,20 @@
 
       ok++;
       var d = it.data;
+      if (d.video) withVideo++;
       if (d.title) card.appendChild(mk('p', 'wb-ok-p', d.title.length > 80 ? d.title.slice(0, 80) + '…' : d.title));
 
       var row = mk('div', 'wb-act-row');
-      if (d.video) {
-        var vname = safeName(d, idx, 'mp4');
-        var mv = mk('button', 'btn btn-primary',
-          d.direct === false ? '打开原页另存'
-                             : '下载视频' + (d.video.label ? ' · ' + d.video.label : ''));
-        mv.type = 'button';
-        mv.title = vname;
+      var vname = d.video ? safeName(d, idx, 'mp4') : '';
 
-        if (d.direct === false) {
-          /* 备用接口给的直链不带跨域头，浏览器读不到二进制，只能原页另存 */
-          var rawUrl = d.video.url;
-          mv.addEventListener('click', function () {
-            window.open(it.url, '_blank', 'noopener');
-            flashNote('已在另一个标签页打开原页，长按或右键「存储为」即可。');
-          });
-          row.appendChild(mv);
-          card.appendChild(row);
-          card.appendChild(mk('p', 'wb-file',
-            '这条来自备用接口，浏览器不允许网页直接存盘；在新标签页里保存即可，建议文件名 '
-            + (vname.length > 26 ? vname.slice(0, 26) + '….mp4' : vname)));
-          row = mk('div', 'wb-act-row');
-          row.appendChild(copyBtn(rawUrl, '复制直链'));
-          d.video = null;
-        } else {
-          var mlabel = mv.textContent;
-          mv.addEventListener('click', function () {
-            if (mv.disabled) return;
-            mv.disabled = true;
-            mv.textContent = '正在下载…';
-            saveUrl(d.video.url, vname, mv, false)
-              .then(function (size) {
-                mv.textContent = '已保存 ' + (size / 1048576).toFixed(1) + 'MB';
-                flashNote('已触发下载：' + vname);
-                setTimeout(function () { mv.disabled = false; mv.textContent = mlabel; }, 3000);
-              })
-              .catch(function () {
-                mv.disabled = false;
-                mv.textContent = '下载失败，点原页另存';
-                flashNote('这个浏览器不允许网页直接存盘：点「复制直链」粘到下载器，或点「打开原页」右键另存。');
-              });
-          });
-          row.appendChild(mv);
-          card.appendChild(row);
-          card.appendChild(mk('p', 'wb-file', '保存为：' + vname));
-          row = mk('div', 'wb-act-row');
-          row.appendChild(copyBtn(d.video.url, '复制直链'));
-        }
+      /* ① 复制直链 —— 浏览器跨域限制下唯一走得通的路，永远排最左、永远主色 */
+      if (d.video) {
+        row.appendChild(copyBtn(d.video.url, '复制直链'));
       }
+
+      /* ② 图集：图片走 wsrv.nl 代理，响应带头，可以真的静默存盘 */
       if (d.images && d.images.length) {
-        var mi = mk('button', 'btn btn-primary', '下载图集 ' + d.images.length + ' 张');
+        var mi = mk('button', 'btn ' + (d.video ? 'btn-ghost' : 'btn-primary'), '下载图集 ' + d.images.length + ' 张');
         mi.type = 'button';
         mi.addEventListener('click', function () {
           if (mi.disabled) return;
@@ -7284,7 +7131,7 @@
                 var links = mk('div', 'wb-act-row');
                 d.images.forEach(function (uu, kk) {
                   if (kk >= 12) return;
-                  var a2 = mk('a', 'btn', '图 ' + (kk + 1));
+                  var a2 = mk('a', 'btn btn-ghost', '图 ' + (kk + 1));
                   a2.href = uu; a2.target = '_blank'; a2.rel = 'noopener noreferrer';
                   links.appendChild(a2);
                 });
@@ -7307,43 +7154,43 @@
         });
         row.appendChild(mi);
       }
+
+      /* ③ 原声：同样是跨域直链，给了也存不下来，改成复制，外观降级为灰色 */
       if (d.music) {
-        var mname = safeName(d, idx, 'mp3');
-        var mm = mk('button', 'btn', '下载原声');
-        mm.type = 'button';
-        mm.title = mname;
-        mm.addEventListener('click', function () {
-          if (mm.disabled) return;
-          mm.disabled = true;
-          saveUrl(d.music, mname, mm, false)
-            .then(function () {
-              mm.textContent = '已保存，看下载列表';
-              flashNote('已触发下载：' + mname);
-              setTimeout(function () { mm.disabled = false; mm.textContent = '下载原声'; }, 3000);
-            })
-            .catch(function () { mm.disabled = false; mm.textContent = '下载失败'; });
-        });
-        row.appendChild(mm);
+        row.appendChild(copyBtn(d.music, '下载原声', {
+          ghost: true,
+          note: '✅ 原声直链已复制！请打开新标签页粘贴下载，或放入迅雷等下载器'
+        }));
       }
-      if (d.direct !== false) {
-        var op = mk('a', 'btn', '打开原页');
-        op.href = it.url; op.target = '_blank'; op.rel = 'noopener noreferrer';
-        row.appendChild(op);
-      }
+
+      /* ④ 打开原页：灰色次要，永远垫底 */
+      var op = mk('a', 'btn btn-ghost', '打开原页');
+      op.href = it.url; op.target = '_blank'; op.rel = 'noopener noreferrer';
+      row.appendChild(op);
 
       card.appendChild(row);
+
+      /* 卡片底部：建议文件名 + 一行极小字的操作说明 */
+      if (d.video) {
+        var shortName = vname.length > 32
+          ? vname.replace(/\.mp4$/i, '').slice(0, 32) + '….mp4'
+          : vname;
+        card.appendChild(mk('p', 'wb-file', '另存为时建议命名：' + shortName));
+        card.appendChild(mk('p', 'wb-tip-xs', '受浏览器安全限制，请复制直链后右键另存为'));
+      }
       box.appendChild(card);
     });
-
-    var soft = 0;
-    items.forEach(function (it) { if (it.ok && it.data && it.data.direct === false) soft++; });
 
     var tail = mk('div', 'wb-fail');
     var msg;
     if (ok === items.length) {
-      msg = soft
-        ? ok + ' 条全部解析成功，其中 ' + soft + ' 条来自备用接口，浏览器不允许网页直存，点「打开原页另存」保存即可。'
-        : ok + ' 条全部解析成功。点「下载视频」就会存到浏览器下载文件夹，页面不会跳走。';
+      if (withVideo === ok) {
+        msg = ok + ' 条全部解析成功。点蓝色「复制直链」，到新标签页粘贴就能下载，页面不会跳走。';
+      } else if (!withVideo) {
+        msg = ok + ' 条全部解析成功。点「下载图集」会直接存进浏览器下载文件夹，页面不会跳走。';
+      } else {
+        msg = ok + ' 条全部解析成功。视频点蓝色「复制直链」到新标签页下载，图集点「下载图集」直接保存。';
+      }
     } else {
       msg = (ok ? ok + ' / ' + items.length + ' 条成功。' : '这一批都没解析出来。') +
         '失败多半是作品设了私密 / 已删除，或公共接口正在限流；换一条链接重试，或往下翻用网页版。';
