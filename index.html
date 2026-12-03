@@ -5977,6 +5977,246 @@
   [data-theme="dark"] .chart-delta,
   [data-theme="dark"] .focus-slot .slot-empty{ color: #A2ACC0}
   [data-theme="dark"] .focus-slot .slot-label{ color: #C4CCDA}
+
+  /* =========================================================
+     v28 — 本地 AI 转写 / 直连下载 / 公开数据抓取
+     控件全部复用既有令牌，浅色深色各一套。
+     ========================================================= */
+  .ai-drop{
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 16px;
+    border: 1.5px dashed rgba(43,98,230,.26);
+    background: rgba(255,255,255,.62);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .18s ease, background .18s ease, transform .18s ease}
+  .ai-drop:hover, .ai-drop:focus-visible{
+    border-color: rgba(43,98,230,.55);
+    background: #fff;
+    outline: none}
+  .ai-drop.is-over{
+    border-color: var(--primary);
+    background: rgba(43,98,230,.06);
+    transform: scale(1.006)}
+  .ai-drop.has-file{
+    border-style: solid;
+    border-color: rgba(24,160,110,.45);
+    background: rgba(24,160,110,.05)}
+  .ai-drop-ico{
+    flex: none;
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: linear-gradient(160deg, rgba(43,98,230,.16), rgba(43,98,230,.04));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6)}
+  .ai-drop.has-file .ai-drop-ico{
+    color: #12855C;
+    background: linear-gradient(160deg, rgba(24,160,110,.18), rgba(24,160,110,.05))}
+  .ai-drop-main{ min-width: 0; flex: 1 1 auto}
+  .ai-drop-t{
+    font-size: 14px; font-weight: 800; line-height: 1.5; color: var(--ink-2);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+  .ai-drop-s{
+    margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--hair);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+  .ai-drop-go{
+    flex: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(43,98,230,.28);
+    font-size: 12px; font-weight: 800;
+    color: var(--primary)}
+
+  .ai-prog{
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px}
+  .ai-prog[hidden]{ display: none}
+  .ai-stage{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: opacity .2s ease}
+  .ai-stage.is-idle{ opacity: .5}
+  .ai-stage-hd{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--tx-c)}
+  .ai-stage-hd b{ font-size: 12.5px; font-weight: 800; color: var(--ink-2)}
+  .ai-stage-hd em{
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    color: var(--hair);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap}
+  .ai-track{
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(20,40,90,.10);
+    overflow: hidden}
+  .ai-fill{
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    transition: width .35s ease}
+  .ai-fill.is-done{ background: linear-gradient(90deg, #1FA97A, #34D39C)}
+  .ai-fill.is-indet{ width: 38%; animation: aiIndet 1.15s ease-in-out infinite}
+  @keyframes aiIndet{
+    0%{ margin-left: -38%; }
+    100%{ margin-left: 100%; }
+  }
+
+  .ai-log{
+    margin-top: 12px;
+    max-height: 132px;
+    overflow: auto;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(17,38,84,.06);
+    background: rgba(17,38,84,.045);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #5C6577;
+    white-space: pre-wrap;
+    word-break: break-all}
+  .ai-log[hidden]{ display: none}
+  .ai-log .ok{ color: #12855C}
+  .ai-log .bad{ color: #C0393E}
+  .ai-log .mute{ color: #7C8494}
+
+  .ai-out{ margin-top: 14px}
+  .ai-out[hidden]{ display: none}
+  .ai-txt{
+    width: 100%;
+    min-height: 168px;
+    max-height: 320px;
+    resize: vertical;
+    font-size: 13px;
+    line-height: 1.85}
+  .ai-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px}
+  .ai-actions .btn{ height: 38px; padding: 0 14px; font-size: 13px}
+  .ai-meta{ font-size: 11.5px; color: var(--hair); margin-right: auto; align-self: center}
+
+  .ai-kv{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    gap: 9px;
+    margin: 12px 0 10px}
+  .ai-kv-i{
+    padding: 11px 12px;
+    border-radius: 13px;
+    border: 1px solid rgba(17,38,84,.07);
+    background: rgba(255,255,255,.62)}
+  .ai-kv-n{
+    font-size: 19px;
+    font-weight: 850;
+    line-height: 1.25;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums}
+  .ai-kv-c{ margin-top: 2px; font-size: 11px; color: var(--hair)}
+  .ai-prof{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px}
+  .ai-prof-n{ font-size: 14px; font-weight: 800; color: var(--ink-2)}
+  .ai-prof-s{ font-size: 11.5px; color: var(--hair); word-break: break-all; line-height: 1.7}
+  .ai-badge{
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--primary);
+    background: rgba(43,98,230,.10)}
+  .ai-warn{
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(200,140,30,.26);
+    background: rgba(255,180,60,.08);
+    font-size: 12px;
+    line-height: 1.7;
+    color: #7A5200}
+
+  [data-theme="dark"] .ai-drop{
+    background: rgba(255,255,255,.04);
+    border-color: rgba(140,175,255,.28)}
+  [data-theme="dark"] .ai-drop:hover,
+  [data-theme="dark"] .ai-drop:focus-visible{
+    background: rgba(255,255,255,.07);
+    border-color: rgba(140,175,255,.6)}
+  [data-theme="dark"] .ai-drop.is-over{ background: rgba(110,155,255,.10)}
+  [data-theme="dark"] .ai-drop.has-file{
+    background: rgba(60,210,150,.08);
+    border-color: rgba(80,220,165,.45)}
+  [data-theme="dark"] .ai-drop-ico{
+    background: linear-gradient(160deg, rgba(110,155,255,.20), rgba(110,155,255,.05));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08)}
+  [data-theme="dark"] .ai-drop.has-file .ai-drop-ico{
+    color: #5FE3AE;
+    background: linear-gradient(160deg, rgba(60,210,150,.20), rgba(60,210,150,.05))}
+  [data-theme="dark"] .ai-drop-go{ border-color: rgba(140,175,255,.38)}
+  [data-theme="dark"] .ai-track{ background: rgba(255,255,255,.10)}
+  [data-theme="dark"] .ai-log{
+    background: rgba(255,255,255,.045);
+    border-color: rgba(255,255,255,.07);
+    color: #A2ACC0}
+  [data-theme="dark"] .ai-log .ok{ color: #5FE3AE}
+  [data-theme="dark"] .ai-log .bad{ color: #FF8B8F}
+  [data-theme="dark"] .ai-log .mute{ color: #8B94A6}
+  [data-theme="dark"] .ai-kv-i{
+    background: rgba(255,255,255,.05);
+    border-color: rgba(255,255,255,.08)}
+  [data-theme="dark"] .ai-kv-n{ color: #F2F5FB}
+  [data-theme="dark"] .ai-badge{ background: rgba(110,155,255,.18); color: #9DBFFF}
+  [data-theme="dark"] .ai-warn{
+    color: #F3C583;
+    background: rgba(240,178,88,.10);
+    border-color: rgba(240,178,88,.28)}
+
+  /* 说明文字的对比度：原来的 11px 浅灰只有 2.6:1，等于没写 */
+  .wb-under{ color: #6E7687}
+  .wb-safe{ color: #5F6879}
+  .ai-drop-s, .ai-stage-hd em{ color: #6E7687}
+  .wb-panel .wb-hint{ color: #69717F}
+  .wb-panel .wb-under{ text-align: left; line-height: 1.7}
+  [data-theme="dark"] .ai-drop-s,
+  [data-theme="dark"] .ai-stage-hd em,
+  [data-theme="dark"] .wb-panel .wb-hint{ color: #A2ACC0}
+  [data-theme="dark"] .ai-drop-go{ color: #9DBFFF; border-color: rgba(157,191,255,.42)}
+  .wb-safe{ background: rgba(17,38,84,.045)}
+  [data-theme="dark"] .wb-under{ color: #A2ACC0}
+  [data-theme="dark"] .wb-safe{ color: #AEB8CA; background: rgba(255,255,255,.055)}
+  .btn[hidden]{ display: none}
+  .wb-log-toggle{ color: #6E7687; font-weight: 700}
+  .wb-log-toggle:hover{ color: var(--primary)}
+  [data-theme="dark"] .wb-log-toggle{ color: #A2ACC0}
+
+  @media (max-width: 640px){
+    .ai-drop{ padding: 13px 14px; gap: 11px}
+    .ai-drop-ico{ width: 38px; height: 38px; border-radius: 12px}
+    .ai-drop-go{ display: none}
+    .ai-kv{ grid-template-columns: repeat(2, 1fr)}
+    .ai-txt{ min-height: 148px}
+  }
+
 </style>
 </head>
 <body>
@@ -6082,9 +6322,9 @@
         <span class="tag">纯前端</span>
       </div>
       <div class="tools-grid">
-        <button class="tool-btn" type="button" data-tool="video-dl" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span><span>网上下载视频</span><span class="tool-sub">粘链接 · 在线解析直下</span></button>
-        <button class="tool-btn" type="button" data-tool="stt" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5V8.5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 16.5h4.5"/></svg></span><span>视频转文字</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><rect x="0" y="10" width="2.5" height="4" rx="1.25" fill="#C9D4F0"/><rect x="5.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="11" y="4" width="2.5" height="16" rx="1.25" fill="#7C5CFC"/><rect x="16.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="22" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="27.5" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="33" y="9" width="2.5" height="6" rx="1.25" fill="#C9D4F0"/><rect x="38.5" y="5" width="2.5" height="14" rx="1.25" fill="#8E74F0"/><rect x="44" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="49.5" y="3" width="2.5" height="18" rx="1.25" fill="#7C5CFC"/><rect x="55" y="7" width="2.5" height="10" rx="1.25" fill="#B9C7EC"/><rect x="60.5" y="10" width="2.5" height="4" rx="1.25" fill="#CDD7F2"/><rect x="66" y="4" width="2.5" height="16" rx="1.25" fill="#8E74F0"/><rect x="71.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="77" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="82.5" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="88" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="93.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="99" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="104.5" y="5" width="2.5" height="14" rx="1.25" fill="#B9C7EC"/><rect x="110" y="8" width="2.5" height="8" rx="1.25" fill="#C9D4F0"/><rect x="115.5" y="10" width="2.5" height="4" rx="1.25" fill="#D5DDF3"/></svg><span class="tool-sub">打开在线转写站</span></button>
-        <button class="tool-btn" type="button" data-tool="scrape" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V9"/><path d="M17 20v-8"/></svg></span><span>抓取后台数据</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="fxLine" x1="0" y1="24" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC98A" stop-opacity=".55"/><stop offset="1" stop-color="#D97C1E" stop-opacity="1"/></linearGradient><linearGradient id="fxArea" x1="0" y1="24" x2="0" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D97C1E" stop-opacity="0"/><stop offset="1" stop-color="#F2A54E" stop-opacity=".26"/></linearGradient></defs><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5 L118 24 L2 24 Z" fill="url(#fxArea)"/><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5" stroke="url(#fxLine)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="3.5" r="2.6" fill="#fff" stroke="#D97C1E" stroke-width="1.8"/></svg><span class="tool-sub">直开官方后台</span></button>
+        <button class="tool-btn" type="button" data-tool="video-dl" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></span><span>网上下载视频</span><span class="tool-sub">粘链接 · 页面自己抓</span></button>
+        <button class="tool-btn" type="button" data-tool="stt" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5V8.5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 16.5h4.5"/></svg></span><span>视频转文字</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><rect x="0" y="10" width="2.5" height="4" rx="1.25" fill="#C9D4F0"/><rect x="5.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="11" y="4" width="2.5" height="16" rx="1.25" fill="#7C5CFC"/><rect x="16.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="22" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="27.5" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="33" y="9" width="2.5" height="6" rx="1.25" fill="#C9D4F0"/><rect x="38.5" y="5" width="2.5" height="14" rx="1.25" fill="#8E74F0"/><rect x="44" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="49.5" y="3" width="2.5" height="18" rx="1.25" fill="#7C5CFC"/><rect x="55" y="7" width="2.5" height="10" rx="1.25" fill="#B9C7EC"/><rect x="60.5" y="10" width="2.5" height="4" rx="1.25" fill="#CDD7F2"/><rect x="66" y="4" width="2.5" height="16" rx="1.25" fill="#8E74F0"/><rect x="71.5" y="8" width="2.5" height="8" rx="1.25" fill="#C2CEEF"/><rect x="77" y="6" width="2.5" height="12" rx="1.25" fill="#B9C7EC"/><rect x="82.5" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="88" y="2" width="2.5" height="20" rx="1.25" fill="#7C5CFC"/><rect x="93.5" y="7" width="2.5" height="10" rx="1.25" fill="#C2CEEF"/><rect x="99" y="9" width="2.5" height="6" rx="1.25" fill="#CDD7F2"/><rect x="104.5" y="5" width="2.5" height="14" rx="1.25" fill="#B9C7EC"/><rect x="110" y="8" width="2.5" height="8" rx="1.25" fill="#C9D4F0"/><rect x="115.5" y="10" width="2.5" height="4" rx="1.25" fill="#D5DDF3"/></svg><span class="tool-sub">浏览器本地 Whisper</span></button>
+        <button class="tool-btn" type="button" data-tool="scrape" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V9"/><path d="M17 20v-8"/></svg></span><span>账号数据抓取</span><svg class="tool-fx" viewBox="0 0 120 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="fxLine" x1="0" y1="24" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC98A" stop-opacity=".55"/><stop offset="1" stop-color="#D97C1E" stop-opacity="1"/></linearGradient><linearGradient id="fxArea" x1="0" y1="24" x2="0" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D97C1E" stop-opacity="0"/><stop offset="1" stop-color="#F2A54E" stop-opacity=".26"/></linearGradient></defs><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5 L118 24 L2 24 Z" fill="url(#fxArea)"/><path d="M2 19 L18 16 L34 17.5 L50 12.5 L66 13.5 L82 8.5 L98 9.5 L118 3.5" stroke="url(#fxLine)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="3.5" r="2.6" fill="#fff" stroke="#D97C1E" stroke-width="1.8"/></svg><span class="tool-sub">读公开主页数字</span></button>
         <button class="tool-btn" type="button" data-tool="script" aria-haspopup="dialog"><span class="tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 4V2"/><path d="M15 10V8"/><path d="M11.5 6H9.5"/><path d="M20.5 6h-2"/><path d="M18.4 8.4l1.4 1.4"/><path d="M11.6 3.6L13 5"/><path d="M3 21l9.5-9.5"/><path d="M17.8 12.6l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span>视频脚本生成</span><span class="tool-sub">零成本 · 免 API Key</span></button>
       </div>
 
@@ -6234,12 +6474,10 @@
     <div class="wb-modal-body" id="toolModalBody">
 
       <!-- ① 网上下载视频 -->
-      <!-- ① 网上下载视频 -->
-      <!-- ① 网上下载视频 -->
       <section class="wb-panel" data-panel="video-dl" hidden>
         <div class="wb-note">
           <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg></span>
-          <span>全在网页里完成：<b>不装软件、不登录、不离开这个页面</b>。解析好后点蓝色「复制直链」，新标签页粘贴即可下载。</span>
+          <span>粘分享链接，这个页面直接把 mp4 抓成文件存进下载文件夹。<b>不跳转、不装软件</b>；直连被跨域拦掉时自动换公开代理再试。</span>
         </div>
 
         <label class="wb-label" for="dlLinks">视频分享链接 <span class="wb-opt">每行一个，可批量</span></label>
@@ -6254,87 +6492,114 @@
           <button class="wb-mini" type="button" data-clear="dlLinks">清空</button>
         </div>
 
-        <div class="wb-grid2">
-          <div class="wb-field">
-            <label class="wb-label" for="dlQuality">清晰度</label>
-            <select class="wb-input wb-select" id="dlQuality">
-              <option value="best">最好（原片）</option>
-              <option value="1080">1080p</option>
-              <option value="720">720p</option>
-              <option value="audio">只取音频</option>
-            </select>
-          </div>
-          <div class="wb-field">
-            <label class="wb-label">存到哪 <span class="wb-opt">浏览器下载文件夹</span></label>
-            <p class="wb-hint wb-hint-tight">网页不能指定路径，下完在浏览器「下载」里找。</p>
-          </div>
-        </div>
-
         <button class="wb-run-btn" type="button" id="dlRun">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
           解析并下载
         </button>
-        <p class="wb-under">调的是公益免费解析接口，支持抖音 / 快手 / 小红书 / 图集 / 实况。解析完直接在下面点按钮存文件。</p>
+        <p class="wb-under">解析接口只负责给出直链，文件由这个页面自己抓。存到浏览器默认下载文件夹——网页没有权限指定路径，这是浏览器定的。</p>
 
-        <div class="wb-sect">
-          <div class="wb-sect-hd">解析失败时的备用入口<em>3 个站点</em></div>
-          <div class="wb-links" id="dlLinks1"></div>
-        </div>
+        <div class="ai-log" id="dlLog" hidden></div>
       </section>
 
-      <!-- ② 视频转文字 -->
+      <!-- ② 视频转文字（本地 AI，不上传） -->
       <section class="wb-panel" data-panel="stt" hidden>
         <div class="wb-note">
           <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M4 10v4"/><path d="M20 10v4"/></svg></span>
-          <span>转写交给在线服务：<b>点下面的按钮直接打开</b>，把视频拖进去就出文字稿，全程不用装东西。</span>
+          <span>Whisper 模型就跑在<b>你自己的浏览器</b>里：文件不出本机、没有 API Key、不经过任何服务器。代价是首次要下几十兆模型，转写速度比在线服务慢。</span>
         </div>
 
-        <button class="wb-run-btn" type="button" id="sttRun">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
-          打开在线转写
+        <label class="ai-drop" id="sttDrop" for="sttFileInput" tabindex="0">
+          <span class="ai-drop-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>
+          </span>
+          <span class="ai-drop-main">
+            <span class="ai-drop-t" id="sttDropT">选视频或音频文件</span>
+            <span class="ai-drop-s" id="sttDropS">mp4 / mov / mkv / mp3 / m4a / wav，拖进来也行</span>
+          </span>
+          <span class="ai-drop-go" id="sttDropGo">选择</span>
+        </label>
+        <input type="file" id="sttFileInput" accept="video/*,audio/*,.mkv,.flv,.m4a" hidden>
+
+        <div class="wb-grid2" style="margin-top:14px">
+          <div class="wb-field">
+            <label class="wb-label" for="sttModel">模型</label>
+            <select class="wb-input wb-select" id="sttModel">
+              <option value="Xenova/whisper-tiny">whisper-tiny · 39MB · 快</option>
+              <option value="Xenova/whisper-base">whisper-base · 74MB · 中文更准</option>
+              <option value="Xenova/whisper-small">whisper-small · 250MB · 最准最慢</option>
+            </select>
+          </div>
+          <div class="wb-field">
+            <label class="wb-label" for="sttLang">语言</label>
+            <select class="wb-input wb-select" id="sttLang">
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+              <option value="auto">自动识别</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="wb-run-btn" type="button" id="sttGo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M4 10v4"/><path d="M20 10v4"/></svg>
+          开始本地转写
         </button>
-        <p class="wb-under">点一下直接开第一个站点；其余几个在下面，按你的习惯挑就行。</p>
+        <button class="btn btn-ghost" type="button" id="sttStop" hidden style="margin-top:8px;width:100%">停止，保留已转的部分</button>
 
-        <div class="wb-sect">
-          <div class="wb-sect-hd">在线转写<em>3 个站点</em></div>
-          <div class="wb-links wb-links-btn" id="sttLinks1"></div>
+        <div class="ai-prog" id="sttProg" hidden>
+          <div class="ai-stage is-idle" id="sttSt1">
+            <div class="ai-stage-hd"><b>1 · 抽音轨</b><em id="sttS1">等待</em></div>
+            <div class="ai-track"><i class="ai-fill" id="sttF1"></i></div>
+          </div>
+          <div class="ai-stage is-idle" id="sttSt2">
+            <div class="ai-stage-hd"><b>2 · 下载模型</b><em id="sttS2">等待</em></div>
+            <div class="ai-track"><i class="ai-fill" id="sttF2"></i></div>
+          </div>
+          <div class="ai-stage is-idle" id="sttSt3">
+            <div class="ai-stage-hd"><b>3 · 本机推理</b><em id="sttS3">等待</em></div>
+            <div class="ai-track"><i class="ai-fill" id="sttF3"></i></div>
+          </div>
         </div>
-        <div class="wb-sect">
-          <div class="wb-sect-hd">转完了<em>回来排分镜</em></div>
-          <div class="wb-links wb-links-btn" id="sttLinks2"></div>
+
+        <div class="ai-log" id="sttLog" hidden></div>
+        <button class="wb-log-toggle" type="button" id="sttLogToggle" hidden>查看运行日志</button>
+
+        <div class="ai-out" id="sttOut" hidden>
+          <label class="wb-label" for="sttText">文字稿 <span class="wb-opt" id="sttOutMeta"></span></label>
+          <textarea class="wb-textarea ai-txt" id="sttText" spellcheck="false" placeholder="转写结果会出现在这里，可以直接改"></textarea>
+          <div class="ai-actions">
+            <button class="btn" type="button" id="sttCopy">复制全文</button>
+            <button class="btn" type="button" id="sttSave">存为 txt</button>
+            <button class="btn" type="button" id="sttAsset">存入资产库</button>
+            <button class="btn btn-ghost" type="button" id="sttToScript">去排分镜</button>
+          </div>
         </div>
+
         <p class="wb-safe">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg>
-          点击将新开标签页，前往官方/专业平台处理，确保数据安全
+          推理在本机完成，音频不上传；只有「下载模型 / 下载解码器」这两步会联网
         </p>
       </section>
 
-      <!-- ③ 抓取后台数据 -->
+      <!-- ③ 账号数据抓取（只读公开主页） -->
       <section class="wb-panel" data-panel="scrape" hidden>
         <div class="wb-note">
           <span class="wb-note-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V9"/><path d="M17 20v-8"/></svg></span>
-          <span>后台数据只能你自己登录后看：点下面的按钮直接开官方后台，用你已登录的账号导表格就行。</span>
+          <span>输入公开主页链接，页面自己去把公开数字读回来（粉丝 / 获赞 / 作品）。<b>需要登录才有的数据，这里会直接说抓不到</b>，不给你跳后台。</span>
         </div>
 
-        <button class="wb-run-btn" type="button" id="scrapeRun">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
-          打开官方后台
+        <label class="wb-label" for="scrapeUrl">账号主页链接</label>
+        <input class="wb-input" type="url" id="scrapeUrl" placeholder="https://www.douyin.com/user/MS4wLjAB…" autocomplete="off" spellcheck="false">
+        <p class="wb-hint">支持抖音 / 快手 / 小红书的主页地址。短链请先在浏览器打开一次，复制跳转后的主页链接。</p>
+
+        <button class="wb-run-btn" type="button" id="scrapeGo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V9"/><path d="M17 20v-8"/></svg>
+          抓取公开数据
         </button>
-        <p class="wb-under">点一下直接开第一个后台。数据只能你自己登录后看，所以这里给你官方入口，不用交出账号密码。</p>
-
-        <div class="wb-sect">
-          <div class="wb-sect-hd">官方后台<em>要登录</em></div>
-          <div class="wb-links wb-links-btn" id="scrapeLinks1"></div>
-        </div>
-        <div class="wb-sect">
-          <div class="wb-sect-hd">看竞品 / 大盘<em>数据平台</em></div>
-          <div class="wb-links wb-links-btn" id="scrapeLinks2"></div>
-        </div>
-        <p class="wb-safe">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg>
-          点击将新开标签页，前往官方/专业平台处理，确保数据安全
-        </p>
+        <div class="ai-log" id="scrapeLog" hidden></div>
+        <p class="wb-under">经公开 CORS 代理读页面 HTML，只解析已经渲染在页面里的公开字段；不登录、不碰你的账号。</p>
       </section>
+
       <section class="wb-panel" data-panel="script" hidden>
         <div class="wb-grid2">
           <div class="wb-field">
@@ -6464,7 +6729,7 @@
         </span>
         <div class="help-txt">
           <h3>下载说明</h3>
-          <p>浏览器不允许网页直接读取抖音/快手的视频文件，这是跨域安全限制，不是 Bug。解析成功后点<strong>蓝色「复制直链」</strong>，到<strong>新标签页</strong>粘贴打开，再<strong>右键「另存为」</strong>就能存到本地。</p>
+          <p>解析成功后点<strong>「下载视频」</strong>，页面会自己把文件抓下来存进下载文件夹：直连读不到就自动换<strong>公开代理</strong>，代理也挂才退回新窗口直开。抖音 CDN 常不返回跨域头，代理这一层就是为它准备的；<strong>Referer 伪造在浏览器里做不到</strong>（属于浏览器禁止 JS 设置的请求头），所以不写假代码糊弄。</p>
         </div>
       </div>
 
@@ -8847,7 +9112,7 @@
 /* =========================================================
    ⑧ AI 工具弹窗 v2 — 时间区间 + 零成本脚本指令生成器
    ---------------------------------------------------------
-   · 「网上下载视频 / 视频转文字 / 抓取后台数据」为流程骨架
+   · 「网上下载视频 / 视频转文字 / 账号数据抓取」为流程骨架
    · 「视频脚本生成」= 纯前端「超级 Prompt 拼装器」：
      不联网、不调接口、不需要任何 API Key / 充值 / 计费。
      点「生成」只是把角色设定 + 你填的表单 + 公司真实脚本范例
@@ -8883,16 +9148,16 @@
 
   var TOOLS = {
     'video-dl': {
-      title: '视频下载与解析', sub: '粘链接，在线解析后一键存原片',
+      title: '视频下载与解析', sub: '粘链接，页面自己抓文件，存进下载文件夹',
       btn: '解析并下载'
     },
     'stt': {
-      title: '视频语音转文字', sub: '打开在线转写站，拖文件就出文字稿',
-      btn: '打开在线转写'
+      title: '视频语音转文字', sub: 'Whisper 跑在你浏览器里，文件不上传',
+      btn: '开始本地转写'
     },
     'scrape': {
-      title: '账号数据采集', sub: '直接开官方后台，拿你自己的真实数据',
-      btn: '打开官方后台'
+      title: '账号数据抓取', sub: '读公开主页的粉丝 / 获赞 / 作品数',
+      btn: '抓取公开数据'
     },
     'script': {
       title: '汽车/教程脚本生成', sub: '拼好专业指令，复制给任意 AI，直接出分镜表',
@@ -8911,27 +9176,7 @@
   var ICON_IN  = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>';
   var ICON_CP  = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>';
 
-  var LINKS = {
-    'video-dl': [
-      { group: 'dlLinks1', name: '轻抖 · 去水印', url: 'https://www.qingdou.vip/', desc: '抖音 / 快手 / 小红书，粘链接出原片', tag: '抖音系' },
-      { group: 'dlLinks1', name: '抖音网页版', url: 'https://www.douyin.com/', desc: '登录后在「我的」里直接下载作品', tag: '官方' },
-      { group: 'dlLinks1', name: '快手网页版', url: 'https://www.kuaishou.com/', desc: '打开视频页，右键可另存', tag: '官方' }
-    ],
-    'stt': [
-      { group: 'sttLinks1', name: '飞书妙记', url: 'https://www.feishu.cn/product/minutes', desc: '传上去自动转写，带时间轴，可导出', tag: '常用' },
-      { group: 'sttLinks1', name: '网易见外工作台', url: 'https://jianwai.youdao.com/', desc: '视频转写 + 翻译，免费额度够用', tag: '免费' },
-      { group: 'sttLinks1', name: '剪映网页版', url: 'https://www.capcut.cn/', desc: '识别字幕，一键导出文字稿', tag: '剪映' },
-      { group: 'sttLinks2', name: '本页脚本生成器', url: '#script', desc: '拿到文字稿后回来，粘进第 2 步排版', tag: '本页', internal: true }
-    ],
-    'scrape': [
-      { group: 'scrapeLinks1', name: '抖音创作者中心', url: 'https://creator.douyin.com/', desc: '作品数据、粉丝画像、涨粉趋势', tag: '官方' },
-      { group: 'scrapeLinks1', name: '巨量百应', url: 'https://buyin.jinritemai.com/', desc: '带货数据、直播间实时大屏', tag: '官方' },
-      { group: 'scrapeLinks1', name: '小红书创作服务',  url: 'https://creator.xiaohongshu.com/', desc: '笔记数据、粉丝分析', tag: '官方' },
-      { group: 'scrapeLinks2', name: '巨量算数', url: 'https://trendinsight.oceanengine.com/', desc: '行业大盘、关键词热度趋势', tag: '免费' },
-      { group: 'scrapeLinks2', name: '飞瓜数据', url: 'https://www.feigua.cn/', desc: '竞品账号视频数据、爆款榜', tag: '付费' },
-      { group: 'scrapeLinks2', name: '新抖', url: 'https://xd.newrank.cn/', desc: '抖音账号榜、直播带货榜', tag: '付费' }
-    ]
-  };
+  var LINKS = {};
 
   /* 打开某个站点（主按钮走这里）：优先新标签页，被拦就退回当前页跳转 */
   function openSite(it) {
@@ -9210,8 +9455,8 @@
 
   /* 说明：早先这里还有 probeCors / ensurePlayable 两个函数，用来探测
      「备用接口的直链能不能被网页读成二进制」，读不到就再换一次链。
-     现在视频一律走「复制直链」，浏览器根本不需要读取文件内容，
-     这套探测和换链逻辑已经无用，整段删掉（少两次跨域请求）。 */
+     v28 起改由 grabToDisk() 统一处理（直连 → 代理 → 新窗口），
+     探测逻辑已经没有意义，整段删掉。 */
 
   /* ---------- 单条链接：按接口链瀑布式降级 ----------
      每层最多等 8 秒，失败静默换下一层，全部失败才报错。
@@ -9253,34 +9498,11 @@
     return Promise.resolve().then(function () { return tryAt(0); });
   }
 
-  /* ---------- 这里曾经有一整套 Blob 强制下载 ----------
-     旧做法：fetch(mp4) → 读二进制 → createObjectURL → 隐藏 <a download> 点击。
-     在 Chrome / Safari 里对抖音 CDN 必然失败：抖音 CDN 不给 Access-Control-Allow-Origin，
-     fetch 直接被跨域拦截（Failed to fetch / TypeError: Load failed），
-     XHR 兜底同样读不到 response，iframe 和 <a download> 又会跳页。
-     所以 guessType / xhrBlob / saveUrl / triggerSaveHref 连同 XHR 兜底全部删除，
-     视频与音频一律改为「复制直链」，由用户交给浏览器新标签页或下载器处理。
-     唯一保留的是图集：图片走 wsrv.nl 图片代理（带跨域头），浏览器允许直接存盘。 */
-
-  /* 复制成功的统一提示语 */
-  var COPY_TIP = '✅ 无水印直链已复制！请打开新标签页粘贴下载，或放入迅雷等下载器';
-
-  /* 结果卡里的「复制直链」按钮。
-     默认就是主色主角（蓝底白字、排最左）；传 opt.ghost 则降级成灰色次要按钮。 */
-  function copyBtn(url, label, opt) {
-    opt = opt || {};
-    var b = mk('button', 'btn ' + (opt.ghost ? 'btn-ghost' : 'btn-primary'), label || '复制直链');
-    b.type = 'button';
-    b.title = url;
-    b.addEventListener('click', function () {
-      copyText(url);
-      var old = b.textContent;
-      b.textContent = '已复制 ✓';
-      flashNote(opt.note || COPY_TIP);
-      setTimeout(function () { b.textContent = old; }, 2200);
-    });
-    return b;
-  }
+  /* ---------- 下载策略（v28 重写） ----------
+     旧版试过 fetch → Blob → <a download>，对抖音 CDN 必然跨域失败，
+     于是退回「复制直链让用户自己粘」——那不是功能，是把活推给人。
+     现在的做法是三级降级：直连 fetch → 公开 CORS 代理 → 新窗口直开。
+     代理在服务端取文件，CORS / Referer 都由它解决；代理也挂了才交给浏览器。 */
 
   /* 复制文本：https 下走剪贴板 API，file:// 或不支持时退回 execCommand */
   function copyText(txt) {
@@ -9422,9 +9644,9 @@
       var row = mk('div', 'wb-act-row');
       var vname = d.video ? safeName(d, idx, 'mp4') : '';
 
-      /* ① 复制直链 —— 浏览器跨域限制下唯一走得通的路，永远排最左、永远主色 */
+      /* ① 下载视频 —— 页面自己抓字节：直连 → 代理 → 新窗口，三级自动降级 */
       if (d.video) {
-        row.appendChild(copyBtn(d.video.url, '复制直链'));
+        row.appendChild(dlBtn(d.video.url, '下载视频', vname, { tag: '视频：' }));
       }
 
       /* ② 图集：图片走 wsrv.nl 代理，响应带头，可以真的静默存盘 */
@@ -9471,12 +9693,9 @@
         row.appendChild(mi);
       }
 
-      /* ③ 原声：同样是跨域直链，给了也存不下来，改成复制，外观降级为灰色 */
+      /* ③ 原声：走同一套下载引擎，拿不到就直说，不给中间步骤 */
       if (d.music) {
-        row.appendChild(copyBtn(d.music, '下载原声', {
-          ghost: true,
-          note: '✅ 原声直链已复制！请打开新标签页粘贴下载，或放入迅雷等下载器'
-        }));
+        row.appendChild(dlBtn(d.music, '下载原声', safeName(d, idx, 'mp3').replace(/\.mp4$/i, '.mp3'), { ghost: true, tag: '原声：' }));
       }
 
       /* ④ 打开原页：灰色次要，永远垫底 */
@@ -9491,8 +9710,7 @@
         var shortName = vname.length > 32
           ? vname.replace(/\.mp4$/i, '').slice(0, 32) + '….mp4'
           : vname;
-        card.appendChild(mk('p', 'wb-file', '另存为时建议命名：' + shortName));
-        card.appendChild(mk('p', 'wb-tip-xs', '受浏览器安全限制，请复制直链后右键另存为'));
+        card.appendChild(mk('p', 'wb-file', '存盘文件名：' + shortName));
       }
       box.appendChild(card);
     });
@@ -9501,15 +9719,15 @@
     var msg;
     if (ok === items.length) {
       if (withVideo === ok) {
-        msg = ok + ' 条全部解析成功。点蓝色「复制直链」，到新标签页粘贴就能下载，页面不会跳走。';
+        msg = ok + ' 条全部解析成功。点「下载视频」，页面直接抓文件存进下载文件夹。';
       } else if (!withVideo) {
-        msg = ok + ' 条全部解析成功。点「下载图集」会直接存进浏览器下载文件夹，页面不会跳走。';
+        msg = ok + ' 条全部解析成功。点「下载图集」会直接存进浏览器下载文件夹。';
       } else {
-        msg = ok + ' 条全部解析成功。视频点蓝色「复制直链」到新标签页下载，图集点「下载图集」直接保存。';
+        msg = ok + ' 条全部解析成功。视频点「下载视频」，图集点「下载图集」，都直接存盘。';
       }
     } else {
       msg = (ok ? ok + ' / ' + items.length + ' 条成功。' : '这一批都没解析出来。') +
-        '失败多半是作品设了私密 / 已删除，或公共接口正在限流；换一条链接重试，或往下翻用网页版。';
+        '失败多半是作品设了私密 / 已删除，或公共接口正在限流；换一条链接重试。';
     }
     tail.appendChild(mk('p', 'wb-ok-p', msg));
     box.appendChild(tail);
@@ -9518,7 +9736,939 @@
       if (box.scrollIntoView) { try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
     }, 80);
   }
-    /* ---------- 三个入口 ---------- */
+    /* =========================================================
+     v28 · 真·功能层
+     ---------------------------------------------------------
+     ① 视频下载：直连 fetch → 公开代理 → 新窗口兜底，全程自动
+     ② 本地转写：ffmpeg.wasm 抽音轨 + transformers.js 跑 Whisper
+     ③ 公开数据：代理抓主页 HTML，解析 SSR 里的公开字段
+     所有 CDN 都是按需加载，首屏不引一个字节外部脚本。
+     ========================================================= */
+
+  /* ---------- 小工具 ---------- */
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function humanSize(n) {
+    n = Number(n) || 0;
+    if (n >= 1048576) return (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + ' MB';
+    if (n >= 1024) return (n / 1024).toFixed(0) + ' KB';
+    return n + ' B';
+  }
+  function fmtNum(n) {
+    if (n == null || isNaN(n)) return '—';
+    n = Number(n);
+    if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, '') + ' 亿';
+    if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + ' 万';
+    return n.toLocaleString('zh-CN');
+  }
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function trimExt(name) {
+    var m = /\.[a-z0-9]{1,5}$/i.exec(String(name || ''));
+    return m ? m[0].toLowerCase() : '';
+  }
+
+  /* 带进度的 fetch：返回 blob URL，用于 ffmpeg 的 core / wasm */
+  function fetchToBlobURL(url, type, onPct) {
+    return fetch(url, { mode: 'cors', credentials: 'omit' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var total = Number(r.headers.get('content-length')) || 0;
+      if (!r.body || !r.body.getReader || !total) {
+        return r.blob().then(function (b) {
+          if (onPct) onPct(100, b.size, b.size);
+          return URL.createObjectURL(new Blob([b], { type: type }));
+        });
+      }
+      var reader = r.body.getReader(), chunks = [], got = 0;
+      function pump() {
+        return reader.read().then(function (res) {
+          if (res.done) {
+            if (onPct) onPct(100, got, total);
+            return URL.createObjectURL(new Blob(chunks, { type: type }));
+          }
+          chunks.push(res.value);
+          got += res.value.length;
+          if (onPct) onPct(Math.min(99, got / total * 100), got, total);
+          return pump();
+        });
+      }
+      return pump();
+    });
+  }
+
+  /* =========================================================
+     ① 下载引擎
+     ---------------------------------------------------------
+     浏览器有两道硬限制：
+     a) 跨域 fetch 必须有 Access-Control-Allow-Origin，否则读不到字节；
+     b) Referer 属于 Fetch 规范的 forbidden header，JS 写了也会被丢掉，
+        所谓「伪造 Referer」在浏览器里根本不存在。
+     所以这里不演戏：先直连，被拦就走公开代理（代理在服务端取文件，
+     Referer/CORS 都由它解决），再不行直接新窗口打开让浏览器接管。
+     ========================================================= */
+  var CORS_PROXIES = [
+    { name: 'corsproxy.io', wrap: function (u) { return 'https://corsproxy.io/?url=' + encodeURIComponent(u); } },
+    { name: 'allorigins', wrap: function (u) { return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); } },
+    { name: 'codetabs', wrap: function (u) { return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); } },
+    { name: 'wsrv', wrap: function (u) { return 'https://wsrv.nl/?url=' + encodeURIComponent(u); } }
+  ];
+
+  function fetchBlobWithProgress(url, onBytes, ms) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 45000);
+    return fetch(url, {
+      mode: 'cors',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var total = Number(r.headers.get('content-length')) || 0;
+      var type = (r.headers.get('content-type') || '').toLowerCase();
+      if (!r.body || !r.body.getReader) {
+        return r.blob().then(function (b) { return { blob: b, type: type, size: b.size }; });
+      }
+      var reader = r.body.getReader(), chunks = [], got = 0;
+      function pump() {
+        return reader.read().then(function (res) {
+          if (res.done) {
+            return { blob: new Blob(chunks, { type: type || 'application/octet-stream' }), type: type, size: got };
+          }
+          chunks.push(res.value);
+          got += res.value.length;
+          if (onBytes) onBytes(got, total);
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function (out) {
+      clearTimeout(timer);
+      return out;
+    }, function (e) {
+      clearTimeout(timer);
+      throw (e && e.name === 'AbortError') ? new Error('45 秒超时') : e;
+    });
+  }
+
+  /* 代理有时不报错，直接回一张 HTML 报错页，这里识别出来 */
+  function looksLikeErrorPage(out) {
+    if (!out || !out.blob) return true;
+    if (out.blob.size < 2048) return true;
+    if (/text\/html/.test(out.type) && out.blob.size < 400000) return true;
+    return false;
+  }
+
+  function grabToDisk(url, filename, onLog, preWin) {
+    var log = onLog || function () {};
+    var stage = { via: '', size: 0 };
+
+    function startDirect() {
+      log('直连读取…');
+      return fetchBlobWithProgress(url, function (got, total) {
+        stage.size = got;
+        log('已收 ' + humanSize(got) + (total ? ' / ' + humanSize(total) : ''), 'mute');
+      }).then(function (out) {
+        if (looksLikeErrorPage(out)) throw new Error('对方返回的不是视频文件');
+        triggerSave(out.blob, filename);
+        log('已存盘：' + filename + '（' + humanSize(out.blob.size) + '）', 'ok');
+        return { ok: true, via: '直连', size: out.blob.size };
+      });
+    }
+
+    function tryProxy(i) {
+      if (i >= CORS_PROXIES.length) return Promise.resolve(null);
+      var p = CORS_PROXIES[i];
+      log('换代理 ' + p.name + '…');
+      return fetchBlobWithProgress(p.wrap(url), null, 60000).then(function (out) {
+        if (looksLikeErrorPage(out)) throw new Error('代理返回的不是视频');
+        triggerSave(out.blob, filename);
+        log(p.name + ' 取回 ' + humanSize(out.blob.size) + '，已存盘', 'ok');
+        return { ok: true, via: p.name, size: out.blob.size };
+      }).catch(function (e) {
+        log(p.name + ' 失败：' + ((e && e.message) || e), 'bad');
+        return tryProxy(i + 1);
+      });
+    }
+
+    return startDirect().catch(function (e) {
+      log('直连被浏览器拦下（' + ((e && e.message) || e) + '）', 'bad');
+      return tryProxy(0);
+    }).then(function (r) {
+      if (r) return r;
+      /* 最后一招：新窗口直接打开视频地址，浏览器自己决定播放还是下载。
+         点击那一刻就预开了一个空白窗（见 dlBtn），异步结束后再 window.open
+         会被弹窗拦截器判定为「非用户手势」，所以必须复用那个窗。 */
+      log('所有代理都没拿到文件，改为在新窗口直开视频地址', 'bad');
+      var w = preWin && !preWin.closed ? preWin : null;
+      if (w) {
+        try { w.location.href = url; log('已把视频地址交给新窗口，接下来由浏览器决定播放还是下载'); } catch (e3) { w = null; }
+      }
+      if (!w) {
+        try { w = window.open(url, '_blank', 'noopener'); } catch (e2) { w = null; }
+      }
+      if (!w) log('新窗口被弹窗拦截了（浏览器策略，网页端绕不过去）：允许本站弹窗后再点一次即可', 'bad');
+      return { ok: false, via: '新窗口', size: 0, win: w };
+    });
+  }
+  window.WB2_GRAB = grabToDisk;
+
+  /* 结果卡里的「下载视频 / 下载原声」按钮 */
+  function dlBtn(url, label, filename, opt) {
+    opt = opt || {};
+    var b = mk('button', 'btn ' + (opt.ghost ? 'btn-ghost' : 'btn-primary'), label);
+    b.type = 'button';
+    b.title = url;
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      var old = b.textContent;
+      b.disabled = true;
+      b.textContent = '取文件中…';
+      /* 同步预开一个窗口：直连/代理成功就关掉，全失败时直接用它打开视频地址。
+         不预开的话，await 之后 window.open 会被当成弹窗直接拦掉。 */
+      var pre = null;
+      try { pre = window.open('', '_blank'); } catch (e0) { pre = null; }
+      if (pre) {
+        try {
+          pre.document.write('<!doctype html><meta charset="utf-8"><title>正在取文件</title>' +
+            '<body style="font:14px/1.8 system-ui,-apple-system,sans-serif;padding:28px;color:#333">' +
+            '正在从原站取文件…<br>取到后会直接开始下载，这个窗口会自动关闭。</body>');
+          pre.document.close();
+        } catch (e1) {}
+      }
+      grabToDisk(url, filename, function (msg, cls) {
+        dlLogLine((opt.tag || '') + msg, cls);
+        if (cls === 'mute' && /已收/.test(msg)) b.textContent = msg.replace('已收 ', '');
+      }, pre).then(function (r) {
+        b.disabled = false;
+        b.textContent = r.ok ? '已存 ✓' : old;
+        if (r.ok) {
+          if (pre && !pre.closed) { try { pre.close(); } catch (e4) {} }
+        } else {
+          flashNote('这个地址禁止网页读取（无跨域头），已在新窗口打开视频；存不存由浏览器和对方服务器决定。');
+        }
+        setTimeout(function () { b.textContent = old; }, 2600);
+      });
+    });
+    return b;
+  }
+
+  function dlLogLine(msg, cls) {
+    var box = $('dlLog');
+    if (!box) return;
+    box.hidden = false;
+    var line = document.createElement('div');
+    if (cls) line.className = cls;
+    var d = new Date();
+    line.textContent = '[' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()) + '] ' + msg;
+    box.appendChild(line);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  /* =========================================================
+     ② 本地 AI 转写
+     ---------------------------------------------------------
+     ffmpeg.wasm 负责把任意容器里的音轨抽成 16k 单声道，
+     transformers.js 负责在本机跑 Whisper（onnxruntime-web）。
+     没有服务器、没有 Key，代价是首次要下解码器 + 模型。
+     ========================================================= */
+  var TF_SRC = [
+    'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js',
+    'https://unpkg.com/@xenova/transformers@2.17.2/dist/transformers.min.js'
+  ];
+  var FF_SRC = [
+    { ff: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js', core: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm' },
+    { ff: 'https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js', core: 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm' }
+  ];
+
+  var ffState = { inst: null, loading: null };
+  var asrState = { pipe: null, key: '', env: null };
+
+  function loadFFmpeg(onStage) {
+    if (ffState.inst) return Promise.resolve(ffState.inst);
+    if (ffState.loading) return ffState.loading;
+
+    ffState.loading = (async function () {
+      var lastErr = null;
+      for (var i = 0; i < FF_SRC.length; i++) {
+        try {
+          var cfg = FF_SRC[i];
+          var mod = await import(cfg.ff);
+          var FF = mod.FFmpeg || (window.FFmpegWASM && window.FFmpegWASM.FFmpeg);
+          if (!FF) throw new Error('解码器模块没导出来');
+          var corePct = 0, wasmPct = 0;
+          function sub() { onStage((corePct + wasmPct) / 2); }
+          var coreURL = await fetchToBlobURL(cfg.core + '/ffmpeg-core.js', 'text/javascript', function (p) { corePct = p; sub(); });
+          var wasmURL = await fetchToBlobURL(cfg.core + '/ffmpeg-core.wasm', 'application/wasm', function (p) { wasmPct = p; sub(); });
+          var ff = new FF();
+          /* 0.12 的 ESM worker 里有相对 import，blob 化会断；用一层包装模块把它拉进来 */
+          var wrap = 'import "' + cfg.ff.replace(/index\.js$/, 'worker.js') + '";';
+          await ff.load({
+            coreURL: coreURL,
+            wasmURL: wasmURL,
+            classWorkerURL: URL.createObjectURL(new Blob([wrap], { type: 'text/javascript' }))
+          });
+          ffState.inst = ff;
+          return ff;
+        } catch (e) {
+          lastErr = e;
+          try { console.warn('[转写] ffmpeg 源失败：' + ((e && e.message) || e)); } catch (e2) {}
+        }
+      }
+      throw lastErr || new Error('解码器加载失败');
+    })();
+
+    var p = ffState.loading;
+    p.then(function () { ffState.loading = null; }, function () { ffState.loading = null; });
+    return p;
+  }
+
+  function resampleLinear(input, from, to) {
+    if (from === to) return input;
+    var ratio = from / to, n = Math.floor(input.length / ratio), out = new Float32Array(n);
+    for (var i = 0; i < n; i++) {
+      var pos = i * ratio, i0 = Math.floor(pos), i1 = Math.min(i0 + 1, input.length - 1), f = pos - i0;
+      out[i] = input[i0] * (1 - f) + input[i1] * f;
+    }
+    return out;
+  }
+
+  function decodeTo16k(blob) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return Promise.reject(new Error('这个浏览器没有 WebAudio'));
+    var ctx;
+    try { ctx = new AC({ sampleRate: 16000 }); } catch (e) { ctx = new AC(); }
+    return blob.arrayBuffer().then(function (buf) {
+      return new Promise(function (res, rej) {
+        /* 旧版 Safari 只认回调写法，两种都挂上 */
+        var p = ctx.decodeAudioData(buf, res, rej);
+        if (p && p.then) p.then(res, rej);
+      });
+    }).then(function (ab) {
+      var data;
+      if (ab.numberOfChannels > 1) {
+        var a = ab.getChannelData(0), b = ab.getChannelData(1);
+        data = new Float32Array(a.length);
+        for (var i = 0; i < a.length; i++) data[i] = (a[i] + b[i]) / 2;
+      } else {
+        data = new Float32Array(ab.getChannelData(0));
+      }
+      if (ab.sampleRate !== 16000) data = resampleLinear(data, ab.sampleRate, 16000);
+      try { ctx.close(); } catch (e) {}
+      return data;
+    }, function (err) {
+      try { ctx.close(); } catch (e) {}
+      throw new Error('音频解码失败（' + ((err && err.message) || '格式不支持') + '）');
+    });
+  }
+
+  async function ffmpegAudio(file, onPct, log) {
+    onPct(2, '加载解码器');
+    var ff = await loadFFmpeg(function (p) {
+      onPct(2 + p * 0.48, '下载解码器 ' + p.toFixed(0) + '%');
+    });
+    onPct(55, '写入文件 ' + humanSize(file.size));
+    var ext = trimExt(file.name) || '.bin';
+    var inName = 'in' + ext;
+    await ff.writeFile(inName, new Uint8Array(await file.arrayBuffer()));
+    onPct(62, '提取音轨（-vn -ac 1 -ar 16000）');
+    log('ffmpeg 开始抽音轨…');
+    await ff.exec(['-i', inName, '-vn', '-ac', '1', '-ar', '16000', '-f', 'wav', 'out.wav']);
+    var data = await ff.readFile('out.wav');
+    try { await ff.deleteFile(inName); await ff.deleteFile('out.wav'); } catch (e) {}
+    if (!data || !data.length || data.length < 1000) throw new Error('没抽出音轨（这个文件可能本身没有声音）');
+    onPct(72, '解码 WAV');
+    var f32 = await decodeTo16k(new Blob([data], { type: 'audio/wav' }));
+    onPct(100, '音轨就绪 ' + fmtClock(f32.length / 16000));
+    return f32;
+  }
+
+  function loadASR(model, onPct, log) {
+    if (asrState.pipe && asrState.key === model) return Promise.resolve(asrState.pipe);
+    return import(TF_SRC[0]).catch(function () { return import(TF_SRC[1]); }).then(function (mod) {
+      var env = mod.env;
+      env.allowLocalModels = false;
+      env.useBrowserCache = true;
+      /* 没有 COOP/COEP 就没有 SharedArrayBuffer，多线程会直接崩，锁死单线程 */
+      if (env.backends && env.backends.onnx && env.backends.onnx.wasm) env.backends.onnx.wasm.numThreads = 1;
+      asrState.env = env;
+
+      function run(host, reset) {
+        if (host) env.remoteHost = host;
+        if (env.backends && env.backends.onnx && env.backends.onnx.wasm) env.backends.onnx.wasm.numThreads = 1;
+        var files = {};
+        var cb = function (p) {
+          if (!p || p.status !== 'progress' || !p.file || !p.total) return;
+          var prev = files[p.file];
+          if (!prev || p.loaded > prev.l) files[p.file] = { l: p.loaded, t: p.total };
+          var l = 0, t = 0;
+          for (var k in files) { l += files[k].l; t += files[k].t; }
+          if (t) onPct(Math.min(99, l / t * 100), humanSize(l) + ' / ' + humanSize(t));
+        };
+        return mod.pipeline('automatic-speech-recognition', model, {
+          quantized: true,
+          progress_callback: cb
+        });
+      }
+
+      return run('https://huggingface.co', true).catch(function (e) {
+        log('HuggingFace 直连失败（' + ((e && e.message) || e) + '），自动切 hf-mirror 镜像重试', 'bad');
+        return run('https://hf-mirror.com', true);
+      }).then(function (pipe) {
+        asrState.pipe = pipe;
+        asrState.key = model;
+        onPct(100, '模型已就绪');
+        return pipe;
+      });
+    });
+  }
+
+  function rmsOf(f32) {
+    var step = Math.max(1, Math.floor(f32.length / 4000)), sum = 0, n = 0;
+    for (var i = 0; i < f32.length; i += step) { sum += f32[i] * f32[i]; n++; }
+    return Math.sqrt(sum / Math.max(1, n));
+  }
+
+  var STT = { file: null, busy: false, cancel: false, text: '' };
+
+  function sttLog(msg, cls) {
+    var box = $('sttLog');
+    if (!box) return;
+    box.hidden = false;
+    var line = document.createElement('div');
+    if (cls) line.className = cls;
+    var d = new Date();
+    line.textContent = '[' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()) + '] ' + msg;
+    box.appendChild(line);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function sttStage(n, pct, text, state) {
+    var f = $('sttF' + n), s = $('sttS' + n), box = $('sttSt' + n);
+    if (!f) return;
+    if (pct != null) f.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    if (text != null && s) s.textContent = text;
+    if (box) {
+      box.classList.toggle('is-idle', state === 'idle');
+    }
+    if (state === 'done') f.classList.add('is-done');
+    else if (state === 'run') f.classList.remove('is-done');
+  }
+
+  function sttSetFile(file) {
+    if (!file) return;
+    STT.file = file;
+    var drop = $('sttDrop');
+    if (drop) drop.classList.add('has-file');
+    var t = $('sttDropT'), s = $('sttDropS');
+    if (t) t.textContent = file.name.length > 34 ? file.name.slice(0, 34) + '…' : file.name;
+    if (s) s.textContent = humanSize(file.size) + ' · 已选中，点下面开始';
+    var hint = $('sttDropGo');
+    if (hint) hint.textContent = '重选';
+  }
+
+  async function runStt() {
+    if (STT.busy) return;
+    var file = STT.file;
+    if (!file) {
+      showErr('先选一个视频或音频文件（mp4 / mov / mkv / mp3 / m4a / wav 都行）。');
+      return;
+    }
+    if (file.size > 300 * 1048576) {
+      showErr('文件 ' + humanSize(file.size) + ' 太大了。ffmpeg.wasm 跑在 32 位内存里，超过 300MB 基本必崩，先剪成两段再转。');
+      return;
+    }
+    hideErr();
+    STT.busy = true;
+    STT.cancel = false;
+    STT.text = '';
+    var go = $('sttGo'), stop = $('sttStop');
+    if (go) { go.disabled = true; go.textContent = '正在转写…'; }
+    if (stop) stop.hidden = false;
+    var out = $('sttOut');
+    if (out) out.hidden = true;
+    var logBox = $('sttLog');
+    if (logBox) { logBox.textContent = ''; logBox.hidden = false; }
+    var logTg = $('sttLogToggle');
+    if (logTg) { logTg.hidden = true; logTg.setAttribute('data-open', '0'); logTg.textContent = '查看运行日志'; }
+    var prog = $('sttProg');
+    if (prog) prog.hidden = false;
+    sttStage(1, 0, '等待', 'run');
+    sttStage(2, 0, '等待', 'idle');
+    sttStage(3, 0, '等待', 'idle');
+    ['sttF1', 'sttF2', 'sttF3'].forEach(function (id) { var el = $(id); if (el) el.classList.remove('is-done'); });
+
+    var t0 = Date.now();
+    try {
+      /* ---- 1. 抽音轨 ---- */
+      sttLog('文件：' + file.name + '（' + humanSize(file.size) + '）');
+      var f32 = null;
+      var isAudio = /^audio\//i.test(file.type) || /\.(mp3|wav|m4a|aac|flac|ogg|opus|wma)$/i.test(file.name);
+      if (isAudio) {
+        try {
+          sttStage(1, 15, '浏览器直接解码', 'run');
+          f32 = await decodeTo16k(file);
+          sttStage(1, 100, '完成 ' + fmtClock(f32.length / 16000), 'done');
+          sttLog('音轨已解码：' + fmtClock(f32.length / 16000) + '，16kHz 单声道');
+        } catch (e) {
+          sttLog('浏览器解不了这个编码（' + ((e && e.message) || e) + '），改用 ffmpeg.wasm', 'bad');
+        }
+      }
+      if (!f32) {
+        f32 = await ffmpegAudio(file, function (p, txt) { sttStage(1, p, txt, 'run'); }, sttLog);
+        sttStage(1, 100, '完成 ' + fmtClock(f32.length / 16000), 'done');
+        sttLog('音轨已抽出：' + fmtClock(f32.length / 16000) + '，16kHz 单声道');
+      }
+      if (f32.length > 16000 * 3600) throw new Error('超过 60 分钟，float32 音频要占 200MB+ 内存，浏览器顶不住；先切段再转。');
+
+      /* ---- 2. 模型 ---- */
+      var model = ($('sttModel') && $('sttModel').value) || 'Xenova/whisper-tiny';
+      sttStage(2, 0, '开始下载', 'run');
+      sttLog('加载模型 ' + model + '（首次要下几十兆，之后走浏览器缓存）');
+      var asr = await loadASR(model, function (p, txt) { sttStage(2, p, txt, 'run'); }, sttLog);
+      sttStage(2, 100, '已就绪', 'done');
+
+      /* ---- 3. 推理 ---- */
+      var langSel = ($('sttLang') && $('sttLang').value) || 'zh';
+      var WIN = 16000 * 30;
+      var total = Math.ceil(f32.length / WIN);
+      var parts = [];
+      var t1 = Date.now();
+      sttStage(3, 0, '0 / ' + total + ' 段', 'run');
+      sttLog('开始推理：共 ' + total + ' 段（每段 30 秒）');
+      for (var i = 0; i < total; i++) {
+        if (STT.cancel) { sttLog('已手动停止，保留前 ' + i + ' 段结果', 'bad'); break; }
+        var seg = f32.subarray(i * WIN, Math.min(f32.length, (i + 1) * WIN));
+        if (rmsOf(seg) < 0.0022) {
+          sttLog('第 ' + (i + 1) + ' 段几乎无声，跳过');
+        } else {
+          var input = seg;
+          if (seg.length < 16000 * 1.2) {
+            input = new Float32Array(16000 * 1.2);
+            input.set(seg);
+          }
+          var opt = { task: 'transcribe', return_timestamps: false };
+          if (langSel && langSel !== 'auto') opt.language = langSel;
+          var r = await asr(input, opt);
+          var txt = String((r && r.text) || '').trim();
+          if (txt) parts.push('[' + fmtClock(i * 30) + '] ' + txt);
+        }
+        var done = i + 1;
+        var spent = (Date.now() - t1) / 1000;
+        var eta = done ? spent / done * (total - done) : 0;
+        sttStage(3, done / total * 100,
+          done + ' / ' + total + ' 段 · 已用 ' + Math.round(spent) + 's' + (eta > 2 ? ' · 约剩 ' + Math.round(eta) + 's' : ''),
+          'run');
+      }
+
+      STT.text = parts.join('\n');
+      sttStage(3, 100, parts.length ? '完成' : '没识别到人声', 'done');
+      var secs = Math.round((Date.now() - t0) / 1000);
+      if (!STT.text) {
+        sttLog('整段没识别出文字。多半是纯音乐 / 环境音，或音量太小。', 'bad');
+        showErr('这段音频里没识别到人声。换个语言选项或换一段带说话的素材再试。');
+      } else {
+        sttLog('完成：' + STT.text.length + ' 字，用时 ' + secs + ' 秒（音频 ' + fmtClock(f32.length / 16000) + '）', 'ok');
+        showSttOut(STT.text, secs, f32.length / 16000);
+      }
+    } catch (e) {
+      var msg = (e && e.message) || String(e);
+      sttLog('失败：' + msg, 'bad');
+      showErr('转写失败：' + msg + '。模型要能访问 huggingface.co（或镜像），解码器要能访问 jsDelivr；都被墙的话这条路走不通。');
+    } finally {
+      STT.busy = false;
+      if (go) { go.disabled = false; go.textContent = '开始本地转写'; }
+      if (stop) stop.hidden = true;
+    }
+  }
+
+  function showSttOut(text, secs, dur) {
+    var out = $('sttOut'), ta = $('sttText'), meta = $('sttOutMeta');
+    if (!out || !ta) return;
+    ta.value = text;
+    out.hidden = false;
+    if (meta) meta.textContent = text.length + ' 字 · 音频 ' + fmtClock(dur) + ' · 用时 ' + secs + ' 秒';
+    /* 结果出来了就把日志收起来：一屏能看到文字稿和按钮，日志随时点开 */
+    var logBox = $('sttLog'), tg = $('sttLogToggle');
+    if (logBox && !logBox.hidden) {
+      logBox.hidden = true;
+      if (tg) { tg.hidden = false; tg.textContent = '查看运行日志'; tg.setAttribute('data-open', '0'); }
+    }
+    setTimeout(function () {
+      try { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }, 80);
+  }
+
+  /* =========================================================
+     ③ 公开数据抓取
+     ---------------------------------------------------------
+     只读主页 SSR 里已经渲染出来的公开字段。
+     抖音的接口带 a_bogus 签名，签名算法在混淆 JS 里且随版本变，
+     纯前端没法稳定复现；所以这里不假装能拿到登录后的数据。
+     ========================================================= */
+  function parseJsonAt(html, needle) {
+    var i = html.indexOf(needle);
+    if (i < 0) return null;
+    var start = html.indexOf('{', i);
+    if (start < 0) return null;
+    var depth = 0, inStr = false, esc = false;
+    for (var j = start; j < html.length; j++) {
+      var c = html.charAt(j);
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === '\\') esc = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') inStr = true;
+      else if (c === '{') depth++;
+      else if (c === '}') {
+        depth--;
+        if (!depth) {
+          try { return JSON.parse(html.slice(start, j + 1)); } catch (e) { return null; }
+        }
+      }
+    }
+    return null;
+  }
+
+  function deepFindUser(root) {
+    var found = null;
+    (function walk(o, d) {
+      if (found || !o || typeof o !== 'object' || d > 9) return;
+      if (o.follower_count != null && (o.nickname || o.unique_id || o.sec_uid)) { found = o; return; }
+      if (o.fans != null && (o.nickname || o.red_id)) { found = o; return; }
+      for (var k in o) {
+        if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+        walk(o[k], d + 1);
+        if (found) return;
+      }
+    })(root, 0);
+    return found;
+  }
+
+  function numFrom(v) {
+    if (v == null) return null;
+    if (typeof v === 'number') return v;
+    var s = String(v).replace(/[,，\s]/g, '');
+    var m = /^([\d.]+)\s*(万|亿|w|W)?/.exec(s);
+    if (!m) return null;
+    var n = parseFloat(m[1]);
+    if (isNaN(n)) return null;
+    if (m[2] === '万' || m[2] === 'w' || m[2] === 'W') n *= 10000;
+    if (m[2] === '亿') n *= 100000000;
+    return Math.round(n);
+  }
+
+  function grabText(html, re) {
+    var m = re.exec(html);
+    if (!m) return '';
+    try { return JSON.parse('"' + m[1].replace(/"/g, '\\"') + '"'); } catch (e) { return m[1]; }
+  }
+
+  function parseProfile(html, plat) {
+    var res = { ok: false, fields: {}, src: '' };
+    var root = null;
+
+    if (plat === 'douyin') {
+      root = parseJsonAt(html, '_ROUTER_DATA');
+      var u = root ? deepFindUser(root) : null;
+      if (u) {
+        res.fields = {
+          nickname: u.nickname || '',
+          uid: u.unique_id || u.short_id || '',
+          fans: numFrom(u.follower_count),
+          likes: numFrom(u.total_favorited),
+          works: numFrom(u.aweme_count),
+          sign: u.signature || ''
+        };
+        res.src = 'SSR(_ROUTER_DATA)';
+      }
+      if (!res.src) {
+        res.fields = {
+          nickname: grabText(html, /"nickname":"((?:[^"\\]|\\.)*)"/),
+          uid: grabText(html, /"unique_id":"([^"]*)"/),
+          fans: numFrom(grabText(html, /"follower_count":(\d+)/)),
+          likes: numFrom(grabText(html, /"total_favorited":(\d+)/)),
+          works: numFrom(grabText(html, /"aweme_count":(\d+)/)),
+          sign: ''
+        };
+        if (res.fields.nickname) res.src = '页面内联字段';
+      }
+    } else if (plat === 'kuaishou') {
+      root = parseJsonAt(html, '__APOLLO_STATE__');
+      if (root) {
+        var hit = deepFindUser(root);
+        if (hit) {
+          res.fields = {
+            nickname: hit.userName || hit.name || '',
+            uid: hit.userId || '',
+            fans: numFrom(hit.fanCount),
+            likes: numFrom(hit.likeCount),
+            works: numFrom(hit.photoCount),
+            sign: hit.userText || ''
+          };
+          res.src = 'SSR(__APOLLO_STATE__)';
+        }
+      }
+      if (!res.src) {
+        res.fields = {
+          nickname: grabText(html, /"userName":"((?:[^"\\]|\\.)*)"/),
+          fans: numFrom(grabText(html, /"fanCount":(\d+)/)),
+          likes: numFrom(grabText(html, /"likeCount":(\d+)/)),
+          works: numFrom(grabText(html, /"photoCount":(\d+)/)),
+          uid: grabText(html, /"userId":"([^"]+)"/),
+          sign: ''
+        };
+        if (res.fields.nickname) res.src = '页面内联字段';
+      }
+    } else if (plat === 'xhs') {
+      root = parseJsonAt(html, '__INITIAL_STATE__');
+      if (root) {
+        var base = deepFindUser(root) || {};
+        res.fields = {
+          nickname: base.nickname || base.nickName || '',
+          uid: base.red_id || base.userId || '',
+          fans: numFrom(base.fans),
+          likes: numFrom(base.likedCount || base.likeCount),
+          works: numFrom(base.noteCount),
+          sign: base.desc || base.description || ''
+        };
+        if (res.fields.nickname) res.src = 'SSR(__INITIAL_STATE__)';
+      }
+      if (!res.src || res.fields.fans == null) {
+        /* 小红书把粉丝数塞在 interactions: [{count:'1.2万', name:'粉丝'}] 里，顺序不固定 */
+        function inter(label) {
+          var a = new RegExp('"name"\\s*:\\s*"' + label + '"[^}]{0,60}?"count"\\s*:\\s*"([^"]+)"').exec(html);
+          var b = a || new RegExp('"count"\\s*:\\s*"([^"]+)"[^}]{0,60}?"name"\\s*:\\s*"' + label + '"').exec(html);
+          return b ? b[1] : '';
+        }
+        res.fields = {
+          nickname: grabText(html, /"nickname":"((?:[^"\\]|\\.)*)"/) || res.fields.nickname,
+          fans: res.fields.fans != null ? res.fields.fans : numFrom(inter('粉丝')),
+          likes: res.fields.likes != null ? res.fields.likes : numFrom(inter('获赞与收藏')),
+          works: numFrom(grabText(html, /"noteCount":"?(\d+)"?/)),
+          uid: res.fields.uid || '',
+          sign: grabText(html, /"desc":"((?:[^"\\]|\\.)*)"/)
+        };
+        if (res.fields.nickname) res.src = res.src || '页面内联字段';
+      }
+    } else {
+      /* 其它平台：先按抖音那套通用字段碰一遍 */
+      root = parseJsonAt(html, '__INITIAL_STATE__') || parseJsonAt(html, '_ROUTER_DATA');
+      var any = root ? deepFindUser(root) : null;
+      if (any) {
+        res.fields = {
+          nickname: any.nickname || '',
+          uid: any.unique_id || '',
+          fans: numFrom(any.follower_count != null ? any.follower_count : any.fans),
+          likes: numFrom(any.total_favorited != null ? any.total_favorited : any.likedCount),
+          works: numFrom(any.aweme_count != null ? any.aweme_count : any.noteCount),
+          sign: any.signature || any.desc || ''
+        };
+        res.src = '页面内联数据';
+      }
+    }
+
+    var f = res.fields;
+    res.ok = !!(f.nickname || f.fans != null || f.works != null);
+    return res;
+  }
+
+  function platOfUrl(u) {
+    if (/douyin\.com/i.test(u)) return 'douyin';
+    if (/kuaishou\.com|chenzhongtech\.com/i.test(u)) return 'kuaishou';
+    if (/xiaohongshu\.com|xhslink\.com/i.test(u)) return 'xhs';
+    return 'other';
+  }
+
+  function scrapeLog(msg, cls) {
+    var box = $('scrapeLog');
+    if (!box) return;
+    box.hidden = false;
+    var line = document.createElement('div');
+    if (cls) line.className = cls;
+    var d = new Date();
+    line.textContent = '[' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()) + '] ' + msg;
+    box.appendChild(line);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function fetchText(url, ms) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 22000);
+    return fetch(url, {
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }, function (e) {
+      clearTimeout(timer);
+      throw (e && e.name === 'AbortError') ? new Error('22 秒超时') : e;
+    });
+  }
+
+  var SCRAPE_BUSY = false;
+  async function runScrape() {
+    if (SCRAPE_BUSY) return;
+    var url = ($('scrapeUrl') && $('scrapeUrl').value || '').trim();
+    if (!/^https?:\/\//i.test(url)) {
+      showErr('粘一个完整的账号主页链接，要以 https:// 开头。');
+      try { $('scrapeUrl').focus(); } catch (e) {}
+      return;
+    }
+    hideErr();
+    SCRAPE_BUSY = true;
+    var go = $('scrapeGo');
+    if (go) { go.disabled = true; go.textContent = '抓取中…'; }
+    var logBox = $('scrapeLog');
+    if (logBox) { logBox.textContent = ''; logBox.hidden = false; }
+    var out = $('scrapeOut');
+    if (out) out.hidden = true;
+
+    var plat = platOfUrl(url);
+    var platName = { douyin: '抖音', kuaishou: '快手', xhs: '小红书', other: '该平台' }[plat];
+    scrapeLog('目标：' + url);
+    scrapeLog('平台：' + platName);
+
+    var html = '';
+    var via = '';
+    try {
+      try {
+        scrapeLog('尝试直连（大概率被 CORS 拦，试一下不亏）…');
+        html = await fetchText(url, 12000);
+        via = '直连';
+        scrapeLog('直连居然通了，' + html.length.toLocaleString('zh-CN') + ' 字符', 'ok');
+      } catch (e) {
+        scrapeLog('直连被拦：' + ((e && e.message) || e), 'bad');
+      }
+      if (!html) {
+        for (var i = 0; i < CORS_PROXIES.length; i++) {
+          var p = CORS_PROXIES[i];
+          scrapeLog('走代理 ' + p.name + '…');
+          try {
+            var t = await fetchText(p.wrap(url), 22000);
+            if (!t || t.length < 400) throw new Error('只回了 ' + (t ? t.length : 0) + ' 字符');
+            html = t;
+            via = p.name;
+            scrapeLog(p.name + ' 取回 ' + t.length.toLocaleString('zh-CN') + ' 字符', 'ok');
+            break;
+          } catch (e2) {
+            scrapeLog(p.name + ' 失败：' + ((e2 && e2.message) || e2), 'bad');
+          }
+        }
+      }
+      if (!html) throw new Error('所有通道都没拿到页面');
+
+      var parsed = parseProfile(html, plat);
+      if (parsed.ok) {
+        renderScrape(parsed, { url: url, via: via, plat: platName });
+        scrapeLog('解析到公开字段，来源：' + parsed.src, 'ok');
+      } else {
+        renderScrapeFail(url, via, platName, plat, html);
+        scrapeLog('页面拿到了，但里面没有可读的公开数字（' + html.length.toLocaleString('zh-CN') + ' 字符）', 'bad');
+      }
+    } catch (e) {
+      renderScrapeFail(url, via, platName, plat, html || '');
+      scrapeLog('抓取失败：' + ((e && e.message) || e), 'bad');
+    } finally {
+      SCRAPE_BUSY = false;
+      if (go) { go.disabled = false; go.textContent = '抓取公开数据'; }
+    }
+  }
+
+  function renderScrape(p, meta) {
+    var box = mountResult();
+    box.textContent = '';
+    var head = mk('div', 'wb-sec-title', '公开数据 · ' + meta.plat);
+    box.appendChild(head);
+
+    var card = mk('div', 'wb-ok');
+    var top = mk('div', 'ai-prof');
+    var av = mk('span', 'ai-badge', meta.plat);
+    top.appendChild(av);
+    var name = mk('span', 'ai-prof-n', p.fields.nickname || '（没读到昵称）');
+    top.appendChild(name);
+    if (p.fields.uid) top.appendChild(mk('span', 'ai-prof-s', 'ID ' + p.fields.uid));
+    card.appendChild(top);
+    if (p.fields.sign) card.appendChild(mk('p', 'ai-prof-s', p.fields.sign));
+
+    var kv = mk('div', 'ai-kv');
+    [['粉丝', p.fields.fans], ['获赞', p.fields.likes], ['作品', p.fields.works]].forEach(function (row) {
+      var it = mk('div', 'ai-kv-i');
+      it.appendChild(mk('div', 'ai-kv-n', row[1] == null ? '—' : fmtNum(row[1])));
+      it.appendChild(mk('div', 'ai-kv-c', row[0]));
+      kv.appendChild(it);
+    });
+    card.appendChild(kv);
+
+    card.appendChild(mk('p', 'wb-tip-xs',
+      '来源：' + meta.via + ' · ' + p.src + ' · ' + new Date().toLocaleString('zh-CN') +
+      '。数字是页面当时渲染出来的公开值，会随时间变。'));
+
+    var act = mk('div', 'wb-act-row');
+    var cp = mk('button', 'btn', '复制这组数据');
+    cp.type = 'button';
+    cp.addEventListener('click', function () {
+      var lines = ['账号：' + (p.fields.nickname || '—'), '主页：' + meta.url,
+        '粉丝：' + (p.fields.fans == null ? '—' : p.fields.fans),
+        '获赞：' + (p.fields.likes == null ? '—' : p.fields.likes),
+        '作品：' + (p.fields.works == null ? '—' : p.fields.works),
+        '抓取：' + new Date().toLocaleString('zh-CN') + '（' + meta.via + '）'];
+      copyText(lines.join('\n'));
+      flashNote('已复制，可粘到表格或速记里');
+    });
+    act.appendChild(cp);
+    card.appendChild(act);
+    box.appendChild(card);
+
+    var warn = mk('div', 'ai-warn');
+    warn.textContent = '只公开字段能抓：粉丝数、获赞数、作品数、昵称、简介。' +
+      '近 30 天播放、完播率、粉丝画像、直播间成交这些必须登录后台才有；' +
+      '接口还要签名（抖音 a_bogus / 快手 sig3 / 小红书 x-s），算法在混淆 JS 里且随版本变，纯前端抓不到，这里不假装能抓。';
+    box.appendChild(warn);
+
+    setTimeout(function () { try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 60);
+  }
+
+  function renderScrapeFail(url, via, platName, plat, html) {
+    var box = mountResult();
+    box.textContent = '';
+    box.appendChild(mk('div', 'wb-sec-title', '没抓到公开数据'));
+
+    var card = mk('div', 'wb-fail');
+    card.appendChild(mk('h4', '', '为什么抓不到'));
+    var p1 = mk('p', 'wb-ok-p',
+      via ? ('页面拿到了（来源 ' + via + '，' + html.length.toLocaleString('zh-CN') + ' 字符），但里面没有公开数字。')
+          : '页面根本没拿到：浏览器直连被 CORS 拦，公共代理也全挂了。');
+    card.appendChild(p1);
+    card.appendChild(mk('p', 'wb-ok-p',
+      platName + ' 的账号数据由带签名的接口下发，未登录请求多半只回一个空壳页面；' +
+      '签名（a_bogus / X-Bogus）由页面混淆 JS 现算，随版本变，纯前端复现不了，这不是再写几行代码能解决的。'));
+    card.appendChild(mk('p', 'wb-src', url));
+    box.appendChild(card);
+
+    var warn = mk('div', 'ai-warn');
+    warn.textContent = '需要登录的数据（粉丝画像、近 30 天播放、完播率、带货成交）在浏览器里无解：' +
+      '没有你的 Cookie，请求就是未登录状态；再加上 a_bogus / sig3 / x-s 这类签名由页面混淆 JS 现算，' +
+      '纯前端复现不了。网页能做的只有公开主页这一层，做不到的直说做不到。';
+    box.appendChild(warn);
+
+    var act = mk('div', 'wb-act-row');
+    var again = mk('button', 'btn', '再试一次');
+    again.type = 'button';
+    again.addEventListener('click', runScrape);
+    act.appendChild(again);
+    box.appendChild(act);
+  }
+
+  /* ---------- 三个入口 ---------- */
   /* 从混杂文本（分享口令、中文、表情、空格、多行）里抽链接 */
   function extractUrls(text) {
     var raw = String(text || '');
@@ -9575,6 +10725,8 @@
     }
     hideErr();
     dlBusy = true;
+    var logBox = $('dlLog');
+    if (logBox) { logBox.textContent = ''; logBox.hidden = true; }
     var btn = $('dlRun');
     var old = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.textContent = '正在解析 0 / ' + urls.length + '…'; }
@@ -10139,7 +11291,7 @@
     if (current === 'script') { buildInstruction(); return; }
     clearResult();
     if (current === 'video-dl') return runDownload();
-    if (current === 'stt') return runTranscribe();
+    if (current === 'stt') return runStt();
     if (current === 'scrape') return runScrape();
   }
   /* ---------- 事件 ---------- */
@@ -10376,12 +11528,103 @@
   }
 
   /* ---------- ④ 三个唤起按钮 ---------- */
-  [['dlRun', runDownload], ['sttRun', function () { openSiteLinks('sttLinks1'); }],
-   ['scrapeRun', function () { openSiteLinks('scrapeLinks1'); }]]
+  [['dlRun', runDownload], ['sttGo', runStt], ['scrapeGo', runScrape]]
     .forEach(function (pair) {
       var b = $(pair[0]);
       if (b) b.addEventListener('click', pair[1]);
     });
+
+  /* ---------- ④b 转写面板：选文件、拖拽、停止、导出 ---------- */
+  (function () {
+    var input = $('sttFileInput'), drop = $('sttDrop');
+    if (input) {
+      input.addEventListener('change', function () {
+        if (input.files && input.files[0]) sttSetFile(input.files[0]);
+      });
+    }
+    if (drop) {
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); });
+      });
+      ['dragleave', 'dragend', 'dragend'].forEach(function (ev) {
+        drop.addEventListener(ev, function () { drop.classList.remove('is-over'); });
+      });
+      drop.addEventListener('drop', function (e) {
+        e.preventDefault();
+        drop.classList.remove('is-over');
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) sttSetFile(f);
+      });
+      drop.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (input) input.click();
+        }
+      });
+    }
+
+    var stop = $('sttStop');
+    if (stop) stop.addEventListener('click', function () {
+      STT.cancel = true;
+      stop.hidden = true;
+      sttLog('收到停止指令：当前这一段跑完就停，已出的结果会保留', 'bad');
+    });
+
+    var logTg = $('sttLogToggle');
+    if (logTg) logTg.addEventListener('click', function () {
+      var box = $('sttLog');
+      if (!box) return;
+      var open = logTg.getAttribute('data-open') === '1';
+      box.hidden = open;
+      logTg.setAttribute('data-open', open ? '0' : '1');
+      logTg.textContent = open ? '查看运行日志' : '收起日志';
+    });
+
+    var cp = $('sttCopy');
+    if (cp) cp.addEventListener('click', function () {
+      if (!STT.text) return;
+      copyText(STT.text);
+      flashNote('文字稿已复制（' + STT.text.length + ' 字）');
+    });
+
+    var sv = $('sttSave');
+    if (sv) sv.addEventListener('click', function () {
+      if (!STT.text) return;
+      var d = new Date();
+      var base = (STT.file ? STT.file.name.replace(/\.[^.]+$/, '') : '转写');
+      var name = base.slice(0, 40) + '_文字稿_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.txt';
+      var head = '来源：' + (STT.file ? STT.file.name : '—') + '\n生成：' + d.toLocaleString('zh-CN') + ' · 浏览器本地 Whisper 推理\n\n';
+      triggerSave(new Blob(['\ufeff' + head + STT.text], { type: 'text/plain;charset=utf-8' }), name);
+      flashNote('已保存：' + name);
+    });
+
+    var as = $('sttAsset');
+    if (as) as.addEventListener('click', function () {
+      if (!STT.text) return;
+      if (!window.WB2_ASSET_ADD_SCRIPT) { flashNote('资产库还没准备好，刷新页面再试'); return; }
+      var title = (STT.file ? STT.file.name.replace(/\.[^.]+$/, '') : '转写') + ' · 文字稿';
+      var md = '## ' + title + '\n\n> 浏览器本地 Whisper 转写 · ' + new Date().toLocaleString('zh-CN') + '\n\n' + STT.text;
+      var rec = window.WB2_ASSET_ADD_SCRIPT({ title: title, md: md }, { silent: true });
+      if (rec) flashNote('已存入资产库 · 脚本库');
+    });
+
+    var toS = $('sttToScript');
+    if (toS) toS.addEventListener('click', function () {
+      if (!STT.text) return;
+      copyText(STT.text);
+      close();
+      setTimeout(function () {
+        open('script');
+        switchTab('paste');
+        flashNote('文字稿已复制，粘到「粘贴 AI 结果」里就能排分镜');
+      }, 240);
+    });
+
+    var su = $('scrapeUrl');
+    if (su) su.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); runScrape(); }
+    });
+  })();
 
   /* ---------- ⑤ 初始化：渲染站点卡片 ---------- */
   renderLinks();
