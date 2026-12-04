@@ -6217,6 +6217,560 @@
     .ai-txt{ min-height: 148px}
   }
 
+
+  /* =========================================================
+     v29 — 下载兜底引导卡
+     跨域 mp4 在浏览器里只能预览，纯前端绕不过去。与其让用户
+     在新标签页里干等，不如把人留在工作台，用最直白的方式
+     告诉他右键另存。配色用警示红，和"成功"绿彻底区分开。
+     ========================================================= */
+  .gn-card{
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 12000;
+    width: min(392px, calc(100vw - 32px));
+    padding: 16px 16px 14px;
+    border-radius: 20px;
+    background: #FFF7F4;
+    border: 1.5px solid rgba(229,72,77,.34);
+    box-shadow:
+      0 24px 60px -18px rgba(180,30,40,.35),
+      0 4px 14px rgba(17,38,84,.10),
+      inset 0 1px 0 #fff;
+    opacity: 0;
+    transform: translateY(16px) scale(.985);
+    transition: opacity .24s ease, transform .28s cubic-bezier(.22,1.02,.36,1);
+    pointer-events: none}
+  .gn-card.is-in{ opacity: 1; transform: none; pointer-events: auto}
+  .gn-card[hidden]{ display: none}
+  .gn-head{ display: flex; align-items: center; gap: 9px}
+  .gn-ico{
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px; height: 34px;
+    border-radius: 11px;
+    color: #E5484D;
+    background: rgba(229,72,77,.13)}
+  .gn-title{
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 850;
+    line-height: 1.4;
+    color: #B4232A}
+  .gn-x{
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px; height: 26px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #B44346;
+    cursor: pointer}
+  .gn-x:hover{ background: rgba(229,72,77,.10)}
+  .gn-body{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding: 10px 12px 10px 6px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid rgba(229,72,77,.16)}
+  .gn-visual{ flex: none; width: 78px; display: flex; align-items: center; justify-content: center}
+  .gn-card svg{ flex: none; height: auto; max-width: 100%}
+  .gn-text{ min-width: 0; flex: 1 1 180px}
+  .gn-line{
+    margin: 0;
+    min-width: 0;
+    font-size: 12.5px;
+    white-space: normal;
+    line-height: 1.65;
+    color: #5A3A3C;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+    word-break: keep-all}
+  .gn-line + .gn-line{ margin-top: 3px}
+  .gn-line b{
+    display: inline-grid;
+    place-items: center;
+    width: 16px; height: 16px;
+    margin-right: 4px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+    background: #E5484D;
+    vertical-align: 1px}
+  /* 步骤里的高亮词组（如“视频画面”）不能继承上面的圆角序号样式 */
+  .gn-line b.gn-key,
+  .gn-line b:not(:first-child){
+    display: inline;
+    width: auto; height: auto;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+    font-weight: 800;
+    color: #B4232A;
+    background: none;
+    vertical-align: baseline}
+  .gn-line b.gn-key{
+    display: inline;
+    width: auto; height: auto;
+    margin: 0 2px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #B4232A;
+    background: rgba(229,72,77,.13);
+    vertical-align: 0}
+  .gn-sub{
+    margin: 10px 0 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #7A4B4E}
+  .gn-note{
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #9A6A6C;
+    word-break: break-all}
+  .gn-act{ display: flex; gap: 8px; margin-top: 12px}
+  .gn-btn{
+    flex: 1 1 auto;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(229,72,77,.28);
+    background: #fff;
+    color: #B4232A;
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer}
+  .gn-btn:hover{ background: #FFF0EE}
+  .gn-btn-main{
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(180deg,#F05A5E,#D93A3F);
+    box-shadow: 0 6px 14px -6px rgba(217,58,63,.7)}
+  .gn-btn-main:hover{ background: linear-gradient(180deg,#F4696C,#E2454A)}
+  .gn-bob{ animation: gnBob 1.4s ease-in-out infinite}
+  @keyframes gnBob{
+    0%, 100%{ transform: translate(0,0) }
+    50%{ transform: translate(2px,-3px) }
+  }
+  .gn-dash{ animation: gnDash 1s linear infinite}
+  @keyframes gnDash{ to{ stroke-dashoffset: -18 } }
+
+  [data-theme="dark"] .gn-card{
+    background: #2A1D20;
+    border-color: rgba(255,120,124,.36);
+    box-shadow:
+      0 24px 60px -18px rgba(0,0,0,.7),
+      0 4px 14px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.06)}
+  [data-theme="dark"] .gn-title{ color: #FFB3B6}
+  [data-theme="dark"] .gn-ico{ color: #FF8B8F; background: rgba(255,120,124,.16)}
+  [data-theme="dark"] .gn-x{ color: #E9A0A3}
+  [data-theme="dark"] .gn-x:hover{ background: rgba(255,120,124,.14)}
+  [data-theme="dark"] .gn-body{
+    background: rgba(255,255,255,.045);
+    border-color: rgba(255,120,124,.22)}
+  [data-theme="dark"] .gn-body svg rect[fill="#fff"],
+  [data-theme="dark"] .gn-body svg rect[fill="#FFF"]{ fill: #2A1D20}
+  [data-theme="dark"] .gn-line{ color: #E7D2D3}
+  [data-theme="dark"] .gn-line b.gn-key{ color: #FFC2C4; background: rgba(255,120,124,.18)}
+  [data-theme="dark"] .gn-line b:not(:first-child):not(.gn-key){ color: #FFC9CB}
+  [data-theme="dark"] .gn-sub{ color: #D3B4B6}
+  [data-theme="dark"] .gn-note{ color: #B79A9C}
+  [data-theme="dark"] .gn-btn{ background: transparent; color: #FFC2C4; border-color: rgba(255,120,124,.34)}
+  [data-theme="dark"] .gn-btn:hover{ background: rgba(255,120,124,.12)}
+  [data-theme="dark"] .gn-btn-main{
+    color: #fff;
+    background: linear-gradient(180deg,#F2646A 0%,#E5484D 100%);
+    border-color: transparent}
+  [data-theme="dark"] .gn-btn-main:hover{ background: linear-gradient(180deg,#F57379 0%,#EC5156 100%)}
+
+  /* 桌面端给足宽度：一行能放下"把鼠标放到视频画面上"，不折出孤字 */
+  @media (min-width: 900px){
+    .gn-card{ width: min(472px, calc(100vw - 32px))}
+    .gn-body{ gap: 12px}
+    .gn-visual{ width: 80px}
+    .gn-visual svg{ width: 74px; height: auto}
+  }
+
+  @media (max-width: 640px){
+    .gn-card{ left: 12px; right: 12px; bottom: 12px; width: auto; padding: 14px 12px 12px; border-radius: 18px;}
+    .gn-body{ gap: 4px 8px; padding: 10px 8px 10px 2px; align-items: flex-start}
+    .gn-visual{ width: 60px; margin-top: 2px}
+    .gn-visual svg{ width: 56px; height: auto}
+    .gn-text{ flex: 1 1 0; min-width: 0}
+    .gn-line{ font-size: 11.5px; white-space: normal; word-break: keep-all}
+    .gn-line b{ width: 14px; height: 14px; font-size: 9px; margin-right: 3px}
+    .gn-line b.gn-key{ font-size: 11.5px; padding: 0 5px; margin: 0 1px}
+  }
+  /* 极窄屏（320~359）：步骤只保留最关键的动作，避免中文字被挤成竖排 */
+  @media (max-width: 359px){
+    .gn-card{ padding: 12px 12px 10px}
+    .gn-body{ gap: 4px 8px; padding: 8px 8px 8px 2px}
+    .gn-visual{ width: 58px; margin-top: 0}
+    .gn-visual svg{ width: 54px}
+    .gn-text{ flex: 1 1 120px}
+    .gn-line{ font-size: 11.5px; line-height: 1.6; word-break: keep-all}
+    .gn-line b{ width: 14px; height: 14px; font-size: 9px; margin-right: 3px}
+    .gn-line b.gn-key{ font-size: 11.5px; padding: 0 5px; margin: 0 1px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .gn-bob, .gn-dash{ animation: none !important; }
+    .gn-card{ transition: none !important }
+  }
+
+  /* =========================================================
+     v30 — 顶级 SaaS 质感精修层（纯视觉，不动结构、不动脚本）
+     目标：手感统一、边缘干净、层次靠光影而不是描边。
+     ========================================================= */
+  :root{
+    --ease-saas: cubic-bezier(.4, 0, .2, 1);
+    --dur-saas: .25s;
+    --ring: rgba(59,130,246,.15);
+    --sb-thumb: #D1D5DB;
+    --sb-thumb-hover: #9CA3AF;
+    --card-pad: 24px;
+  }
+  [data-theme="dark"]{
+    --ring: rgba(110,155,255,.22);
+    --sb-thumb: #4B5563;
+    --sb-thumb-hover: #6B7280;
+  }
+
+  /* ---------- 1. 全局平滑过渡：只落在可交互组件上，
+     `*` 会让图表/动画反复重排，这里点名，效果一样但稳 ---------- */
+  .btn,
+  .btn-primary,
+  .btn-ghost,
+  .tool-btn,
+  .link-chip,
+  .asset-btn,
+  .help-btn,
+  .card,
+  .card-focus,
+  .col,
+  .focus-slot,
+  .task-item,
+  .note-item,
+  .pj,
+  .tag,
+  .ttag,
+  .count,
+  .card-fold,
+  .task-del,
+  .note-more,
+  .topbar,
+  .wb-input,
+  .wb-textarea,
+  .wb-select,
+  .wb-modal-card,
+  .wb-modal-badge,
+  .wb-modal-close,
+  .gn-card,
+  .gn-btn,
+  .ai-drop,
+  .ai-drop-go,
+  .wb-tab,
+  .wb-log-toggle,
+  button.btn,
+  a.btn{
+    transition:
+      background-color var(--dur-saas) var(--ease-saas),
+      border-color var(--dur-saas) var(--ease-saas),
+      color var(--dur-saas) var(--ease-saas),
+      box-shadow var(--dur-saas) var(--ease-saas),
+      opacity var(--dur-saas) var(--ease-saas),
+      transform var(--dur-saas) var(--ease-saas);
+  }
+
+  /* 按下回弹：0.96 是"按到了实体键"的位移量，再小就显得廉价 */
+  .btn:not([disabled]):active,
+  button.btn:not([disabled]):active,
+  a.btn:active,
+  .tool-btn:active,
+  .link-chip:active,
+  .asset-btn:active,
+  .help-btn:active,
+  .card-fold:active,
+  .gn-btn:active,
+  .ai-drop:active,
+  .ai-drop-go:active,
+  .wb-tab:active,
+  .wb-log-toggle:active,
+  .task-del:active,
+  .note-more:active{
+    transform: scale(.96);
+  }
+  .btn[disabled],
+  .btn[disabled]:active{ transform: none; cursor: default}
+
+  /* ---------- 2. 输入框聚焦：主色描边 + 微弱蓝色光晕，不用生硬黑框 ---------- */
+  .wb-input:focus,
+  .wb-textarea:focus,
+  .wb-select:focus,
+  .input-row input:focus{
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  .wb-input:hover:not(:focus),
+  .wb-textarea:hover:not(:focus),
+  .wb-select:hover:not(:focus){
+    border-color: var(--sh-10);
+  }
+
+  /* ---------- 3. 滚动条：6px、轨道透明、滑块克制 ---------- */
+  html{ scrollbar-width: thin; scrollbar-color: var(--sb-thumb) transparent }
+  ::-webkit-scrollbar{ width: 6px; height: 6px}
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner{ background: transparent}
+  ::-webkit-scrollbar-thumb{
+    background: var(--sb-thumb);
+    border-radius: 999px;
+    border: none;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover{ background: var(--sb-thumb-hover)}
+  ::-webkit-scrollbar-button{ display: none; width: 0; height: 0}
+
+  /* 内滚容器原本各写了一套颜色，这里统一到同一支灰 */
+  .wb-modal-body::-webkit-scrollbar,
+  .wb-out-scroll::-webkit-scrollbar,
+  .wb-cmd::-webkit-scrollbar,
+  .note-list::-webkit-scrollbar,
+  .note-list.is-expanded::-webkit-scrollbar,
+  .board::-webkit-scrollbar,
+  .area-tasks .list-area::-webkit-scrollbar,
+  .area-board .col-body::-webkit-scrollbar{
+    width: 6px; height: 6px;
+  }
+  .wb-modal-body::-webkit-scrollbar-thumb,
+  .wb-out-scroll::-webkit-scrollbar-thumb,
+  .wb-cmd::-webkit-scrollbar-thumb,
+  .note-list::-webkit-scrollbar-thumb,
+  .note-list.is-expanded::-webkit-scrollbar-thumb,
+  .board::-webkit-scrollbar-thumb,
+  .area-tasks .list-area::-webkit-scrollbar-thumb,
+  .area-board .col-body::-webkit-scrollbar-thumb{
+    background: var(--sb-thumb);
+    border-radius: 999px;
+  }
+  .wb-modal-body::-webkit-scrollbar-thumb:hover,
+  .wb-out-scroll::-webkit-scrollbar-thumb:hover,
+  .wb-cmd::-webkit-scrollbar-thumb:hover,
+  .note-list::-webkit-scrollbar-thumb:hover,
+  .note-list.is-expanded::-webkit-scrollbar-thumb:hover,
+  .board::-webkit-scrollbar-thumb:hover,
+  .area-tasks .list-area::-webkit-scrollbar-thumb:hover,
+  .area-board .col-body::-webkit-scrollbar-thumb:hover{
+    background: var(--sb-thumb-hover);
+  }
+
+  /* ---------- 4. 弹窗：从下方 10px 处轻微放大浮现，遮罩压深 + 8px 磨砂 ---------- */
+  @keyframes wbModalIn{
+    from{ opacity: 0; transform: translateY(10px) scale(.98); }
+    to{ opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes wbModalOut{
+    to{ opacity: 0; transform: translateY(10px) scale(.98); }
+  }
+  .wb-modal-card{
+    animation-duration: .28s;
+    animation-timing-function: var(--ease-saas);
+    box-shadow:
+      0 30px 80px var(--k173884022),
+      0 2px 10px var(--k173884006),
+      inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .wb-modal.is-closing .wb-modal-card{
+    animation-duration: .18s;
+    animation-timing-function: var(--ease-saas);
+  }
+  /* 浅色下的遮罩不再是"白雾"，改成压深 34% 的冷灰，弹窗才浮得起来 */
+  .wb-modal-mask{
+    background: rgba(15,20,32,.34);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    backdrop-filter: blur(8px) saturate(120%);
+  }
+  [data-theme="dark"] .wb-modal-mask{
+    background: rgba(4,7,14,.66);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    backdrop-filter: blur(8px) saturate(120%);
+  }
+  /* 弹窗顶部那道极细高光，靠它把卡片和遮罩分层 */
+  .wb-modal-card::after{
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    border-radius: inherit;
+    background: linear-gradient(90deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,.55) 22%,
+      rgba(255,255,255,.78) 50%,
+      rgba(255,255,255,.55) 78%,
+      rgba(255,255,255,0) 100%);
+    opacity: .5;
+    pointer-events: none;
+  }
+  [data-theme="dark"] .wb-modal-card::after{ opacity: .18}
+
+  /* ---------- 5. 排版：行高与字重的层级固定下来 ---------- */
+  p, li,
+  .hd-sub, .card-sub, .wb-hint, .wb-sub, .wb-note,
+  .gn-sub, .gn-line, .gn-note,
+  .wb-ok-p, .wb-src, .wb-under{
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4,
+  .card-title, .wb-modal-title, .wb-modal-heading h2,
+  .tool-name, .sec-title, .wb-sec-title{
+    font-weight: 600;
+    letter-spacing: -.012em;
+  }
+  .wb-modal-title, .card-focus .card-title{ font-weight: 700}
+  /* 弱化文字：字重 400，不靠加粗抢注意力 */
+  .hd-sub, .card-sub, .wb-hint, .wb-sub, .gn-sub, .gn-note,
+  .wb-ok-p, .wb-src, .wb-under, .wb-log,
+  .task-time, .note-time{
+    font-weight: 400;
+  }
+
+  /* ---------- 6. 桌面卡片内边距统一到 24px，网格边缘对齐 ---------- */
+  @media (min-width: 768px){
+    .card{ padding: var(--card-pad)}
+  }
+
+  /* 胶囊小标签：自动调色板在深色下把它刷成了亮蓝底 + 浅灰字（对比 1.05），
+     这里按语义重设，小字号也守得住 4.5:1 */
+  .wb-opt{
+    color: #5F6779;
+    background: rgba(17,38,84,.06);
+  }
+  [data-theme="dark"] .wb-opt{
+    color: #C3CBD9;
+    background: rgba(255,255,255,.07);
+  }
+
+  /* 浅色下的次级文字：原文案落在 2.0–4.1:1，属于"要眯眼"的区间。
+     统一收到 4.8–5.6:1 —— 仍然是次级层级，但不再是灰雾。 */
+  html:not([data-theme="dark"]) .brand-sub,
+  html:not([data-theme="dark"]) .tool-sub,
+  html:not([data-theme="dark"]) .hd-sub,
+  html:not([data-theme="dark"]) .wb-modal-sub,
+  html:not([data-theme="dark"]) .wb-mute,
+  html:not([data-theme="dark"]) .wb-hint,
+  html:not([data-theme="dark"]) .wb-under,
+  html:not([data-theme="dark"]) .empty,
+  html:not([data-theme="dark"]) .chart-cap,
+  html:not([data-theme="dark"]) .help-foot,
+  html:not([data-theme="dark"]) .asset-empty-desc{
+    color: #5F6879;
+  }
+  html:not([data-theme="dark"]) .tag,
+  html:not([data-theme="dark"]) .col-empty,
+  html:not([data-theme="dark"]) .slot-empty,
+  html:not([data-theme="dark"]) .chart-delta,
+  html:not([data-theme="dark"]) .chart-legend-tip,
+  html:not([data-theme="dark"]) .chart-legend span{
+    color: #626C80;
+  }
+  html:not([data-theme="dark"]) .help-txt p{ color: #5E6B84}
+  html:not([data-theme="dark"]) .asset-tab{ color: #5A6376}
+  html:not([data-theme="dark"]) .asset-tab.is-on{ color: #1D3E93}
+  html:not([data-theme="dark"]) .asset-sync.is-on{ color: #187A46}
+
+  /* ---------- 8. 资产库页签：深色下是"深蓝字压深灰底"（2.88:1），
+     选中态几乎看不出来。改成浅字 + 淡蓝底 + 细描边，靠明度区分层级 ---------- */
+  /* 页签容器的底色也被自动调色板刷成了亮蓝（#82A1E3），整条看起来像贴纸。
+     这里恢复成"比卡片深一档"的中性底。 */
+  [data-theme="dark"] .asset-tabs{
+    background: rgba(255,255,255,.055);
+    border-color: rgba(255,255,255,.08);
+  }
+  [data-theme="dark"] .asset-tab{
+    color: #AEB8CB;
+    background: transparent;
+    box-shadow: none;
+  }
+  [data-theme="dark"] .asset-tab:hover{ color: #E6ECF8}
+  [data-theme="dark"] .asset-tab em{
+    background: rgba(255,255,255,.08);
+    color: #AEB8CB;
+  }
+  [data-theme="dark"] .asset-tab.is-on{
+    background: rgba(110,155,255,.14);
+    color: #E8F0FF;
+    box-shadow:
+      inset 0 0 0 1px rgba(110,155,255,.28),
+      0 1px 3px rgba(0,0,0,.35);
+  }
+  [data-theme="dark"] .asset-tab.is-on em{
+    background: rgba(110,155,255,.24);
+    color: #CBDCFF;
+  }
+
+  /* ---------- 7. 深色阴影：不用纯黑，改冷色深投影 + 极淡发光边 ---------- */
+  [data-theme="dark"]{
+    --lift: 0 8px 32px rgba(2,6,16,.55);
+    --lift-hi: 0 14px 40px rgba(2,6,16,.66);
+    --shadow: 0 10px 40px -12px rgba(2,6,16,.58);
+    --shadow-hover: 0 18px 50px -14px rgba(2,6,16,.7);
+  }
+  [data-theme="dark"] .card,
+  [data-theme="dark"] .card-focus,
+  [data-theme="dark"] .topbar,
+  [data-theme="dark"] .col,
+  [data-theme="dark"] .focus-slot,
+  [data-theme="dark"] .tool-btn{
+    box-shadow:
+      0 8px 32px rgba(2,6,16,.45),
+      0 0 0 1px rgba(255,255,255,.042),
+      inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  /* 列表里的密集小卡不需要大投影，一圈 1px 冷光就够，否则每张都在"发光" */
+  [data-theme="dark"] .task-item,
+  [data-theme="dark"] .note-item,
+  [data-theme="dark"] .pj{
+    box-shadow:
+      0 1px 2px rgba(2,6,16,.35),
+      inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  [data-theme="dark"] .card:hover,
+  [data-theme="dark"] .col:hover,
+  [data-theme="dark"] .focus-slot:hover,
+  [data-theme="dark"] .tool-btn:hover{
+    box-shadow:
+      0 14px 40px rgba(2,6,16,.55),
+      0 0 0 1px rgba(255,255,255,.075),
+      inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  [data-theme="dark"] .btn{
+    box-shadow: 0 4px 16px rgba(2,6,16,.4), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  [data-theme="dark"] .btn-primary{
+    box-shadow: 0 6px 20px rgba(43,98,230,.35), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  [data-theme="dark"] .wb-modal-card{
+    box-shadow:
+      0 32px 80px rgba(2,6,16,.62),
+      0 0 0 1px rgba(255,255,255,.07),
+      inset 0 1px 0 rgba(255,255,255,.08);
+  }
+
 </style>
 </head>
 <body>
@@ -9458,10 +10012,30 @@
      v28 起改由 grabToDisk() 统一处理（直连 → 代理 → 新窗口），
      探测逻辑已经没有意义，整段删掉。 */
 
+  /* 用户直接粘的就是一个视频/音频直链时，没必要去问解析接口 ——
+     接口不认识裸链接，会白等十几秒再回一句「无法识别平台」。
+     这里先认出来，直接当成已解析的结果交给下载引擎。 */
+  var DIRECT_MEDIA_RE = /\.(mp4|m4v|mov|webm|mkv|flv|ts|m3u8|mp3|m4a|aac|wav|ogg)(\?|#|$)/i;
+  function looksLikeMediaUrl(u) {
+    if (!/^https?:\/\//i.test(u)) return false;
+    return DIRECT_MEDIA_RE.test(u) || /douyinvod|bytecdn|ixigua|xhscdn|hls|vod\./i.test(u) && /\.(mp4|m3u8)/i.test(u);
+  }
+
   /* ---------- 单条链接：按接口链瀑布式降级 ----------
      每层最多等 8 秒，失败静默换下一层，全部失败才报错。
      控制台会打印每一层的成败与耗时，方便看是谁救回来的。 */
   function parseOne(url) {
+    if (looksLikeMediaUrl(url)) {
+      console.info('[解析] 直链，跳过接口 · ' + url);
+      return Promise.resolve({
+        type: 'video',
+        title: decodeURIComponent((url.split('/').pop() || '').split('?')[0]) || '视频文件',
+        author: '',
+        video: { url: url, label: '原画', quality: '' },
+        images: [], music: '',
+        from: '直链', src: url
+      });
+    }
     var pf = platformOf(url);
     var chain = chainFor(pf.api);
     var reasons = [];
@@ -9861,16 +10435,21 @@
     return false;
   }
 
+  /* 总预算：直连最多等 6 秒，四个代理一共只有 10 秒。
+     算下来最坏 16 秒就给出结论，不再让用户盯着「取文件中…」干等一分钟。 */
+  var DIRECT_MS = 6000;
+  var PROXY_BUDGET_MS = 10000;
+
   function grabToDisk(url, filename, onLog, preWin) {
     var log = onLog || function () {};
     var stage = { via: '', size: 0 };
 
     function startDirect() {
-      log('直连读取…');
+      log('直连读取（最多 6 秒）…');
       return fetchBlobWithProgress(url, function (got, total) {
         stage.size = got;
         log('已收 ' + humanSize(got) + (total ? ' / ' + humanSize(total) : ''), 'mute');
-      }).then(function (out) {
+      }, DIRECT_MS).then(function (out) {
         if (looksLikeErrorPage(out)) throw new Error('对方返回的不是视频文件');
         triggerSave(out.blob, filename);
         log('已存盘：' + filename + '（' + humanSize(out.blob.size) + '）', 'ok');
@@ -9878,42 +10457,164 @@
       });
     }
 
-    function tryProxy(i) {
+    function tryProxy(i, deadline) {
       if (i >= CORS_PROXIES.length) return Promise.resolve(null);
+      var left = deadline - Date.now();
+      if (left <= 300) {
+        log('10 秒代理预算用完，剩下的代理不再试', 'bad');
+        return Promise.resolve(null);
+      }
       var p = CORS_PROXIES[i];
-      log('换代理 ' + p.name + '…');
-      return fetchBlobWithProgress(p.wrap(url), null, 60000).then(function (out) {
+      log('换代理 ' + p.name + '（剩 ' + Math.round(left / 1000) + ' 秒）…');
+      return fetchBlobWithProgress(p.wrap(url), null, Math.min(left, 8000)).then(function (out) {
         if (looksLikeErrorPage(out)) throw new Error('代理返回的不是视频');
         triggerSave(out.blob, filename);
         log(p.name + ' 取回 ' + humanSize(out.blob.size) + '，已存盘', 'ok');
         return { ok: true, via: p.name, size: out.blob.size };
       }).catch(function (e) {
         log(p.name + ' 失败：' + ((e && e.message) || e), 'bad');
-        return tryProxy(i + 1);
+        return tryProxy(i + 1, deadline);
       });
     }
 
     return startDirect().catch(function (e) {
       log('直连被浏览器拦下（' + ((e && e.message) || e) + '）', 'bad');
-      return tryProxy(0);
+      return tryProxy(0, Date.now() + PROXY_BUDGET_MS);
     }).then(function (r) {
       if (r) return r;
-      /* 最后一招：新窗口直接打开视频地址，浏览器自己决定播放还是下载。
-         点击那一刻就预开了一个空白窗（见 dlBtn），异步结束后再 window.open
-         会被弹窗拦截器判定为「非用户手势」，所以必须复用那个窗。 */
-      log('所有代理都没拿到文件，改为在新窗口直开视频地址', 'bad');
+      /* 最后一招：新窗口直开视频地址。跨域 mp4 在浏览器里一定变成「在线播放」，
+         这不是能绕过去的 bug；所以不再假装它是下载，而是把「怎么存」讲清楚。 */
+      log('10 秒内没取到文件，改为在新窗口打开视频', 'bad');
       var w = preWin && !preWin.closed ? preWin : null;
       if (w) {
-        try { w.location.href = url; log('已把视频地址交给新窗口，接下来由浏览器决定播放还是下载'); } catch (e3) { w = null; }
+        try { w.location.href = url; } catch (e3) { w = null; }
       }
       if (!w) {
         try { w = window.open(url, '_blank', 'noopener'); } catch (e2) { w = null; }
       }
-      if (!w) log('新窗口被弹窗拦截了（浏览器策略，网页端绕不过去）：允许本站弹窗后再点一次即可', 'bad');
+      if (w) {
+        log('视频已在新标签页打开：在画面上右键 →「视频另存为…」即可保存', 'mute');
+        showDlGuide(url, filename);
+      } else {
+        log('新窗口被弹窗拦截了：允许本站弹窗后再点一次', 'bad');
+        showDlGuide(url, filename, true);
+      }
       return { ok: false, via: '新窗口', size: 0, win: w };
     });
   }
   window.WB2_GRAB = grabToDisk;
+
+  /* ---------- 兜底引导卡：页面不跳转，用户留在工作台 ---------- */
+  var dlGuideEl = null, dlGuideTimer = null;
+
+  function guideHTML(title, sub, note, narrow) {
+    /* 右手鼠标 + 按下的右键：左键浅灰、右键实红，指针压在右键上 */
+    var W = (typeof window !== 'undefined' ? window.innerWidth : 1440) || 1440;
+    var tiny = W <= 359;   /* 320~359：步骤再压缩一档，只留动作 */
+    var MOUSE = '<svg viewBox="0 0 84 112" width="70" aria-hidden="true">'
+      + '<ellipse cx="42" cy="105" rx="27" ry="3.5" fill="#E5484D" opacity=".10"/>'
+      + '<rect x="16" y="8" width="58" height="92" rx="29" fill="#fff" stroke="#E5484D" stroke-width="3"/>'
+      + '<path d="M45 8v36" stroke="#E5484D" stroke-width="2.6"/>'
+      + '<path d="M16 44h58" stroke="#E5484D" stroke-width="2.6"/>'
+      + '<path d="M47 10h9a27 27 0 0 1 16 24v8H47z" fill="#E5484D"/>'
+      + '<path d="M18 10h25v32H18z" fill="#E5484D" opacity=".10"/>'
+      + '<g class="gn-bob" opacity=".75">'
+      +   '<circle cx="60" cy="22" r="13" fill="none" stroke="#E5484D" stroke-width="1.8" opacity=".34"/>'
+      +   '<circle cx="60" cy="22" r="19" fill="none" stroke="#E5484D" stroke-width="1.3" opacity=".14"/>'
+      + '</g>'
+      + '<path d="M52 42v24l6.4-6.4 4.6 11 5.6-2.6-4.6-10.2 9.4-1z" fill="#B4232A" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'
+      + '<g class="gn-bob">'
+      +   '<path d="M60 38q8-9 15-8" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4" class="gn-dash"/>'
+      +   '<path d="M71 24l7 6-8 3.5" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '</g>'
+      + '<text x="42" y="86" font-size="10.5" font-weight="800" fill="#B4232A" font-family="system-ui" text-anchor="middle">右键</text>'
+      + '</svg>';
+    return '<div class="gn-head">' +
+        '<span class="gn-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 21h19z" fill="currentColor" stroke="none"/><path d="M12 10v5" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="18" r="1.15" fill="#fff" stroke="none"/></svg></span>' +
+        '<div class="gn-title">' + title + '</div>' +
+        '<button class="gn-x" type="button" aria-label="关闭提示" data-gn-close="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>' +
+      '</div>' +
+      '<div class="gn-body">' +
+        '<div class="gn-visual">' + MOUSE + '<span class="gn-arrow" aria-hidden="true"><svg viewBox="0 0 40 24" width="40" height="24"><path d="M2 12h26" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 4" class="gn-dash"/><path d="M29 5l9 7-9 7" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>' +
+        '<div class="gn-text">' +
+          '<p class="gn-line"><b>1</b>' + (tiny ? '移到视频画面' : (narrow ? '移到<b>视频画面</b>' : '把鼠标移到<b>视频画面</b>上')) + '</p>' +
+          '<p class="gn-line"><b>2</b>' + (tiny ? '<b class="gn-key">右键</b>→<b class="gn-key">另存为</b>' : (narrow ? '<b class="gn-key">右键点击</b>' : '<b class="gn-key">右键点击</b> → 选 <b class="gn-key">「视频另存为…」</b>')) + '</p>' +
+        '</div>' +
+      '</div>' +
+      (sub ? '<p class="gn-sub">' + sub + '</p>' : '') +
+      (note ? '<p class="gn-note">' + note + '</p>' : '') +
+      '<div class="gn-act">' +
+        '<button class="gn-btn gn-btn-main" type="button" data-gn-again="1">重新尝试直接下载</button>' +
+        '<button class="gn-btn" type="button" data-gn-copy="1">复制视频地址</button>' +
+      '</div>';
+  }
+
+  function showDlGuide(url, filename, blocked) {
+    /* 工具弹窗在最上层；先把它收下去，用户才能看见工作台和这张卡 */
+    try { if (typeof close === 'function') close(); } catch (e) {}
+    /* 上一次 hide() 可能还挂着一个 240ms 后置 hidden 的定时器。
+       不清掉的话，这张卡会在刚显示出来的瞬间被旧定时器藏掉。 */
+    clearTimeout(dlGuideTimer);
+
+    var box = dlGuideEl;
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'gn-card';
+      box.id = 'dlGuide';
+      box.setAttribute('role', 'alertdialog');
+      box.setAttribute('aria-live', 'assertive');
+      document.body.appendChild(box);
+      dlGuideEl = box;
+    }
+    box.innerHTML = guideHTML(
+      '浏览器拦截了直接下载',
+      blocked
+        ? '新标签页也被弹窗拦截器挡住了。先允许本页弹窗，再点下面「重新尝试直接下载」。'
+        : '视频已在您的新标签页中打开。受浏览器安全限制，跨域视频只能在线播放；在视频画面上<strong>右键 →「视频另存为…」</strong>，就能保存无水印原片。',
+      '建议文件名：<b>' + escapeHtml(filename || '视频.mp4') + '</b>',
+      window.innerWidth < 420
+    );
+    box.hidden = false;
+    requestAnimationFrame(function () { box.classList.add('is-in'); });
+
+    function hide() {
+      box.classList.remove('is-in');
+      clearTimeout(dlGuideTimer);
+      dlGuideTimer = setTimeout(function () { if (box) box.hidden = true; }, 240);
+    }
+    box.__hide = hide;
+
+    box.onclick = function (e) {
+      var t = e.target.closest ? e.target.closest('[data-gn-close],[data-gn-copy],[data-gn-again]') : null;
+      if (!t) return;
+      if (t.hasAttribute('data-gn-close')) { hide(); return; }
+      if (t.hasAttribute('data-gn-copy')) {
+        copyText(url);
+        t.textContent = '已复制 ✓';
+        setTimeout(function () { t.textContent = '复制视频地址'; }, 1800);
+        return;
+      }
+      if (t.hasAttribute('data-gn-again')) {
+        hide();
+        /* 只重跑「取文件」这一步：解析结果还在结果区里，重新解析既慢又可能被接口限流。
+           注意 open() 会清空结果区，所以重跑必须在它之前把链接和文件名读出来。 */
+        var again = window.WB2_AGAIN;
+        if (typeof window.WB2_OPEN_TOOL === 'function') window.WB2_OPEN_TOOL('video-dl');
+        if (again) { try { again(url, filename); } catch (e) {} }
+      }
+    };
+
+    /* 不自动消失：用户切到另一个标签页存完再回来，卡还在 */
+    clearTimeout(dlGuideTimer);
+    console.log('[下载] 已切到新窗口兜底，页面留在工作台并弹出右键引导卡');
+  }
+  window.WB2_DL_GUIDE = showDlGuide;
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
 
   /* 结果卡里的「下载视频 / 下载原声」按钮 */
   function dlBtn(url, label, filename, opt) {
@@ -9934,7 +10635,7 @@
         try {
           pre.document.write('<!doctype html><meta charset="utf-8"><title>正在取文件</title>' +
             '<body style="font:14px/1.8 system-ui,-apple-system,sans-serif;padding:28px;color:#333">' +
-            '正在从原站取文件…<br>取到后会直接开始下载，这个窗口会自动关闭。</body>');
+            '正在从原站取文件（最多等 16 秒）…<br>取到后会直接开始下载，这个窗口会自动关闭。</body>');
           pre.document.close();
         } catch (e1) {}
       }
@@ -9944,16 +10645,18 @@
       }, pre).then(function (r) {
         b.disabled = false;
         b.textContent = r.ok ? '已存 ✓' : old;
-        if (r.ok) {
-          if (pre && !pre.closed) { try { pre.close(); } catch (e4) {} }
-        } else {
-          flashNote('这个地址禁止网页读取（无跨域头），已在新窗口打开视频；存不存由浏览器和对方服务器决定。');
-        }
+        if (r.ok && pre && !pre.closed) { try { pre.close(); } catch (e4) {} }
         setTimeout(function () { b.textContent = old; }, 2600);
       });
     });
     return b;
   }
+
+  /* 引导卡的「重新尝试直接下载」用它重跑同一个文件，不经过解析接口 */
+  window.WB2_AGAIN = function (url, filename) {
+    if (!url) return;
+    grabToDisk(url, filename, function (msg, cls) { dlLogLine('视频：' + msg, cls); });
+  };
 
   function dlLogLine(msg, cls) {
     var box = $('dlLog');
@@ -10727,6 +11430,7 @@
     dlBusy = true;
     var logBox = $('dlLog');
     if (logBox) { logBox.textContent = ''; logBox.hidden = true; }
+    if (dlGuideEl && !dlGuideEl.hidden && dlGuideEl.__hide) dlGuideEl.__hide();
     var btn = $('dlRun');
     var old = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.textContent = '正在解析 0 / ' + urls.length + '…'; }
@@ -10869,6 +11573,10 @@
     }, 60);
     console.log('[外链台] 打开面板：' + key + ' · ' + cfg.title);
   }
+  /* 给别的模块（下载引导卡的「重新尝试」）一个正当入口：
+     不暴露的话，那边只能 window.open(key)，浏览器会把它当 URL 开成 about:blank 新标签页。 */
+  window.WB2_OPEN_TOOL = function (key) { try { open(key); } catch (e) {} };
+
   function close() {
     if (modal.hidden) return;
     timers.forEach(clearTimeout);
@@ -13198,7 +13906,14 @@
       var mask = host.querySelector('.wb-modal-mask');
       if (mask) { mask.click(); return true; }
     }
-    /* 5) 看板移动菜单 */
+    /* 5) 下载兜底引导卡（页面级浮层，压在最上面） */
+    var gd = document.getElementById('dlGuide');
+    if (gd && !gd.hidden) {
+      var gx = gd.querySelector('[data-gn-close]');
+      if (gx) gx.click();
+      return true;
+    }
+    /* 6) 看板移动菜单 */
     var menus = document.querySelectorAll('.pj-menu');
     if (menus.length) { document.body.click(); return true; }
     return false;
